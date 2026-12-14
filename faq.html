@@ -7,6 +7,46 @@
     <meta name="description" content="Answers about pqdock limits, expiry, post-quantum encryption, and privacy." />
     <link rel="icon" type="image/svg+xml" href="/logo/favicon.svg" />
     <link rel="stylesheet" href="/src/styles.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Can pqdock read my files or filenames?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Both the filename and contents are encrypted in your browser before upload using Hybrid ML-KEM-768 + X25519 and AES-256-GCM."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How long are files stored?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Files are deleted immediately after download or decline. Any uncollected file is automatically purged after 1 hour."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is the file size limit?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Up to 2 GB total and up to 50 files per transfer."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is pqdock open source?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Both the client-side post-quantum cryptography and the relay backend are open source on GitHub."
+            }
+          }
+        ]
+      }
+    </script>
   </head>
   <body>
     <div class="shell shell-doc">

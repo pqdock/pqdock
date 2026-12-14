@@ -37,10 +37,34 @@ function offlineEncryptCspPlugin(): Plugin {
   };
 }
 
+function inlineCssPlugin(): Plugin {
+  return {
+    name: 'pqdock-inline-css',
+    apply: 'build',
+    transformIndexHtml: {
+      order: 'post',
+      handler(html, ctx) {
+        // Keep external stylesheet on /encrypt to preserve strict CSP style-src 'self'
+        if (ctx.filename.endsWith('encrypt.html') || !ctx.bundle) return html;
+        return html.replace(
+          /<link\s+rel="stylesheet"[^>]*href="\/([^"]+\.css)"[^>]*>/g,
+          (tag, fileName: string) => {
+            const asset = ctx.bundle?.[fileName];
+            if (asset && asset.type === 'asset' && typeof asset.source === 'string') {
+              return `<style>${asset.source}</style>`;
+            }
+            return tag;
+          },
+        );
+      },
+    },
+  };
+}
+
 export default defineConfig({
   root: '.',
   publicDir: 'public',
-  plugins: [cleanRoutesPlugin(), offlineEncryptCspPlugin()],
+  plugins: [cleanRoutesPlugin(), offlineEncryptCspPlugin(), inlineCssPlugin()],
   build: {
     outDir: 'dist',
     emptyOutDir: true,

@@ -11,6 +11,22 @@
     />
     <link rel="icon" type="image/svg+xml" href="/logo/favicon.svg" />
     <link rel="stylesheet" href="/src/styles.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "pqdock",
+        "url": "https://pqdock.com/",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Any",
+        "description": "Open-source, no-account post-quantum end-to-end encrypted file transfer up to 2 GB using Hybrid ML-KEM-768 + X25519.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      }
+    </script>
   </head>
   <body>
     <img class="bg-motif" src="/logo/emblem.svg" alt="" width="420" height="420" aria-hidden="true" />
@@ -81,13 +97,13 @@
 
             <p class="otp-prompt" data-i18n="otp.prompt">Receiver's 6-digit code</p>
             <div class="otp-row" id="otp-row" aria-label="Receiver's 6-digit code">
-              <input class="otp-box" type="text" inputmode="numeric" maxlength="1" autocomplete="off" aria-label="Digit 1" />
-              <input class="otp-box" type="text" inputmode="numeric" maxlength="1" autocomplete="off" aria-label="Digit 2" />
-              <input class="otp-box" type="text" inputmode="numeric" maxlength="1" autocomplete="off" aria-label="Digit 3" />
+              <input class="otp-box" type="text" inputmode="numeric" autocomplete="one-time-code" aria-label="Digit 1" />
+              <input class="otp-box" type="text" inputmode="numeric" autocomplete="off" aria-label="Digit 2" />
+              <input class="otp-box" type="text" inputmode="numeric" autocomplete="off" aria-label="Digit 3" />
               <span class="otp-dash" aria-hidden="true">–</span>
-              <input class="otp-box" type="text" inputmode="numeric" maxlength="1" autocomplete="off" aria-label="Digit 4" />
-              <input class="otp-box" type="text" inputmode="numeric" maxlength="1" autocomplete="off" aria-label="Digit 5" />
-              <input class="otp-box" type="text" inputmode="numeric" maxlength="1" autocomplete="off" aria-label="Digit 6" />
+              <input class="otp-box" type="text" inputmode="numeric" autocomplete="off" aria-label="Digit 4" />
+              <input class="otp-box" type="text" inputmode="numeric" autocomplete="off" aria-label="Digit 5" />
+              <input class="otp-box" type="text" inputmode="numeric" autocomplete="off" aria-label="Digit 6" />
             </div>
 
             <div class="target-feedback" id="send-target-hint"></div>

@@ -19,6 +19,7 @@ import {
 import { mountLangSwitcher, onLangChange, t } from './lib/i18n';
 
 interface AppConfig {
+  handle?: string;
   maxFileBytes: number;
   codeTtlSeconds: number;
   turnstileSiteKey: string;
@@ -926,16 +927,18 @@ async function handleSend(): Promise<void> {
 function bindOtpInputs(): void {
   otpInputs = Array.from(document.querySelectorAll<HTMLInputElement>('#otp-row .otp-box'));
   otpInputs.forEach((input, idx) => {
-    input.addEventListener('input', () => {
+    input.addEventListener('input', (e) => {
+      const ie = e as InputEvent;
       const clean = input.value.replace(/\D/g, '');
-      if (clean.length > 1) {
+      if (ie.inputType === 'insertFromPaste' || clean.length > 2) {
         setOtpCode(clean);
-        otpInputs[Math.min(5, clean.length - 1)].focus();
+        otpInputs[Math.min(5, Math.max(0, clean.length - 1))].focus();
         return;
       }
-      input.value = clean;
-      input.classList.toggle('filled', clean !== '');
-      if (clean && idx < 5) {
+      const digit = clean.slice(-1);
+      input.value = digit;
+      input.classList.toggle('filled', digit !== '');
+      if (digit && idx < 5) {
         otpInputs[idx + 1].focus();
       }
       const code = getOtpCode();
@@ -967,13 +970,14 @@ function bindOtpInputs(): void {
       }
     });
 
+    // Distribute pasted 6-digit codes without calling preventDefault()
     input.addEventListener('paste', (e) => {
-      e.preventDefault();
-      const text = e.clipboardData?.getData('text') || '';
-      const digits = normalizeCode(text);
+      const digits = normalizeCode(e.clipboardData?.getData('text') || '');
       if (digits) {
-        setOtpCode(digits);
-        otpInputs[Math.min(5, digits.length - 1)].focus();
+        queueMicrotask(() => {
+          setOtpCode(digits);
+          otpInputs[Math.min(5, digits.length - 1)].focus();
+        });
       }
     });
   });
@@ -1135,11 +1139,16 @@ async function boot(): Promise<void> {
   try {
     config = await apiJson<AppConfig>('/api/config');
     updateLocalizedDynamicUI();
+    if (config.handle) {
+      setHandleUI(config.handle);
+    }
   } catch {
     // Use defaults
   }
 
-  await loadIdentity().catch(() => {});
+  if (!config.handle) {
+    await loadIdentity().catch(() => {});
+  }
   void initAdSense();
   await registerReceiverCode();
 

@@ -178,13 +178,20 @@ async function handleApi(request: Request, env: Env, url: URL): Promise<Response
   const ip = clientIp(request);
 
   if (url.pathname === '/api/config' && request.method === 'GET') {
-    return json({
-      maxFileBytes: Number(env.MAX_FILE_BYTES || '2147483648'),
-      codeTtlSeconds: Number(env.CODE_TTL_SECONDS || '300'),
-      turnstileSiteKey: env.TURNSTILE_SITE_KEY || '',
-      adsenseClient: env.ADSENSE_CLIENT || '',
-      adsenseSlot: env.ADSENSE_SLOT || '',
-    });
+    const { handle, setCookie } = await getOrCreateIdentity(request, secret);
+    const headers: HeadersInit = setCookie ? { 'Set-Cookie': setCookie } : {};
+    return json(
+      {
+        handle,
+        maxFileBytes: Number(env.MAX_FILE_BYTES || '2147483648'),
+        codeTtlSeconds: Number(env.CODE_TTL_SECONDS || '300'),
+        turnstileSiteKey: env.TURNSTILE_SITE_KEY || '',
+        adsenseClient: env.ADSENSE_CLIENT || '',
+        adsenseSlot: env.ADSENSE_SLOT || '',
+      },
+      200,
+      headers,
+    );
   }
 
   if (url.pathname === '/api/identity' && request.method === 'GET') {
