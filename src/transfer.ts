@@ -197,10 +197,12 @@ async function initAdSense(): Promise<void> {
   slotWrap.classList.remove('hidden');
 
   try {
-    await loadScript(
-      `https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${encodeURIComponent(config.adsenseClient)}`,
-      { crossorigin: 'anonymous' },
-    );
+    if (!document.querySelector('script[src*="adsbygoogle.js"]')) {
+      await loadScript(
+        `https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${encodeURIComponent(config.adsenseClient)}`,
+        { crossorigin: 'anonymous' },
+      );
+    }
     (window.adsbygoogle = window.adsbygoogle || []).push({});
   } catch {
     // Ad-blocker active — fail silently.

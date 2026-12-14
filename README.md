@@ -49,4 +49,6 @@ Open `http://localhost:5173` in two browser tabs to test a complete end-to-end e
    ```
 
 ## Security & License
-See [SECURITY.md](./SECURITY.md) for the threat model and vulnerability disclosure policy. Licensed under the [MIT License](./LICENSE).
+See [SECURITY.md](./SECURITY.md) for the threat model and vulnerability disclosure policy.
+
+Licensed under the [GNU Affero General Public License v3.0 (AGPL-3.0)](./LICENSE). The `pqdock` name and logo artwork in `public/logo/` are excluded from the code license (all rights reserved).
