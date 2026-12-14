@@ -523,11 +523,7 @@ a:hover {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  margin-bottom: 16px;
-  padding: 4px 10px;
-  border-radius: 6px;
-  background: var(--blue-soft);
-  border: 1px solid #b8d4ff;
+  margin-bottom: 14px;
   color: #0043b3;
   font-size: 12px;
   font-weight: 600;
