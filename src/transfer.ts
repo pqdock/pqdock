@@ -34,7 +34,8 @@ declare global {
         el: HTMLElement,
         opts: {
           sitekey: string;
-          size?: 'invisible' | 'compact' | 'normal';
+          size?: 'invisible' | 'compact' | 'normal' | 'flexible';
+          appearance?: 'always' | 'execute' | 'interaction-only';
           execution?: 'execute' | 'render';
           callback: (token: string) => void;
           'error-callback'?: () => void;
@@ -156,13 +157,12 @@ async function getTurnstileToken(): Promise<string> {
     if (!turnstileWidgetId) {
       turnstileWidgetId = window.turnstile!.render(container, {
         sitekey: config.turnstileSiteKey,
-        size: 'invisible',
+        appearance: 'interaction-only',
         execution: 'execute',
         callback: (token: string) => {
           turnstileResolver?.(token);
           turnstileResolver = null;
           turnstileRejecter = null;
-          if (turnstileWidgetId) window.turnstile?.reset(turnstileWidgetId);
         },
         'error-callback': () => {
           turnstileRejecter?.(new Error('Bot verification failed.'));
@@ -173,6 +173,8 @@ async function getTurnstileToken(): Promise<string> {
           if (turnstileWidgetId) window.turnstile?.reset(turnstileWidgetId);
         },
       });
+    } else {
+      window.turnstile!.reset(turnstileWidgetId);
     }
     window.turnstile!.execute(turnstileWidgetId);
   });

@@ -1149,6 +1149,12 @@ progress.progress-bar::-moz-progress-bar {
 .m-0 { margin: 0; }
 .pointer { cursor: pointer; }
 
+/* Turnstile mount (0px height when idle; centers smoothly if Cloudflare asks for interaction) */
+.turnstile-mount {
+  display: flex;
+  justify-content: center;
+}
+
 /* AdSense (hidden until configured) */
 .ad-area {
   margin-top: 12px;

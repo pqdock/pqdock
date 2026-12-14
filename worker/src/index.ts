@@ -200,6 +200,13 @@ async function handleApi(request: Request, env: Env, url: URL): Promise<Response
     return json({ handle }, 200, headers);
   }
 
+  if (request.method === 'POST') {
+    const origin = request.headers.get('Origin');
+    if (origin && origin !== url.origin) {
+      return json({ error: 'Cross-origin request blocked.' }, 403);
+    }
+  }
+
   if (url.pathname === '/api/identity/refresh' && request.method === 'POST') {
     const handle = generateHandle();
     const setCookie = await buildIdentityCookie(request, handle, secret);

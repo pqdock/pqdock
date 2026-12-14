@@ -28,6 +28,14 @@ interface RateBucket {
   resetAt: number;
 }
 
+interface ByteBucket {
+  bytes: number;
+  resetAt: number;
+}
+
+const MAX_BYTES_PER_IP_HOUR = 4 * 1024 * 1024 * 1024; // 4 GiB / IP / hour
+const MAX_GLOBAL_ACTIVE_BYTES = 8 * 1024 * 1024 * 1024; // 8 GiB max in-flight in R2
+
 export interface HubEnv {
   BUCKET: R2Bucket;
   MAX_FILE_BYTES: string;
@@ -66,6 +74,7 @@ export class TransferHub implements DurableObject {
   private sessions = new Map<string, ReceiverSession>();
   private transfers = new Map<string, PendingTransfer>();
   private rateLimits = new Map<string, RateBucket>();
+  private byteLimits = new Map<string, ByteBucket>();
   private dailyKey = '';
   private dailyUploads = 0;
 
@@ -137,6 +146,27 @@ export class TransferHub implements DurableObject {
     return true;
   }
 
+  private checkByteLimit(key: string, addBytes: number, maxBytes: number, windowMs: number): boolean {
+    const now = Date.now();
+    const bucket = this.byteLimits.get(key);
+    if (!bucket || now > bucket.resetAt) {
+      if (addBytes > maxBytes) return false;
+      this.byteLimits.set(key, { bytes: addBytes, resetAt: now + windowMs });
+      return true;
+    }
+    if (bucket.bytes + addBytes > maxBytes) return false;
+    bucket.bytes += addBytes;
+    return true;
+  }
+
+  private getActiveTransferBytes(now: number): number {
+    let total = 0;
+    for (const t of this.transfers.values()) {
+      if (now <= t.expiresAt) total += t.size;
+    }
+    return total;
+  }
+
   private checkDailyCap(): boolean {
     const today = new Date().toISOString().slice(0, 10);
     if (this.dailyKey !== today) {
@@ -177,6 +207,9 @@ export class TransferHub implements DurableObject {
     }
     for (const [k, b] of this.rateLimits) {
       if (now > b.resetAt) this.rateLimits.delete(k);
+    }
+    for (const [k, b] of this.byteLimits) {
+      if (now > b.resetAt) this.byteLimits.delete(k);
     }
     if (this.sessions.size > 0 || this.transfers.size > 0) {
       await this.state.storage.setAlarm(Date.now() + 60_000);
@@ -340,16 +373,22 @@ export class TransferHub implements DurableObject {
       const maxEncryptedBytes = maxBytes + 65_536; // allow PQ header + per-chunk GCM tag overhead
 
       const session = this.sessions.get(code);
-      if (!session || Date.now() > session.expiresAt) {
+      const now = Date.now();
+      if (!session || now > session.expiresAt) {
         return json({ error: 'Receiver code not found or expired.' }, 404);
       }
       if (!Number.isInteger(size) || size <= 0 || size > maxEncryptedBytes) {
         return json({ error: `Encrypted size must be between 1 byte and ${Math.round(maxBytes / 1048576)} MB.` }, 400);
       }
+      if (this.getActiveTransferBytes(now) + size > MAX_GLOBAL_ACTIVE_BYTES) {
+        return json({ error: 'Relay storage busy. Please retry in a few minutes.' }, 503);
+      }
+      if (!this.checkByteLimit(`bytes:${ip}`, size, MAX_BYTES_PER_IP_HOUR, 3_600_000)) {
+        return json({ error: 'Hourly data limit (4 GB) reached for this IP.' }, 429);
+      }
 
       const transferId = randomToken(16);
       const objectKey = `ephemeral/${transferId}.pqe`;
-      const now = Date.now();
       // Keep the receiver session alive while a large transfer is actively uploading
       session.expiresAt = Math.max(session.expiresAt, now + 35 * 60_000);
       await this.persistSession(session);
@@ -392,10 +431,19 @@ export class TransferHub implements DurableObject {
       if (!transfer || Date.now() > transfer.expiresAt) {
         return json({ error: 'Transfer not found or expired.' }, 404);
       }
+      if (transfer.uploaded) {
+        return json({ error: 'Transfer already completed.' }, 409);
+      }
 
       const session = this.sessions.get(transfer.code);
       if (!session || Date.now() > session.expiresAt) {
         return json({ error: 'Receiver session expired.' }, 410);
+      }
+
+      // Verify the encrypted blob actually landed in R2 with the exact expected size
+      const head = await this.env.BUCKET.head(transfer.objectKey);
+      if (!head || head.size !== transfer.size) {
+        return json({ error: 'Uploaded file not found or incomplete.' }, 400);
       }
 
       transfer.uploaded = true;
