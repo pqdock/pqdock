@@ -259,6 +259,7 @@ function setOtpCode(raw: string): void {
     otpInputs[i].value = ch;
     otpInputs[i].classList.toggle('filled', ch !== '');
   }
+  setStatus('send-status', null);
   updateSendButton();
   void lookupCode(digits);
 }
@@ -919,7 +920,13 @@ async function handleSend(): Promise<void> {
     setStatus('send-status', t('send.done', { name: target.receiverName }), 'ok', true);
   } catch (err) {
     setProgress('send-progress', null);
-    setStatus('send-status', (err as Error).message, 'err', true);
+    const msg = (err as Error).message;
+    const hint = $<HTMLDivElement>('send-target-hint');
+    if (hint.classList.contains('err') && hint.textContent === msg) {
+      setStatus('send-status', null);
+    } else {
+      setStatus('send-status', msg, 'err', true);
+    }
   } finally {
     endActiveTransfer();
     updateSendButton();
@@ -928,11 +935,19 @@ async function handleSend(): Promise<void> {
 
 function bindOtpInputs(): void {
   otpInputs = Array.from(document.querySelectorAll<HTMLInputElement>('#otp-row .otp-box'));
+  let pendingPasteDigits: string | null = null;
+
   otpInputs.forEach((input, idx) => {
-    input.addEventListener('input', (e) => {
-      const ie = e as InputEvent;
+    input.addEventListener('input', () => {
+      if (pendingPasteDigits !== null) {
+        const pasted = pendingPasteDigits;
+        pendingPasteDigits = null;
+        setOtpCode(pasted);
+        otpInputs[Math.min(5, pasted.length - 1)].focus();
+        return;
+      }
       const clean = input.value.replace(/\D/g, '');
-      if (ie.inputType === 'insertFromPaste' || clean.length > 2) {
+      if (clean.length > 2) {
         setOtpCode(clean);
         otpInputs[Math.min(5, Math.max(0, clean.length - 1))].focus();
         return;
@@ -940,6 +955,7 @@ function bindOtpInputs(): void {
       const digit = clean.slice(-1);
       input.value = digit;
       input.classList.toggle('filled', digit !== '');
+      setStatus('send-status', null);
       if (digit && idx < 5) {
         otpInputs[idx + 1].focus();
       }
@@ -962,6 +978,7 @@ function bindOtpInputs(): void {
         otpInputs[idx - 1].focus();
         lookedUpTarget = null;
         $<HTMLDivElement>('send-target-hint').textContent = '';
+        setStatus('send-status', null);
         updateSendButton();
       } else if (e.key === 'ArrowLeft' && idx > 0) {
         otpInputs[idx - 1].focus();
@@ -972,15 +989,18 @@ function bindOtpInputs(): void {
       }
     });
 
-    // Distribute pasted 6-digit codes without calling preventDefault()
+    // Capture pasted digits without calling preventDefault(); consumed by the native input event
     input.addEventListener('paste', (e) => {
       const digits = normalizeCode(e.clipboardData?.getData('text') || '');
-      if (digits) {
-        queueMicrotask(() => {
+      if (!digits) return;
+      pendingPasteDigits = digits;
+      setTimeout(() => {
+        if (pendingPasteDigits === digits) {
+          pendingPasteDigits = null;
           setOtpCode(digits);
           otpInputs[Math.min(5, digits.length - 1)].focus();
-        });
-      }
+        }
+      }, 0);
     });
   });
 }

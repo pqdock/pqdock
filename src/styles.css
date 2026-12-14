@@ -1065,6 +1065,19 @@ textarea:focus {
   color: var(--muted);
 }
 
+.expiry-hint {
+  margin: 12px 0 0;
+  font-size: 11.5px;
+  line-height: 1.45;
+  color: var(--muted);
+  text-align: center;
+}
+
+.expiry-hint-left {
+  margin: 6px 0 0;
+  text-align: left;
+}
+
 progress.progress-bar {
   width: 100%;
   height: 3px;

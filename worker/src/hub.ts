@@ -306,13 +306,13 @@ export class TransferHub implements DurableObject {
       const code = String(body.code || '').replace(/\D/g, '');
       const failKey = `fail:${ip}`;
       const existingFail = this.rateLimits.get(failKey);
-      if (existingFail && Date.now() <= existingFail.resetAt && existingFail.count >= 5) {
-        return json({ error: 'Too many invalid codes. Wait 10 minutes.' }, 429);
+      if (existingFail && Date.now() <= existingFail.resetAt && existingFail.count >= 8) {
+        return json({ error: 'Too many invalid codes. Wait 5 minutes.' }, 429);
       }
 
       const session = this.sessions.get(code);
       if (!session || Date.now() > session.expiresAt) {
-        this.checkLimit(failKey, 5, 600_000);
+        this.checkLimit(failKey, 8, 300_000);
         return json({ error: 'Code not found or expired.' }, 404);
       }
 
