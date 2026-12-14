@@ -54,6 +54,7 @@ const DICT: Record<Lang, Record<string, string>> = {
     'send.done': 'Sent to {name}. Deleted on download or after 1 hour.',
     'send.expiry': 'Deleted immediately on download · auto-expires in 1 hour',
     'send.qrBanner': '● Sending to {name} ({code})',
+    'send.lastSent': 'Last sent to {name} ({code})',
     'send.maxErr': 'Max total size is {max}.',
     'send.limitErr': 'Encrypted payload exceeds limit.',
     'large.notice':
@@ -161,6 +162,7 @@ const DICT: Record<Lang, Record<string, string>> = {
     'send.done': '{name} cihazına gönderildi. İndirilince veya 1 saat sonra otomatik silinir.',
     'send.expiry': 'İndirilince hemen silinir · 1 saat içinde otomatik kalkar',
     'send.qrBanner': '● Hedef: {name} ({code})',
+    'send.lastSent': 'Son gönderilen: {name} ({code})',
     'send.maxErr': 'Maksimum toplam boyut {max}.',
     'send.limitErr': 'Şifrelenmiş paket limiti aşıyor.',
     'large.notice':
@@ -268,6 +270,7 @@ const DICT: Record<Lang, Record<string, string>> = {
     'send.done': 'An {name} gesendet. Wird nach Download oder nach 1 Stunde gelöscht.',
     'send.expiry': 'Nach Download sofort gelöscht · läuft nach 1 Stunde ab',
     'send.qrBanner': '● Ziel: {name} ({code})',
+    'send.lastSent': 'Zuletzt gesendet an {name} ({code})',
     'send.maxErr': 'Maximale Gesamtgröße ist {max}.',
     'send.limitErr': 'Verschlüsseltes Paket überschreitet das Limit.',
     'large.notice':
@@ -375,6 +378,7 @@ const DICT: Record<Lang, Record<string, string>> = {
     'send.done': 'Envoyé à {name}. Supprimé dès le téléchargement ou après 1 heure.',
     'send.expiry': 'Supprimé dès le téléchargement · expire automatiquement après 1 heure',
     'send.qrBanner': '● Destinataire : {name} ({code})',
+    'send.lastSent': 'Dernier envoi à {name} ({code})',
     'send.maxErr': 'Taille totale max : {max}.',
     'send.limitErr': 'Le paquet chiffré dépasse la limite.',
     'large.notice':

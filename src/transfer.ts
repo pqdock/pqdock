@@ -119,6 +119,8 @@ let pendingIncoming: {
 // Sender state
 let selectedFiles: File[] = [];
 let lookedUpTarget: { code: string; receiverName: string; pubKey: string } | null = null;
+let lastSentTarget: { code: string; receiverName: string } | null = null;
+let qrPrefilledCode = '';
 let otpInputs: HTMLInputElement[] = [];
 
 // Turnstile lazy invisible helper
@@ -681,14 +683,32 @@ function updateSendButton(): void {
       : t('send.btn');
 }
 
+function renderDropBanner(): void {
+  const banner = $<HTMLDivElement>('qr-target-banner');
+  if (lastSentTarget && (!lookedUpTarget || lookedUpTarget.code === lastSentTarget.code)) {
+    banner.textContent = t('send.lastSent', {
+      name: lastSentTarget.receiverName,
+      code: formatCode(lastSentTarget.code),
+    });
+    banner.classList.remove('hidden');
+  } else if (qrPrefilledCode && lookedUpTarget && lookedUpTarget.code === qrPrefilledCode) {
+    banner.textContent = t('send.qrBanner', {
+      name: lookedUpTarget.receiverName,
+      code: formatCode(lookedUpTarget.code),
+    });
+    banner.classList.remove('hidden');
+  } else {
+    banner.classList.add('hidden');
+  }
+}
+
 async function lookupCode(code: string): Promise<void> {
   const hint = $<HTMLDivElement>('send-target-hint');
-  const banner = $<HTMLDivElement>('qr-target-banner');
   if (code.length !== 6) {
     lookedUpTarget = null;
     hint.className = 'target-feedback';
     hint.textContent = '';
-    banner.classList.add('hidden');
+    renderDropBanner();
     updateSendButton();
     return;
   }
@@ -705,14 +725,12 @@ async function lookupCode(code: string): Promise<void> {
     lookedUpTarget = res;
     hint.className = 'target-feedback ready';
     hint.textContent = `● ${res.receiverName}`;
-    banner.textContent = t('send.qrBanner', { name: res.receiverName, code: formatCode(code) });
-    banner.classList.remove('hidden');
   } catch (err) {
     lookedUpTarget = null;
     hint.className = 'target-feedback err';
     hint.textContent = (err as Error).message;
-    banner.classList.add('hidden');
   }
+  renderDropBanner();
   updateSendButton();
 }
 
@@ -913,6 +931,10 @@ async function handleSend(): Promise<void> {
     } finally {
       await encrypted.cleanup?.();
     }
+
+    lastSentTarget = { code, receiverName: target.receiverName };
+    if (qrPrefilledCode === code) qrPrefilledCode = '';
+    renderDropBanner();
 
     setProgress('send-progress', null);
     $<HTMLSpanElement>('send-sas-value').textContent = encrypted.sas || '—';
@@ -1120,6 +1142,7 @@ function updateLocalizedDynamicUI(): void {
   if (lastReceivedFiles.length > 0) {
     renderReceivedFileList();
   }
+  renderDropBanner();
   updateSendButton();
 }
 
@@ -1177,6 +1200,7 @@ async function boot(): Promise<void> {
   // Pre-fill target code if opened by scanning a QR code (?to=215-345)
   const prefill = normalizeCode(new URLSearchParams(window.location.search).get('to') || '');
   if (prefill.length === 6) {
+    qrPrefilledCode = prefill;
     setOtpCode(prefill);
   }
 }
