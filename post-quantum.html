@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PQdock | Post-Quantum</title>
+    <meta
+      name="description"
+      content="Technical specification of pqdock's Hybrid ML-KEM-768 (FIPS 203) + X25519 + AES-256-GCM cryptography and PQE1 binary format."
+    />
+    <link rel="icon" type="image/svg+xml" href="/logo/favicon.svg" />
+    <link rel="stylesheet" href="/src/styles.css" />
+  </head>
+  <body>
+    <div class="shell shell-doc">
+      <header class="topbar">
+        <a class="brand" href="/" aria-label="pqdock">
+          <span class="brand-wordmark"><span class="brand-pq">pq</span><span class="brand-dock">dock</span></span>
+        </a>
+        <nav class="nav" aria-label="Primary">
+          <a href="/" data-i18n="nav.transfer">Transfer</a>
+          <a href="/encrypt" data-i18n="nav.encrypt">Encrypt</a>
+        </nav>
+        <div class="topbar-right">
+          <div class="lang-wrap" id="lang-switcher"></div>
+        </div>
+      </header>
+
+      <main class="vault prose" data-doc="post-quantum">
+        <h1>Post-Quantum Specification (PQE1)</h1>
+        <p>
+          Both transfers and the offline <a href="/encrypt">Encrypt</a> tool use the same open
+          <code>PQE1</code> binary format.
+        </p>
+
+        <h2>Primitives</h2>
+        <ul>
+          <li><strong>Hybrid KEM:</strong> NIST FIPS 203 <code>ML-KEM-768</code> + classical <code>X25519</code> ECDH.</li>
+          <li><strong>Key derivation:</strong> <code>HKDF-SHA-256</code> (hybrid) or <code>PBKDF2-HMAC-SHA-256</code> at 600,000 iterations (passphrase).</li>
+          <li><strong>Bulk encryption:</strong> <code>AES-256-GCM</code> via native Web Crypto API in 4 MiB authenticated chunks.</li>
+        </ul>
+
+        <h2>Why hybrid</h2>
+        <p>
+          An attacker must break both ML-KEM-768 and X25519 to recover the session key, defending
+          against both future quantum decryption ("harvest now, decrypt later") and unforeseen
+          classical weaknesses.
+        </p>
+
+        <h2>Binary layout</h2>
+        <pre>Magic:             4 bytes   "PQE1" (0x50 0x51 0x45 0x31)
+Mode:              1 byte    0x01 = Hybrid ML-KEM-768 + X25519
+                             0x02 = Passphrase PBKDF2-HMAC-SHA-256
+
+[Mode 0x01]
+  kemCiphertext:   1088 bytes (ML-KEM-768 ciphertext)
+  ephX25519Pub:      32 bytes (sender ephemeral X25519 public key)
+  hkdfSalt:          32 bytes (CSPRNG salt)
+
+[Mode 0x02]
+  pbkdf2Salt:        32 bytes (CSPRNG salt)
+  iterations:         4 bytes (uint32 big-endian, 600000)
+
+[Envelope]
+  baseNonce:         12 bytes (chunk i uses baseNonce XOR uint64BE(i))
+  encMetaLen:         4 bytes (uint32 big-endian)
+  encMeta:        encMetaLen  (AES-256-GCM of JSON {name, type, size}, idx=0)
+
+[Chunks: idx = 1..N, 4 MiB plaintext]
+  encChunkLen:        4 bytes (uint32 big-endian)
+  encChunk:       encChunkLen (AES-256-GCM, AAD="PQE1-CHUNK:&lt;i&gt;:&lt;isFinal&gt;")</pre>
+      </main>
+
+      <footer class="footer">
+        <span>pqdock</span>
+        <div class="footer-links">
+          <a href="/" data-i18n="nav.transfer">Transfer</a>
+          <a href="/how-it-works" data-i18n="footer.how">How it works</a>
+          <a href="/faq" data-i18n="footer.faq">FAQ</a>
+          <a href="/privacy" data-i18n="footer.privacy">Privacy</a>
+          <a href="https://github.com/pqdock/pqdock" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        </div>
+      </footer>
+    </div>
+
+    <script type="module" src="/src/docs.ts"></script>
+  </body>
+</html>

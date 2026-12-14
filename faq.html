@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PQdock | FAQ</title>
+    <meta name="description" content="Answers about pqdock limits, expiry, post-quantum encryption, and privacy." />
+    <link rel="icon" type="image/svg+xml" href="/logo/favicon.svg" />
+    <link rel="stylesheet" href="/src/styles.css" />
+  </head>
+  <body>
+    <div class="shell shell-doc">
+      <header class="topbar">
+        <a class="brand" href="/" aria-label="pqdock">
+          <span class="brand-wordmark"><span class="brand-pq">pq</span><span class="brand-dock">dock</span></span>
+        </a>
+        <nav class="nav" aria-label="Primary">
+          <a href="/" data-i18n="nav.transfer">Transfer</a>
+          <a href="/encrypt" data-i18n="nav.encrypt">Encrypt</a>
+        </nav>
+        <div class="topbar-right">
+          <div class="lang-wrap" id="lang-switcher"></div>
+        </div>
+      </header>
+
+      <main class="vault prose" data-doc="faq">
+        <h1>FAQ</h1>
+
+        <h2>Can pqdock read my files or filenames?</h2>
+        <p>
+          No. Both the filename and contents are encrypted in your browser before upload. Our
+          server only routes the 6-digit code and short-lived presigned storage URLs.
+        </p>
+
+        <h2>How long are files stored?</h2>
+        <p>
+          Files are deleted immediately after download (or decline). Any uncollected file is
+          automatically purged after 1 hour.
+        </p>
+
+        <h2>What is the file size limit?</h2>
+        <p>
+          Up to 2 GB total (and up to 50 files) per transfer. Transfers up to 150 MB run directly
+          in memory; larger files stream in 4 MiB chunks via your browser's Origin Private File
+          System (OPFS) so RAM stays low. For transfers over 500 MB, keep the tab open on a stable
+          connection (interrupted uploads must restart), use normal (non-Private) browsing mode, and
+          ensure roughly 2× the file size in free local storage.
+        </p>
+
+        <h2>Why does Transfer show an ad while Encrypt does not?</h2>
+        <p>
+          A single ad on Transfer funds the cloud relay so transfers stay free without accounts.
+          The <a href="/encrypt">Encrypt</a> page runs strictly offline with zero ads and zero
+          third-party scripts.
+        </p>
+
+        <h2>Does Encrypt really work offline?</h2>
+        <p>
+          Yes. Once loaded, you can turn on Airplane Mode and encrypt or decrypt files locally.
+          The browser itself enforces <code>connect-src 'none'</code> on that route.
+        </p>
+
+        <h2>Is pqdock open source?</h2>
+        <p>
+          Yes. Both the client-side post-quantum cryptography and the relay backend are open source
+          on <a href="https://github.com/pqdock/pqdock" target="_blank" rel="noopener noreferrer">GitHub</a>
+          so anyone can inspect every line or self-host their own instance.
+        </p>
+      </main>
+
+      <footer class="footer">
+        <span>pqdock</span>
+        <div class="footer-links">
+          <a href="/" data-i18n="nav.transfer">Transfer</a>
+          <a href="/how-it-works" data-i18n="footer.how">How it works</a>
+          <a href="/post-quantum" data-i18n="footer.pq">Post-Quantum</a>
+          <a href="/privacy" data-i18n="footer.privacy">Privacy</a>
+          <a href="https://github.com/pqdock/pqdock" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        </div>
+      </footer>
+    </div>
+
+    <script type="module" src="/src/docs.ts"></script>
+  </body>
+</html>

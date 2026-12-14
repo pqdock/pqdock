@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 360" width="360" height="360">
+  <g id="pqdock-emblem" transform="translate(-220, -140)">
+    
+    <path d="M 376.6,452.9 A 135,135 0 0 1 392.9,185.2" fill="none" stroke="#0061FF" stroke-width="11" stroke-linecap="round" />
+    
+    <path d="M 378,170 L 395,185.2 L 378,200.4" fill="none" stroke="#0061FF" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" />
+    
+    <circle cx="265" cy="320" r="16" fill="#0061FF" />
+
+    
+    <path d="M 423.4,187.1 A 135,135 0 0 1 407.1,454.8" fill="none" stroke="#0F172A" stroke-width="11" stroke-linecap="round" />
+    
+    <path d="M 422,439.6 L 405,454.8 L 422,470" fill="none" stroke="#0F172A" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" />
+    
+    <circle cx="535" cy="320" r="16" fill="#0F172A" />
+
+    
+    <g id="data-cube" fill="#0061FF">
+      <path d="M 400,226 L 462.5,262 L 400,298 L 337.5,262 Z" />
+      <path d="M 334,268 L 396.5,304 L 396.5,376 L 334,340 Z" />
+      <path d="M 466,268 L 403.5,304 L 403.5,376 L 466,340 Z" />
+    </g>
+
+    
+    <path id="dock-cradle" d="M 300,309 L 322,296 L 322,347 L 400,392 L 478,347 L 478,296 L 500,309 L 500,359 L 400,417 L 300,359 Z" fill="#0F172A" />
+  </g>
+</svg>

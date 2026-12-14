@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PQdock | Privacy</title>
+    <meta name="description" content="pqdock privacy policy covering ephemeral file relay, device cookies, bot protection, and Google AdSense." />
+    <link rel="icon" type="image/svg+xml" href="/logo/favicon.svg" />
+    <link rel="stylesheet" href="/src/styles.css" />
+  </head>
+  <body>
+    <div class="shell shell-doc">
+      <header class="topbar">
+        <a class="brand" href="/" aria-label="pqdock">
+          <span class="brand-wordmark"><span class="brand-pq">pq</span><span class="brand-dock">dock</span></span>
+        </a>
+        <nav class="nav" aria-label="Primary">
+          <a href="/" data-i18n="nav.transfer">Transfer</a>
+          <a href="/encrypt" data-i18n="nav.encrypt">Encrypt</a>
+        </nav>
+        <div class="topbar-right">
+          <div class="lang-wrap" id="lang-switcher"></div>
+        </div>
+      </header>
+
+      <main class="vault prose" data-doc="privacy">
+        <h1>Privacy Policy</h1>
+        <p><strong>Effective date:</strong> December 2026</p>
+
+        <h2>1. Zero-knowledge file relay</h2>
+        <p>
+          pqdock never sees unencrypted file contents or filenames. All transfers are encrypted
+          client-side using Hybrid ML-KEM-768 + X25519 and AES-256-GCM before upload and deleted
+          immediately upon delivery or within 1 hour. For files over 150 MB, temporary browser-local
+          OPFS storage is used solely on your device during streaming and automatically cleared
+          afterward.
+        </p>
+
+        <h2>2. Device session cookie</h2>
+        <p>
+          We set one first-party, HMAC-signed <code>HttpOnly</code> cookie (<code>pqdock_id</code>)
+          to keep your pseudonymous device handle (such as <code>joker-2134</code>) across visits.
+          It stores no personal data and can be rotated anytime from the header.
+        </p>
+
+        <h2>3. Abuse prevention</h2>
+        <p>
+          Transfer creation endpoints use temporary in-memory IP rate limits and Cloudflare
+          Turnstile bot verification to protect relay infrastructure. Counters expire automatically
+          and are never logged long-term.
+        </p>
+
+        <h2>4. Advertising (Google AdSense)</h2>
+        <p>
+          The Transfer page may display advertisements served by Google AdSense. Third-party
+          vendors, including Google, use cookies to serve ads based on prior visits to this or
+          other websites. You can manage personalized ad settings at
+          <a href="https://adssettings.google.com" rel="noopener noreferrer" target="_blank">Google Ads Settings</a>.
+        </p>
+
+        <h2>5. Offline encryptor isolation</h2>
+        <p>
+          The <a href="/encrypt">Encrypt</a> page loads no Google AdSense, no Turnstile, and no
+          external scripts, and enforces <code>Content-Security-Policy: connect-src 'none'</code>.
+        </p>
+
+        <h2>6. Contact</h2>
+        <p>
+          For privacy or security inquiries, contact <a href="mailto:info@pqdock.com">info@pqdock.com</a>.
+        </p>
+      </main>
+
+      <footer class="footer">
+        <span>pqdock</span>
+        <div class="footer-links">
+          <a href="/" data-i18n="nav.transfer">Transfer</a>
+          <a href="/how-it-works" data-i18n="footer.how">How it works</a>
+          <a href="/post-quantum" data-i18n="footer.pq">Post-Quantum</a>
+          <a href="/faq" data-i18n="footer.faq">FAQ</a>
+          <a href="https://github.com/pqdock/pqdock" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        </div>
+      </footer>
+    </div>
+
+    <script type="module" src="/src/docs.ts"></script>
+  </body>
+</html>

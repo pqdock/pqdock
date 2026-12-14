@@ -1,0 +1,36 @@
+name = "pqdock"
+main = "worker/src/index.ts"
+compatibility_date = "2025-02-01"
+# Uncomment once a Custom Domain is attached to disable *.workers.dev URLs:
+# workers_dev = false
+# preview_urls = false
+
+[assets]
+directory = "./dist"
+binding = "ASSETS"
+run_worker_first = true
+
+[[r2_buckets]]
+binding = "BUCKET"
+bucket_name = "pqdock-ephemeral"
+
+[[durable_objects.bindings]]
+name = "HUB"
+class_name = "TransferHub"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["TransferHub"]
+
+[vars]
+MAX_FILE_BYTES = "2147483648"
+CODE_TTL_SECONDS = "300"
+DAILY_UPLOAD_CAP = "50000"
+R2_BUCKET_NAME = "pqdock-ephemeral"
+# Set DEV_BLOB_PROXY = "false" in production once R2 SigV4 secrets are configured.
+DEV_BLOB_PROXY = "true"
+# Optional public Turnstile site key (exposed to Transfer page via /api/config)
+TURNSTILE_SITE_KEY = ""
+# Optional AdSense publisher ID and slot ID (exposed to Transfer page via /api/config)
+ADSENSE_CLIENT = ""
+ADSENSE_SLOT = ""

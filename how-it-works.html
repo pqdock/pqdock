@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PQdock | How It Works</title>
+    <meta
+      name="description"
+      content="How pqdock transfers files between devices with a 6-digit code, ephemeral ML-KEM-768 keys, and auto-deleting zero-knowledge storage."
+    />
+    <link rel="icon" type="image/svg+xml" href="/logo/favicon.svg" />
+    <link rel="stylesheet" href="/src/styles.css" />
+  </head>
+  <body>
+    <div class="shell shell-doc">
+      <header class="topbar">
+        <a class="brand" href="/" aria-label="pqdock">
+          <span class="brand-wordmark"><span class="brand-pq">pq</span><span class="brand-dock">dock</span></span>
+        </a>
+        <nav class="nav" aria-label="Primary">
+          <a href="/" data-i18n="nav.transfer">Transfer</a>
+          <a href="/encrypt" data-i18n="nav.encrypt">Encrypt</a>
+        </nav>
+        <div class="topbar-right">
+          <div class="lang-wrap" id="lang-switcher"></div>
+        </div>
+      </header>
+
+      <main class="vault prose" data-doc="how-it-works">
+        <h1>How it works</h1>
+        <p>
+          pqdock moves files between devices using a 6-digit receiving code. No accounts, no chat
+          apps, and no links to copy between screens.
+        </p>
+
+        <h2>1. Session device identity</h2>
+        <p>
+          Your browser is assigned a random name such as <code>joker-2134</code> stored in an
+          HMAC-signed <code>HttpOnly</code> cookie. No email or phone number is collected, and you
+          can roll a new name anytime.
+        </p>
+
+        <h2>2. Ephemeral 6-digit code</h2>
+        <p>
+          The receiving browser generates an ephemeral post-quantum keypair
+          (<code>ML-KEM-768 + X25519</code>) in memory and registers only the public key under a
+          temporary 6-digit code such as <code>215-345</code>. The private key never leaves the
+          device.
+        </p>
+        <p>
+          The 6-digit code is never used as an encryption password. It is a rate-limited lookup
+          token pointing the sender to the receiver's full public key.
+        </p>
+
+        <h2>3. Client-side encryption &amp; auto-delete relay</h2>
+        <ol>
+          <li>The sender drops one or more files (up to 50 files / 2 GB total) and enters <code>215-345</code> (or scans the QR code).</li>
+          <li>The sender's browser encrypts both metadata (filenames, MIME types) and chunked data into a single <code>.pqe</code> ciphertext blob.</li>
+          <li>The ciphertext uploads straight to private object storage via a 1-hour presigned URL locked to the exact encrypted byte size.</li>
+          <li>The receiver approves the incoming transfer, streams and decrypts the blob locally, and triggers immediate deletion from storage.</li>
+          <li>Any uncollected or declined blob expires automatically within 1 hour.</li>
+        </ol>
+
+        <h2>4. Multiple files, separate downloads (no .zip)</h2>
+        <p>
+          When you send multiple files at once, pqdock packs them with an encrypted manifest into
+          one single <code>PQE1</code> upload (keeping relay latency and storage overhead identical
+          to a single file). After the receiver approves and decrypts locally, the browser splits
+          the bundle back into each original file so every file can be saved individually or all at
+          once — with no archive extraction needed.
+        </p>
+
+        <h2>5. Large files &amp; OPFS streaming (up to 2 GB)</h2>
+        <p>
+          Files up to 150 MB are encrypted and decrypted directly in RAM for instant speed and full
+          Incognito / Private browsing compatibility. For larger files (150 MB to 2 GB), pqdock
+          automatically streams 4 MiB encrypted chunks through your browser's private local storage
+          (Origin Private File System / OPFS) instead of loading the entire file into memory.
+        </p>
+        <p>
+          For files over 500 MB, make sure your device has roughly <strong>2× the file size</strong>
+          in free disk space, use a normal (non-Private) browser window, and keep the tab open on a
+          stable connection — interrupted large uploads cannot resume and must be restarted.
+          Temporary OPFS files are deleted automatically as soon as the transfer finishes or when
+          you next open pqdock.
+        </p>
+
+        <h2>6. Verification fingerprint</h2>
+        <p>
+          Both sides display an 8-character code (for example, <code>A7F2-9C1E</code>) derived from
+          the hybrid shared secret so you can confirm no key substitution occurred on sensitive
+          transfers.
+        </p>
+      </main>
+
+      <footer class="footer">
+        <span>pqdock</span>
+        <div class="footer-links">
+          <a href="/" data-i18n="nav.transfer">Transfer</a>
+          <a href="/post-quantum" data-i18n="footer.pq">Post-Quantum</a>
+          <a href="/faq" data-i18n="footer.faq">FAQ</a>
+          <a href="/privacy" data-i18n="footer.privacy">Privacy</a>
+          <a href="https://github.com/pqdock/pqdock" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        </div>
+      </footer>
+    </div>
+
+    <script type="module" src="/src/docs.ts"></script>
+  </body>
+</html>
