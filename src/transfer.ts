@@ -637,11 +637,20 @@ async function handleIncomingReady(
 
 async function registerReceiverCode(): Promise<void> {
   const btn = $<HTMLButtonElement>('receive-refresh');
+  const copyBtn = $<HTMLButtonElement>('receive-copy');
+  const qrBtn = $<HTMLButtonElement>('receive-qr-toggle');
+  const loadingEl = $<HTMLDivElement>('receive-loading');
+  const codeEl = $<HTMLDivElement>('receive-code');
+
   btn.disabled = true;
+  copyBtn.disabled = true;
+  qrBtn.disabled = true;
   if (pendingIncoming) {
     void declineIncoming();
   }
-  $<HTMLDivElement>('receive-code').textContent = '···-···';
+  loadingEl.classList.remove('hidden');
+  codeEl.classList.add('hidden');
+  setStatus('receive-status', null);
 
   try {
     receiverKeys = generateHybridKeyPair();
@@ -662,12 +671,18 @@ async function registerReceiverCode(): Promise<void> {
     activeToken = data.token;
     activeExpiresAt = data.expiresAt;
 
-    $<HTMLDivElement>('receive-code').textContent = formatCode(data.code);
+    codeEl.textContent = formatCode(data.code);
+    loadingEl.classList.add('hidden');
+    codeEl.classList.remove('hidden');
+    copyBtn.disabled = false;
+    qrBtn.disabled = false;
     updateQr(data.code);
     startCountdown();
     connectReceiverSocket(data.code, data.token);
   } catch (err) {
-    $<HTMLDivElement>('receive-code').textContent = '--- ---';
+    loadingEl.classList.add('hidden');
+    codeEl.textContent = '--- ---';
+    codeEl.classList.remove('hidden');
     setStatus('receive-status', (err as Error).message, 'err');
   } finally {
     btn.disabled = false;

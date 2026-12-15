@@ -458,6 +458,132 @@ a:hover {
   overflow: hidden;
 }
 
+.vault-split {
+  max-width: 760px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: stretch;
+}
+
+.vault-pane {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.vault-send {
+  background: var(--surface);
+}
+
+.pane-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 12px 24px;
+  border-bottom: 1px solid var(--line);
+  min-height: 41px;
+}
+
+.pane-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.pane-icon {
+  color: var(--blue);
+  flex-shrink: 0;
+}
+
+.vault-split .drop-stage {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 240px;
+  padding: 36px 26px;
+}
+
+.vault-split .send-stage {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 22px 24px 24px;
+}
+
+.vault-receive {
+  padding: 0;
+  background: var(--bay);
+  border-left: 1px solid var(--line);
+}
+
+.vault-receive-body {
+  flex: 1;
+  padding: 26px 26px 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.receive-kicker {
+  margin: 0 0 6px;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.code-slot {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+.code-loading {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid var(--line-strong);
+  border-top-color: var(--blue);
+  border-radius: 50%;
+  animation: pq-spin 0.7s linear infinite;
+  flex-shrink: 0;
+}
+
+@keyframes pq-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.vault-receive .code-value {
+  font-size: 32px;
+  margin-bottom: 0;
+}
+
+.receive-hint {
+  margin: 12px 0 0;
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
 /* Primary Focal Drop Area */
 .drop-stage {
   padding: 40px 26px;
@@ -730,6 +856,8 @@ a:hover {
 }
 
 .bay-timer {
+  font-size: 11.5px;
+  font-weight: 500;
   color: var(--faint);
   font-variant-numeric: tabular-nums;
 }
@@ -1278,6 +1406,24 @@ progress.progress-bar::-moz-progress-bar {
   }
   .display-title {
     font-size: 26px;
+  }
+}
+
+@media (max-width: 740px) {
+  .vault-split {
+    max-width: 480px;
+    grid-template-columns: 1fr;
+  }
+  .vault-receive {
+    border-left: none;
+    border-top: 1px solid var(--line);
+  }
+  .vault-split .drop-stage {
+    min-height: 0;
+    padding: 32px 20px;
+  }
+  .vault-receive-body {
+    padding: 20px 22px 22px;
   }
 }
 

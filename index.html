@@ -67,68 +67,91 @@
           </p>
         </header>
 
-        <!-- 2. Centered Interactive Vault -->
-        <main class="vault" id="slip-root">
-          <!-- STAGE 1: Clean focal drop target with bare upward arrow -->
-          <div class="drop-stage" id="send-dropzone" role="button" tabindex="0">
-            <div class="qr-banner hidden" id="qr-target-banner"></div>
-            <svg class="drop-arrow" width="32" height="32" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <path d="M12 19V5M12 5L6 11M12 5L18 11" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
-            </svg>
-            <p class="drop-title" id="drop-title" data-i18n="drop.title">Drop files to send</p>
-            <p class="drop-sub" id="send-drop-sub">or click to browse · up to 2.0 GB</p>
-            <input id="send-file-input" type="file" multiple class="hidden" />
-          </div>
-
-          <!-- STAGE 2: File(s) chosen -> 6-slot OTP code input -->
-          <div class="send-stage hidden" id="send-stage">
-            <div class="file-pill">
-              <div class="file-pill-info">
-                <div class="file-pill-name" id="send-file-name"></div>
-                <div class="file-pill-size" id="send-file-size"></div>
-              </div>
-              <div class="row">
-                <button class="chip-btn" id="send-file-add" type="button" data-i18n="send.addMore">+ Add</button>
-                <button class="icon-btn" id="send-file-clear" type="button" title="Remove all" aria-label="Remove all">✕</button>
-              </div>
-            </div>
-            <div class="file-list hidden" id="send-file-list"></div>
-            <p class="large-notice hidden" id="send-large-notice" data-i18n="large.notice"></p>
-
-            <p class="otp-prompt" data-i18n="otp.prompt">Receiver's 6-digit code</p>
-            <div class="otp-row" id="otp-row" aria-label="Receiver's 6-digit code">
-              <input class="otp-box" type="text" inputmode="numeric" autocomplete="one-time-code" aria-label="Digit 1" />
-              <input class="otp-box" type="text" inputmode="numeric" autocomplete="off" aria-label="Digit 2" />
-              <input class="otp-box" type="text" inputmode="numeric" autocomplete="off" aria-label="Digit 3" />
-              <span class="otp-dash" aria-hidden="true">–</span>
-              <input class="otp-box" type="text" inputmode="numeric" autocomplete="off" aria-label="Digit 4" />
-              <input class="otp-box" type="text" inputmode="numeric" autocomplete="off" aria-label="Digit 5" />
-              <input class="otp-box" type="text" inputmode="numeric" autocomplete="off" aria-label="Digit 6" />
+        <!-- 2. Centered Side-by-Side Send | Receive Vault -->
+        <main class="vault vault-split" id="slip-root">
+          <!-- LEFT: SEND PANE -->
+          <section class="vault-pane vault-send" aria-label="Send files">
+            <div class="pane-head">
+              <span class="pane-label">
+                <svg class="pane-icon" width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M8 12.5V3.5M8 3.5L4.5 7M8 3.5L11.5 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                <span data-i18n="pane.send">Send</span>
+              </span>
             </div>
 
-            <div class="target-feedback" id="send-target-hint"></div>
-
-            <div class="send-actions">
-              <button class="btn" id="send-btn" type="button" disabled data-i18n="send.btn">Send</button>
+            <!-- STAGE 1: Clean focal drop target with bare upward arrow -->
+            <div class="drop-stage" id="send-dropzone" role="button" tabindex="0">
+              <div class="qr-banner hidden" id="qr-target-banner"></div>
+              <svg class="drop-arrow" width="32" height="32" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M12 19V5M12 5L6 11M12 5L18 11" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <p class="drop-title" id="drop-title" data-i18n="drop.title">Drop files to send</p>
+              <p class="drop-sub" id="send-drop-sub">or click to browse · up to 2.0 GB</p>
+              <input id="send-file-input" type="file" multiple class="hidden" />
             </div>
-            <p class="expiry-hint" data-i18n="send.expiry">Deleted immediately on download · auto-expires in 1 hour</p>
 
-            <progress class="progress-bar hidden" id="send-progress" value="0" max="100"></progress>
-            <p class="status-line status-center hidden" id="send-status"></p>
-            <p class="sas-line status-center hidden" id="send-sas-row">
-              <span data-i18n="verify">Verify</span> <strong id="send-sas-value">—</strong>
-            </p>
-          </div>
-
-          <!-- ALWAYS-READY RECEIVE CHANNEL BAY -->
-          <section class="bay" aria-label="Receive on this device">
-            <div class="bay-top">
-              <div class="bay-left">
-                <div class="bay-kicker">
-                  <span data-i18n="recv.kicker">Receive code</span>
-                  <span class="bay-timer" id="receive-timer"></span>
+            <!-- STAGE 2: File(s) chosen -> 6-slot OTP code input -->
+            <div class="send-stage hidden" id="send-stage">
+              <div class="file-pill">
+                <div class="file-pill-info">
+                  <div class="file-pill-name" id="send-file-name"></div>
+                  <div class="file-pill-size" id="send-file-size"></div>
                 </div>
-                <div class="code-value" id="receive-code" title="Click to copy">···-···</div>
+                <div class="row">
+                  <button class="chip-btn" id="send-file-add" type="button" data-i18n="send.addMore">+ Add</button>
+                  <button class="icon-btn" id="send-file-clear" type="button" title="Remove all" aria-label="Remove all">✕</button>
+                </div>
+              </div>
+              <div class="file-list hidden" id="send-file-list"></div>
+              <p class="large-notice hidden" id="send-large-notice" data-i18n="large.notice"></p>
+
+              <p class="otp-prompt" data-i18n="otp.prompt">Receiver's 6-digit code</p>
+              <div class="otp-row" id="otp-row" aria-label="Receiver's 6-digit code">
+                <input class="otp-box" type="text" inputmode="numeric" autocomplete="one-time-code" aria-label="Digit 1" />
+                <input class="otp-box" type="text" inputmode="numeric" autocomplete="off" aria-label="Digit 2" />
+                <input class="otp-box" type="text" inputmode="numeric" autocomplete="off" aria-label="Digit 3" />
+                <span class="otp-dash" aria-hidden="true">–</span>
+                <input class="otp-box" type="text" inputmode="numeric" autocomplete="off" aria-label="Digit 4" />
+                <input class="otp-box" type="text" inputmode="numeric" autocomplete="off" aria-label="Digit 5" />
+                <input class="otp-box" type="text" inputmode="numeric" autocomplete="off" aria-label="Digit 6" />
+              </div>
+
+              <div class="target-feedback" id="send-target-hint"></div>
+
+              <div class="send-actions">
+                <button class="btn" id="send-btn" type="button" disabled data-i18n="send.btn">Send</button>
+              </div>
+              <p class="expiry-hint" data-i18n="send.expiry">Deleted immediately on download · auto-expires in 1 hour</p>
+
+              <progress class="progress-bar hidden" id="send-progress" value="0" max="100"></progress>
+              <p class="status-line status-center hidden" id="send-status"></p>
+              <p class="sas-line status-center hidden" id="send-sas-row">
+                <span data-i18n="verify">Verify</span> <strong id="send-sas-value">—</strong>
+              </p>
+            </div>
+          </section>
+
+          <!-- RIGHT: RECEIVE PANE -->
+          <section class="vault-pane vault-receive" aria-label="Receive on this device">
+            <div class="pane-head">
+              <span class="pane-label">
+                <svg class="pane-icon" width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M8 3.5V12.5M8 12.5L4.5 9M8 12.5L11.5 9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                <span data-i18n="pane.receive">Receive</span>
+              </span>
+              <span class="bay-timer" id="receive-timer"></span>
+            </div>
+
+            <div class="vault-receive-body">
+              <p class="receive-kicker" data-i18n="recv.kicker">Code to receive files</p>
+              <div class="code-slot">
+                <div class="code-loading" id="receive-loading" role="status" aria-live="polite">
+                  <span class="spinner" aria-hidden="true"></span>
+                  <span data-i18n="recv.generating">Generating code…</span>
+                </div>
+                <div class="code-value hidden" id="receive-code" title="Click to copy">···-···</div>
               </div>
 
               <div class="bay-actions">
@@ -144,41 +167,42 @@
                 <button class="chip-btn" id="receive-copy" type="button" data-i18n="recv.copy">Copy</button>
                 <button class="chip-btn" id="receive-refresh" type="button" title="New code" aria-label="New code">↻</button>
               </div>
-            </div>
 
-            <div class="qr-wrap hidden" id="qr-wrap">
-              <div id="qr-svg" aria-label="Receiving QR code"></div>
-              <span id="qr-caption"></span>
-            </div>
-
-            <progress class="ttl-bar" id="receive-ttl-bar" value="100" max="100" aria-hidden="true"></progress>
-
-            <div class="incoming-card hidden" id="receive-prompt">
-              <div class="incoming-meta">
-                <strong id="incoming-from"></strong>
-                <span id="incoming-size"></span>
+              <div class="qr-wrap hidden" id="qr-wrap">
+                <div id="qr-svg" aria-label="Receiving QR code"></div>
+                <span id="qr-caption"></span>
               </div>
-              <div class="incoming-sas">
-                <span data-i18n="verify">Verify</span> <strong id="incoming-sas">—</strong>
+
+              <progress class="ttl-bar" id="receive-ttl-bar" value="100" max="100" aria-hidden="true"></progress>
+              <p class="receive-hint" data-i18n="recv.hint">Enter this code or scan QR on your other device.</p>
+
+              <div class="incoming-card hidden" id="receive-prompt">
+                <div class="incoming-meta">
+                  <strong id="incoming-from"></strong>
+                  <span id="incoming-size"></span>
+                </div>
+                <div class="incoming-sas">
+                  <span data-i18n="verify">Verify</span> <strong id="incoming-sas">—</strong>
+                </div>
+                <p class="expiry-hint expiry-hint-left" data-i18n="recv.expiry">Deleted on download or decline · auto-expires in 1 hour</p>
+                <p class="large-notice hidden" id="receive-large-notice" data-i18n="large.notice"></p>
+                <div class="row mt-12">
+                  <button class="btn btn-sm" id="receive-accept" type="button" data-i18n="recv.accept">Accept &amp; download</button>
+                  <button class="chip-btn" id="receive-decline" type="button" data-i18n="recv.decline">Decline</button>
+                </div>
               </div>
-              <p class="expiry-hint expiry-hint-left" data-i18n="recv.expiry">Deleted on download or decline · auto-expires in 1 hour</p>
-              <p class="large-notice hidden" id="receive-large-notice" data-i18n="large.notice"></p>
-              <div class="row mt-12">
-                <button class="btn btn-sm" id="receive-accept" type="button" data-i18n="recv.accept">Accept &amp; download</button>
-                <button class="chip-btn" id="receive-decline" type="button" data-i18n="recv.decline">Decline</button>
+
+              <progress class="progress-bar hidden" id="receive-progress" value="0" max="100"></progress>
+              <p class="status-line hidden" id="receive-status"></p>
+
+              <div class="recv-files hidden" id="receive-file-list"></div>
+
+              <div class="row-between mt-12 hidden" id="receive-done-row">
+                <p class="sas-line m-0" id="receive-sas-row">
+                  <span data-i18n="verify">Verify</span> <strong id="receive-sas-value">—</strong>
+                </p>
+                <button class="chip-btn" id="receive-save-again" type="button" data-i18n="recv.saveAgain">Save again</button>
               </div>
-            </div>
-
-            <progress class="progress-bar hidden" id="receive-progress" value="0" max="100"></progress>
-            <p class="status-line hidden" id="receive-status"></p>
-
-            <div class="recv-files hidden" id="receive-file-list"></div>
-
-            <div class="row-between mt-12 hidden" id="receive-done-row">
-              <p class="sas-line m-0" id="receive-sas-row">
-                <span data-i18n="verify">Verify</span> <strong id="receive-sas-value">—</strong>
-              </p>
-              <button class="chip-btn" id="receive-save-again" type="button" data-i18n="recv.saveAgain">Save again</button>
             </div>
           </section>
         </main>
