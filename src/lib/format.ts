@@ -10,6 +10,12 @@ export function formatBytes(bytes: number): string {
   return `${v.toFixed(v >= 10 ? 1 : 2)} ${units[u]}`;
 }
 
+export function formatMbps(bytesPerSec: number): string {
+  const mbps = (bytesPerSec * 8) / 1_000_000;
+  if (mbps >= 1) return `${mbps.toFixed(mbps >= 100 ? 0 : 1)} Mbps`;
+  return `${Math.max(1, Math.round(mbps * 1000))} Kbps`;
+}
+
 export function formatCode(digits: string): string {
   const clean = digits.replace(/\D/g, '').slice(0, 6);
   if (clean.length <= 3) return clean;

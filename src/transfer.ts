@@ -13,6 +13,7 @@ import {
   formatBytes,
   formatCode,
   formatCountdown,
+  formatMbps,
   normalizeCode,
   triggerDownload,
 } from './lib/format';
@@ -410,20 +411,47 @@ async function cleanupLastReceived(): Promise<void> {
   if (fn) await fn().catch(() => {});
 }
 
+function createTransferMeter() {
+  const samples: Array<{ t: number; b: number }> = [];
+  let lastRender = 0;
+
+  return (loaded: number, total: number, force = false): string | null => {
+    const now = performance.now();
+    samples.push({ t: now, b: loaded });
+    while (samples.length > 2 && now - samples[0].t > 1500) {
+      samples.shift();
+    }
+    if (!force && now - lastRender < 180) return null;
+    lastRender = now;
+
+    const first = samples[0];
+    const dt = (now - first.t) / 1000;
+    const speed = dt > 0.15 && loaded > first.b ? ` · ${formatMbps((loaded - first.b) / dt)}` : '';
+    const clamped = total > 0 ? Math.min(loaded, total) : loaded;
+    const ratio = total > 0 ? `${formatBytes(clamped)} / ${formatBytes(total)}` : formatBytes(clamped);
+    return `${ratio}${speed}`;
+  };
+}
+
 function uploadWithProgress(
   url: string,
   blob: Blob,
-  onProgress: (fraction: number) => void,
+  onProgress: (loaded: number, total: number) => void,
 ): Promise<void> {
   return new Promise((resolve, reject) => {
     const xhr = new XMLHttpRequest();
     xhr.open('PUT', url, true);
     xhr.upload.onprogress = (e) => {
-      if (e.lengthComputable && e.total > 0) onProgress(e.loaded / e.total);
+      const total = e.lengthComputable && e.total > 0 ? e.total : blob.size;
+      onProgress(e.loaded, total);
     };
     xhr.onload = () => {
-      if (xhr.status >= 200 && xhr.status < 300) resolve();
-      else reject(new Error(`Upload failed (${xhr.status})`));
+      if (xhr.status >= 200 && xhr.status < 300) {
+        onProgress(blob.size, blob.size);
+        resolve();
+      } else {
+        reject(new Error(`Upload failed (${xhr.status})`));
+      }
     };
     xhr.onerror = () => reject(new Error('Network error while uploading.'));
     xhr.send(blob);
@@ -552,29 +580,49 @@ async function handleIncomingReady(
   beginActiveTransfer();
   try {
     await cleanupLastReceived();
+    const baseLabel = t('recv.downloading', { name: senderName }).replace(/…$/, '');
     setStatus('receive-status', t('recv.downloading', { name: senderName }), '');
-    setProgress('receive-progress', 8);
+    setProgress('receive-progress', 2);
 
     const res = await fetch(downloadUrl);
     if (!res.ok) {
       throw new Error(`Download failed (${res.status})`);
     }
     const contentLength =
-      Number(res.headers.get('Content-Length') || '0') || expectedSize || undefined;
+      Number(res.headers.get('Content-Length') || '0') || expectedSize || 0;
 
-    // Stream directly from R2 -> AES-256-GCM decrypt -> RAM (<=150 MiB) or OPFS (>150 MiB)
-    const result = res.body
-      ? await decryptStream(
-          res.body,
-          { secretKey: receiverKeys.secretKey },
-          contentLength,
-          (f) => setProgress('receive-progress', 10 + f * 90),
-        )
-      : await decryptFile(
-          await res.blob(),
-          { secretKey: receiverKeys.secretKey },
-          (f) => setProgress('receive-progress', 10 + f * 90),
-        );
+    // Stream directly from R2 -> counting TransformStream -> AES-256-GCM decrypt -> RAM/OPFS
+    let result;
+    if (res.body) {
+      const meter = createTransferMeter();
+      let received = 0;
+      const counted = res.body.pipeThrough(
+        new TransformStream<Uint8Array, Uint8Array>({
+          transform(chunk, controller) {
+            received += chunk.byteLength;
+            if (contentLength > 0) {
+              setProgress('receive-progress', (received / contentLength) * 100);
+            }
+            const stats = meter(received, contentLength);
+            if (stats) {
+              setStatus('receive-status', `${baseLabel} · ${stats}`, '');
+            }
+            controller.enqueue(chunk);
+          },
+        }),
+      );
+      result = await decryptStream(
+        counted,
+        { secretKey: receiverKeys.secretKey },
+        contentLength || undefined,
+      );
+    } else {
+      result = await decryptFile(
+        await res.blob(),
+        { secretKey: receiverKeys.secretKey },
+        (f) => setProgress('receive-progress', 10 + f * 90),
+      );
+    }
 
     lastReceivedCleanup = result.cleanup || null;
 
@@ -933,9 +981,21 @@ async function handleSend(): Promise<void> {
         },
       );
 
-      setStatus('send-status', t('send.uploading', { name: target.receiverName }), '', true);
-      await uploadWithProgress(init.uploadUrl, encrypted.blob, (f) => {
-        setProgress('send-progress', 46 + f * 50);
+      const uploadLabel = t('send.uploading', { name: target.receiverName }).replace(/…$/, '');
+      const uploadMeter = createTransferMeter();
+      setStatus(
+        'send-status',
+        `${uploadLabel} · ${formatBytes(0)} / ${formatBytes(encrypted.size)}`,
+        '',
+        true,
+      );
+      setProgress('send-progress', 0);
+      await uploadWithProgress(init.uploadUrl, encrypted.blob, (loaded, total) => {
+        if (total > 0) setProgress('send-progress', (loaded / total) * 100);
+        const stats = uploadMeter(loaded, total, loaded >= total);
+        if (stats) {
+          setStatus('send-status', `${uploadLabel} · ${stats}`, '', true);
+        }
       });
 
       await apiJson('/api/send/complete', {
