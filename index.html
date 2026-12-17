@@ -3,28 +3,50 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="google-site-verification" content="pEd8KOLIRrL2xp5qZyrUAGlaCOyjHlwmkLabIWebtiw" />
-    <title>PQdock | File Transfer</title>
-    <meta
-      name="description"
-      content="Send files between devices with a 6-digit code. End-to-end Hybrid ML-KEM-768 + X25519 post-quantum encryption, deleted on delivery."
-    />
+    <title>pqdock | Fast, No-Account Post-Quantum File Transfer (Up to 2 GB)</title>
+    <meta name="description" content="Send files up to 2 GB between devices with a 6-digit code. No account, open-source, post-quantum encrypted, deleted immediately on download." />
+    <link rel="canonical" href="https://pqdock.com/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="pqdock" />
+    <meta property="og:title" content="pqdock | Fast, No-Account Post-Quantum File Transfer (Up to 2 GB)" />
+    <meta property="og:description" content="Send files up to 2 GB between devices with a 6-digit code. No account, open-source, post-quantum encrypted, deleted immediately on download." />
+    <meta property="og:url" content="https://pqdock.com/" />
+    <meta property="og:image" content="https://pqdock.com/logo/full.svg" />
+    <meta name="twitter:card" content="summary" />
     <link rel="icon" type="image/svg+xml" href="/logo/favicon.svg" />
     <link rel="stylesheet" href="/src/styles.css" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "WebApplication",
-        "name": "pqdock",
-        "url": "https://pqdock.com/",
-        "applicationCategory": "UtilitiesApplication",
-        "operatingSystem": "Any",
-        "description": "Open-source, no-account post-quantum end-to-end encrypted file transfer up to 2 GB using Hybrid ML-KEM-768 + X25519.",
-        "offers": {
-          "@type": "Offer",
-          "price": "0",
-          "priceCurrency": "USD"
-        }
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "name": "pqdock",
+            "alternateName": ["PQdock", "pq dock"],
+            "url": "https://pqdock.com/"
+          },
+          {
+            "@type": "Organization",
+            "name": "pqdock",
+            "url": "https://pqdock.com/",
+            "logo": "https://pqdock.com/logo/favicon.svg",
+            "email": "info@pqdock.com",
+            "sameAs": ["https://github.com/pqdock/pqdock"]
+          },
+          {
+            "@type": "WebApplication",
+            "name": "pqdock",
+            "url": "https://pqdock.com/",
+            "applicationCategory": "UtilitiesApplication",
+            "operatingSystem": "Any",
+            "description": "Send files up to 2 GB between devices with a 6-digit code. No account, open-source, post-quantum encrypted, deleted immediately on download.",
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            }
+          }
+        ]
       }
     </script>
   </head>
@@ -39,13 +61,16 @@
         <nav class="nav" aria-label="Primary">
           <a href="/" class="active" data-i18n="nav.transfer">Transfer</a>
           <a href="/encrypt" data-i18n="nav.encrypt">Encrypt</a>
+          <a href="/solutions" data-i18n="nav.solutions">Solutions</a>
+          <a href="/apps" data-i18n="nav.apps">Apps</a>
+          <a href="/feedback" data-i18n="nav.feedback">Feedback</a>
         </nav>
 
         <div class="topbar-right">
           <div class="identity" title="This device's session name">
             <span class="live-dot" aria-hidden="true"></span>
             <span id="identity-handle"></span>
-            <button class="icon-btn" id="identity-refresh" type="button" title="New device name" aria-label="New device name">↻</button>
+            <button class="icon-btn" id="identity-refresh" type="button" title="New device name" aria-label="New device name">â†»</button>
           </div>
           <div class="lang-wrap" id="lang-switcher"></div>
         </div>
@@ -87,7 +112,7 @@
                 <path d="M12 19V5M12 5L6 11M12 5L18 11" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
               </svg>
               <p class="drop-title" id="drop-title" data-i18n="drop.title">Drop files to send</p>
-              <p class="drop-sub" id="send-drop-sub">or click to browse · up to 2.0 GB</p>
+              <p class="drop-sub" id="send-drop-sub">or click to browse Â· up to 2.0 GB</p>
               <input id="send-file-input" type="file" multiple class="hidden" />
             </div>
 
@@ -100,7 +125,7 @@
                 </div>
                 <div class="row">
                   <button class="chip-btn" id="send-file-add" type="button" data-i18n="send.addMore">+ Add</button>
-                  <button class="icon-btn" id="send-file-clear" type="button" title="Remove all" aria-label="Remove all">✕</button>
+                  <button class="icon-btn" id="send-file-clear" type="button" title="Remove all" aria-label="Remove all">âœ•</button>
                 </div>
               </div>
               <div class="file-list hidden" id="send-file-list"></div>
@@ -111,7 +136,7 @@
                 <input class="otp-box" type="text" inputmode="numeric" autocomplete="one-time-code" aria-label="Digit 1" />
                 <input class="otp-box" type="text" inputmode="numeric" autocomplete="off" aria-label="Digit 2" />
                 <input class="otp-box" type="text" inputmode="numeric" autocomplete="off" aria-label="Digit 3" />
-                <span class="otp-dash" aria-hidden="true">–</span>
+                <span class="otp-dash" aria-hidden="true">â€“</span>
                 <input class="otp-box" type="text" inputmode="numeric" autocomplete="off" aria-label="Digit 4" />
                 <input class="otp-box" type="text" inputmode="numeric" autocomplete="off" aria-label="Digit 5" />
                 <input class="otp-box" type="text" inputmode="numeric" autocomplete="off" aria-label="Digit 6" />
@@ -122,12 +147,12 @@
               <div class="send-actions">
                 <button class="btn" id="send-btn" type="button" disabled data-i18n="send.btn">Send</button>
               </div>
-              <p class="expiry-hint" data-i18n="send.expiry">Deleted immediately on download · auto-expires in 1 hour</p>
+              <p class="expiry-hint" data-i18n="send.expiry">Deleted immediately on download Â· auto-expires in 1 hour</p>
 
               <progress class="progress-bar hidden" id="send-progress" value="0" max="100"></progress>
               <p class="status-line status-center hidden" id="send-status"></p>
               <p class="sas-line status-center hidden" id="send-sas-row">
-                <span data-i18n="verify">Verify</span> <strong id="send-sas-value">—</strong>
+                <span data-i18n="verify">Verify</span> <strong id="send-sas-value">-</strong>
               </p>
             </div>
           </section>
@@ -149,9 +174,9 @@
               <div class="code-slot">
                 <div class="code-loading" id="receive-loading" role="status" aria-live="polite">
                   <span class="spinner" aria-hidden="true"></span>
-                  <span data-i18n="recv.generating">Generating code…</span>
+                  <span data-i18n="recv.generating">Generating codeâ€¦</span>
                 </div>
-                <div class="code-value hidden" id="receive-code" title="Click to copy">···-···</div>
+                <div class="code-value hidden" id="receive-code" title="Click to copy">Â·Â·Â·-Â·Â·Â·</div>
               </div>
 
               <div class="bay-actions">
@@ -165,7 +190,7 @@
                   <span id="receive-qr-label" data-i18n="recv.qr">QR</span>
                 </button>
                 <button class="chip-btn" id="receive-copy" type="button" data-i18n="recv.copy">Copy</button>
-                <button class="chip-btn" id="receive-refresh" type="button" title="New code" aria-label="New code">↻</button>
+                <button class="chip-btn" id="receive-refresh" type="button" title="New code" aria-label="New code">â†»</button>
               </div>
 
               <div class="qr-wrap hidden" id="qr-wrap">
@@ -182,9 +207,9 @@
                   <span id="incoming-size"></span>
                 </div>
                 <div class="incoming-sas">
-                  <span data-i18n="verify">Verify</span> <strong id="incoming-sas">—</strong>
+                  <span data-i18n="verify">Verify</span> <strong id="incoming-sas">-</strong>
                 </div>
-                <p class="expiry-hint expiry-hint-left" data-i18n="recv.expiry">Deleted on download or decline · auto-expires in 1 hour</p>
+                <p class="expiry-hint expiry-hint-left" data-i18n="recv.expiry">Deleted on download or decline Â· auto-expires in 1 hour</p>
                 <p class="large-notice hidden" id="receive-large-notice" data-i18n="large.notice"></p>
                 <div class="row mt-12">
                   <button class="btn btn-sm" id="receive-accept" type="button" data-i18n="recv.accept">Accept &amp; download</button>
@@ -199,7 +224,7 @@
 
               <div class="row-between mt-12 hidden" id="receive-done-row">
                 <p class="sas-line m-0" id="receive-sas-row">
-                  <span data-i18n="verify">Verify</span> <strong id="receive-sas-value">—</strong>
+                  <span data-i18n="verify">Verify</span> <strong id="receive-sas-value">-</strong>
                 </p>
                 <button class="chip-btn" id="receive-save-again" type="button" data-i18n="recv.saveAgain">Save again</button>
               </div>
@@ -216,7 +241,7 @@
               </svg>
               <span data-i18n="flow.drop">Upload</span>
             </span>
-            <span class="flow-arrow" aria-hidden="true">→</span>
+            <span class="flow-arrow" aria-hidden="true">â†’</span>
             <span class="flow-node">
               <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
                 <rect x="2" y="2" width="4.5" height="4.5" rx="0.6" stroke="currentColor" stroke-width="1.4" />
@@ -226,7 +251,7 @@
               </svg>
               <span data-i18n="flow.code">Scan QR or enter code</span>
             </span>
-            <span class="flow-arrow" aria-hidden="true">→</span>
+            <span class="flow-arrow" aria-hidden="true">â†’</span>
             <span class="flow-node">
               <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
                 <circle cx="8" cy="8" r="5.8" stroke="currentColor" stroke-width="1.4" />
@@ -243,11 +268,11 @@
             </div>
             <div class="spec-row">
               <span class="spec-k" data-i18n="spec.storage">Storage</span>
-              <span class="spec-v" data-i18n="spec.burned">Deleted on download · 1h max</span>
+              <span class="spec-v" data-i18n="spec.burned">Deleted on download Â· 1h max</span>
             </div>
             <div class="spec-row">
               <span class="spec-k" data-i18n="spec.device">This device</span>
-              <span class="spec-v ok" id="spec-handle" data-i18n="spec.connecting">connecting…</span>
+              <span class="spec-v ok" id="spec-handle" data-i18n="spec.connecting">connectingâ€¦</span>
             </div>
             <div class="spec-row">
               <span class="spec-k" data-i18n="spec.source">Source</span>
@@ -257,14 +282,14 @@
                 target="_blank"
                 rel="noopener noreferrer"
                 data-i18n="spec.openSource"
-              >Open source · Audit on GitHub ↗</a>
+              >Open source Â· Audit on GitHub â†—</a>
             </div>
           </div>
         </section>
       </div>
 
       <!-- Cloudflare Turnstile mount (invisible unless Cloudflare requests interaction) -->
-      <div id="turnstile-mount" class="turnstile-mount"></div>
+      <div id="turnstile-mount" class="turnstile-mount turnstile-silent"></div>
 
       <!-- AdSense slot: stays hidden until ADSENSE_CLIENT & ADSENSE_SLOT are configured -->
       <aside class="ad-area hidden" id="ad-slot-wrap" aria-label="Advertisement">
@@ -273,13 +298,13 @@
       </aside>
 
       <footer class="footer">
-        <span data-i18n="footer.transfer">pqdock · Open-source post-quantum transfer</span>
+        <span data-i18n="footer.transfer">pqdock Â· Open-source post-quantum transfer</span>
         <div class="footer-links">
           <a href="/how-it-works" data-i18n="footer.how">How it works</a>
           <a href="/post-quantum" data-i18n="footer.pq">Post-Quantum</a>
           <a href="/faq" data-i18n="footer.faq">FAQ</a>
           <a href="/privacy" data-i18n="footer.privacy">Privacy</a>
-          <a href="https://github.com/pqdock/pqdock" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          <a href="https://github.com/pqdock/pqdock" target="_blank" rel="noopener noreferrer">GitHub â†—</a>
         </div>
       </footer>
     </div>

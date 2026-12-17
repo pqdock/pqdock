@@ -3,11 +3,14 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>PQdock | How It Works</title>
-    <meta
-      name="description"
-      content="How pqdock transfers files between devices with a 6-digit code, ephemeral ML-KEM-768 keys, and auto-deleting zero-knowledge storage."
-    />
+    <title>How pqdock Works | 6-Digit Code &amp; Post-Quantum Encryption</title>
+    <meta name="description" content="Learn how pqdock transfers up to 2 GB with ephemeral ML-KEM-768 keys, OPFS streaming, and instant deletion on download." />
+    <link rel="canonical" href="https://pqdock.com/how-it-works" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="pqdock" />
+    <meta property="og:title" content="How pqdock Works | 6-Digit Code &amp; Post-Quantum Encryption" />
+    <meta property="og:description" content="Learn how pqdock transfers up to 2 GB with ephemeral ML-KEM-768 keys, OPFS streaming, and instant deletion on download." />
+    <meta property="og:url" content="https://pqdock.com/how-it-works" />
     <link rel="icon" type="image/svg+xml" href="/logo/favicon.svg" />
     <link rel="stylesheet" href="/src/styles.css" />
   </head>
@@ -20,6 +23,9 @@
         <nav class="nav" aria-label="Primary">
           <a href="/" data-i18n="nav.transfer">Transfer</a>
           <a href="/encrypt" data-i18n="nav.encrypt">Encrypt</a>
+          <a href="/solutions" data-i18n="nav.solutions">Solutions</a>
+          <a href="/apps" data-i18n="nav.apps">Apps</a>
+          <a href="/feedback" data-i18n="nav.feedback">Feedback</a>
         </nav>
         <div class="topbar-right">
           <div class="lang-wrap" id="lang-switcher"></div>
@@ -67,7 +73,7 @@
           one single <code>PQE1</code> upload (keeping relay latency and storage overhead identical
           to a single file). After the receiver approves and decrypts locally, the browser splits
           the bundle back into each original file so every file can be saved individually or all at
-          once — with no archive extraction needed.
+          once, with no archive extraction needed.
         </p>
 
         <h2>5. Large files &amp; OPFS streaming (up to 2 GB)</h2>
@@ -78,9 +84,9 @@
           (Origin Private File System / OPFS) instead of loading the entire file into memory.
         </p>
         <p>
-          For files over 500 MB, make sure your device has roughly <strong>2× the file size</strong>
+          For files over 500 MB, make sure your device has roughly <strong>2Ã— the file size</strong>
           in free disk space, use a normal (non-Private) browser window, and keep the tab open on a
-          stable connection — interrupted large uploads cannot resume and must be restarted.
+          stable connection. Interrupted large uploads cannot resume and must be restarted.
           Temporary OPFS files are deleted automatically as soon as the transfer finishes or when
           you next open pqdock.
         </p>
@@ -100,7 +106,7 @@
           <a href="/post-quantum" data-i18n="footer.pq">Post-Quantum</a>
           <a href="/faq" data-i18n="footer.faq">FAQ</a>
           <a href="/privacy" data-i18n="footer.privacy">Privacy</a>
-          <a href="https://github.com/pqdock/pqdock" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          <a href="https://github.com/pqdock/pqdock" target="_blank" rel="noopener noreferrer">GitHub â†—</a>
         </div>
       </footer>
     </div>

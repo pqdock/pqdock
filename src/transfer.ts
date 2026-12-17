@@ -35,10 +35,13 @@ declare global {
         el: HTMLElement,
         opts: {
           sitekey: string;
+          theme?: 'light' | 'dark' | 'auto';
           size?: 'invisible' | 'compact' | 'normal' | 'flexible';
           appearance?: 'always' | 'execute' | 'interaction-only';
           execution?: 'execute' | 'render';
           callback: (token: string) => void;
+          'before-interactive-callback'?: () => void;
+          'after-interactive-callback'?: () => void;
           'error-callback'?: () => void;
           'expired-callback'?: () => void;
         },
@@ -158,14 +161,23 @@ async function getTurnstileToken(): Promise<string> {
     if (!turnstileWidgetId) {
       turnstileWidgetId = window.turnstile!.render(container, {
         sitekey: config.turnstileSiteKey,
+        theme: 'light',
         appearance: 'interaction-only',
         execution: 'execute',
+        'before-interactive-callback': () => {
+          container.classList.remove('turnstile-silent');
+        },
+        'after-interactive-callback': () => {
+          container.classList.add('turnstile-silent');
+        },
         callback: (token: string) => {
+          container.classList.add('turnstile-silent');
           turnstileResolver?.(token);
           turnstileResolver = null;
           turnstileRejecter = null;
         },
         'error-callback': () => {
+          container.classList.add('turnstile-silent');
           turnstileRejecter?.(new Error('Bot verification failed.'));
           turnstileResolver = null;
           turnstileRejecter = null;
@@ -527,7 +539,7 @@ function showIncomingApproval(item: {
   $<HTMLDivElement>('receive-file-list').classList.add('hidden');
   $<HTMLElement>('incoming-from').textContent = t('recv.incomingFrom', { name: item.senderName });
   $<HTMLSpanElement>('incoming-size').textContent = formatIncomingSize(item.fileCount, item.size);
-  $<HTMLElement>('incoming-sas').textContent = item.sas || '—';
+  $<HTMLElement>('incoming-sas').textContent = item.sas || '-';
   $<HTMLParagraphElement>('receive-large-notice').classList.toggle(
     'hidden',
     item.size <= LARGE_NOTICE_BYTES,
@@ -636,7 +648,7 @@ async function handleIncomingReady(
     renderReceivedFileList();
 
     const sasMatch = !senderSas || !result.sas || senderSas === result.sas;
-    $<HTMLSpanElement>('receive-sas-value').textContent = result.sas || senderSas || '—';
+    $<HTMLSpanElement>('receive-sas-value').textContent = result.sas || senderSas || '-';
     $<HTMLDivElement>('receive-done-row').classList.remove('hidden');
     setProgress('receive-progress', null);
 
@@ -1014,7 +1026,7 @@ async function handleSend(): Promise<void> {
     renderDropBanner();
 
     setProgress('send-progress', null);
-    $<HTMLSpanElement>('send-sas-value').textContent = encrypted.sas || '—';
+    $<HTMLSpanElement>('send-sas-value').textContent = encrypted.sas || '-';
     $<HTMLElement>('send-sas-row').classList.remove('hidden');
     setStatus('send-status', t('send.done', { name: target.receiverName }), 'ok', true);
   } catch (err) {

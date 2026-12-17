@@ -1,4 +1,6 @@
+import { EmailMessage } from 'cloudflare:email';
 import { buildIdentityCookie, generateHandle, getOrCreateIdentity } from './identity';
+import { parseLocalizedRoute, rewriteLocalizedHtml } from './seo';
 import { presignR2Url, signDevBlobToken, type R2SigV4Config } from './sigv4';
 export { TransferHub } from './hub';
 
@@ -6,6 +8,8 @@ export interface Env {
   ASSETS: Fetcher;
   BUCKET: R2Bucket;
   HUB: DurableObjectNamespace;
+  MAILER?: SendEmail;
+  CONTACT_EMAIL?: string;
   SESSION_SECRET?: string;
   TURNSTILE_SECRET_KEY?: string;
   TURNSTILE_SITE_KEY?: string;
@@ -311,6 +315,112 @@ async function handleApi(request: Request, env: Env, url: URL): Promise<Response
     return json(await hubRes.json(), hubRes.status);
   }
 
+  if (url.pathname === '/api/contact') {
+    const ok = await verifyTurnstile(env, String(body.turnstileToken || ''), ip);
+    if (!ok) return json({ error: 'Bot verification failed. Please retry.' }, 403);
+
+    const limitRes = await callHub(env, '/contact-limit', ip, {});
+    if (!limitRes.ok) {
+      return json(await limitRes.json(), limitRes.status);
+    }
+
+    const kind = body.kind === 'solutions' ? 'solutions' : 'feedback';
+    const cleanHeader = (v: unknown, max: number) =>
+      String(v || '')
+        .replace(/[\r\n]+/g, ' ')
+        .trim()
+        .slice(0, max);
+    const cleanBody = (v: unknown, max: number) =>
+      String(v || '')
+        .replace(/\r\n/g, '\n')
+        .trim()
+        .slice(0, max);
+
+    const name = cleanHeader(body.name, 120);
+    const email = cleanHeader(body.email, 160);
+    const company = cleanHeader(body.company, 120);
+    const setupMode = cleanHeader(body.setupMode, 40);
+    const teamSize = cleanHeader(body.teamSize, 40);
+    const message = cleanBody(body.message, 4000);
+
+    if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      return json({ error: 'Please enter a valid email address.' }, 400);
+    }
+    if (kind === 'solutions' && !email) {
+      return json({ error: 'Work email is required so we can reply with pricing.' }, 400);
+    }
+    if (message.length < 5) {
+      return json({ error: 'Please write a short message (at least 5 characters).' }, 400);
+    }
+
+    if (!env.MAILER || !env.CONTACT_EMAIL) {
+      return json(
+        { error: 'Direct email form is not configured yet. Please email info@pqdock.com directly.' },
+        503,
+      );
+    }
+
+    const subject =
+      kind === 'solutions'
+        ? `[pqdock Solutions] ${company || name || email}`
+        : `[pqdock Feedback] ${email || 'Anonymous'}`;
+
+    const lines =
+      kind === 'solutions'
+        ? [
+            'New pqdock Solutions / Pricing Request',
+            '--------------------------------------',
+            `Name:       ${name || '—'}`,
+            `Company:    ${company || '—'}`,
+            `Email:      ${email}`,
+            `Setup mode: ${setupMode === 'turkey-onsite' ? 'Face-to-face setup (Turkey)' : 'Online / remote setup'}`,
+            `Team size:  ${teamSize || '—'}`,
+            `Country IP: ${(request as Request & { cf?: { country?: string } }).cf?.country || 'unknown'}`,
+            '',
+            'Details:',
+            message,
+          ]
+        : [
+            'New pqdock Feedback',
+            '-------------------',
+            `From:       ${email || 'Anonymous'}`,
+            `Country IP: ${(request as Request & { cf?: { country?: string } }).cf?.country || 'unknown'}`,
+            '',
+            'Message:',
+            message,
+          ];
+
+    const fromAddr = 'noreply@pqdock.com';
+    const toAddr = env.CONTACT_EMAIL.trim();
+    const subjectBytes = new TextEncoder().encode(subject);
+    let subjectBin = '';
+    for (let i = 0; i < subjectBytes.length; i++) {
+      subjectBin += String.fromCharCode(subjectBytes[i]);
+    }
+    const mimeHeaders = [
+      `From: pqdock <${fromAddr}>`,
+      `To: <${toAddr}>`,
+      ...(email ? [`Reply-To: <${email}>`] : []),
+      `Subject: =?UTF-8?B?${btoa(subjectBin)}?=`,
+      `Date: ${new Date().toUTCString()}`,
+      `Message-ID: <${crypto.randomUUID()}@pqdock.com>`,
+      'MIME-Version: 1.0',
+      'Content-Type: text/plain; charset=UTF-8',
+      'Content-Transfer-Encoding: 8bit',
+    ];
+    const rawMime = `${mimeHeaders.join('\r\n')}\r\n\r\n${lines.join('\r\n')}\r\n`;
+
+    try {
+      await env.MAILER.send(new EmailMessage(fromAddr, toAddr, rawMime));
+      return json({ ok: true });
+    } catch {
+      return json(
+        { error: 'Could not deliver message right now. Please email info@pqdock.com directly.' },
+        502,
+      );
+    }
+  }
+
   return json({ error: 'Not found' }, 404);
 }
 
@@ -337,14 +447,22 @@ export default {
       return handleApi(request, env, url);
     }
 
-    const res = await env.ASSETS.fetch(request);
+    const { routeLang, basePath } = parseLocalizedRoute(url.pathname);
+    let assetReq = request;
+    if (routeLang) {
+      const rewritten = new URL(url.toString());
+      rewritten.pathname = basePath;
+      assetReq = new Request(rewritten.toString(), request);
+    }
+
+    const res = await env.ASSETS.fetch(assetReq);
     const headers = new Headers(res.headers);
     headers.set('X-Content-Type-Options', 'nosniff');
     headers.set('Referrer-Policy', 'strict-origin-when-cross-origin');
     headers.set('X-Frame-Options', 'DENY');
 
     // Enforce zero-network CSP on the offline local encryption page.
-    if (url.pathname === '/encrypt' || url.pathname === '/encrypt.html') {
+    if (basePath === '/encrypt') {
       headers.set('Content-Security-Policy', ENCRYPT_PAGE_CSP);
     }
 
@@ -352,11 +470,8 @@ export default {
     const geoLang = countryToLang(cfCountry);
     const ct = headers.get('Content-Type') || '';
 
-    if (geoLang && ct.includes('text/html')) {
-      const html = (await res.text()).replace(
-        '<html lang="en">',
-        `<html lang="${geoLang}" data-geo="${geoLang}">`,
-      );
+    if (ct.includes('text/html')) {
+      const html = rewriteLocalizedHtml(await res.text(), basePath, routeLang, geoLang);
       headers.delete('Content-Length');
       return new Response(html, {
         status: res.status,

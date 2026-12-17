@@ -22,6 +22,10 @@ class_name = "TransferHub"
 tag = "v1"
 new_sqlite_classes = ["TransferHub"]
 
+# Optional: enable Cloudflare Email Routing + `wrangler secret put CONTACT_EMAIL` for /solutions & /feedback forms
+# [[send_email]]
+# name = "MAILER"
+
 [vars]
 MAX_FILE_BYTES = "2147483648"
 CODE_TTL_SECONDS = "300"

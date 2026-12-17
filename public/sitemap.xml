@@ -1,9 +1,116 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://pqdock.com/</loc></url>
-  <url><loc>https://pqdock.com/encrypt</loc></url>
-  <url><loc>https://pqdock.com/how-it-works</loc></url>
-  <url><loc>https://pqdock.com/post-quantum</loc></url>
-  <url><loc>https://pqdock.com/faq</loc></url>
-  <url><loc>https://pqdock.com/privacy</loc></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://pqdock.com/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pqdock.com/" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pqdock.com/tr" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://pqdock.com/de" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pqdock.com/fr" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pqdock.com/" />
+  </url>
+  <url>
+    <loc>https://pqdock.com/tr</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pqdock.com/" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pqdock.com/tr" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://pqdock.com/de" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pqdock.com/fr" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pqdock.com/" />
+  </url>
+  <url>
+    <loc>https://pqdock.com/de</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pqdock.com/" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pqdock.com/tr" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://pqdock.com/de" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pqdock.com/fr" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pqdock.com/" />
+  </url>
+  <url>
+    <loc>https://pqdock.com/fr</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pqdock.com/" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pqdock.com/tr" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://pqdock.com/de" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pqdock.com/fr" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pqdock.com/" />
+  </url>
+  <url>
+    <loc>https://pqdock.com/encrypt</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pqdock.com/encrypt" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pqdock.com/tr/encrypt" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://pqdock.com/de/encrypt" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pqdock.com/fr/encrypt" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pqdock.com/encrypt" />
+  </url>
+  <url>
+    <loc>https://pqdock.com/solutions</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pqdock.com/solutions" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pqdock.com/tr/solutions" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://pqdock.com/de/solutions" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pqdock.com/fr/solutions" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pqdock.com/solutions" />
+  </url>
+  <url>
+    <loc>https://pqdock.com/tr/solutions</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pqdock.com/solutions" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pqdock.com/tr/solutions" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://pqdock.com/de/solutions" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pqdock.com/fr/solutions" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pqdock.com/solutions" />
+  </url>
+  <url>
+    <loc>https://pqdock.com/apps</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pqdock.com/apps" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pqdock.com/tr/apps" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://pqdock.com/de/apps" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pqdock.com/fr/apps" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pqdock.com/apps" />
+  </url>
+  <url>
+    <loc>https://pqdock.com/tr/apps</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pqdock.com/apps" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pqdock.com/tr/apps" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://pqdock.com/de/apps" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pqdock.com/fr/apps" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pqdock.com/apps" />
+  </url>
+  <url>
+    <loc>https://pqdock.com/feedback</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pqdock.com/feedback" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pqdock.com/tr/feedback" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://pqdock.com/de/feedback" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pqdock.com/fr/feedback" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pqdock.com/feedback" />
+  </url>
+  <url>
+    <loc>https://pqdock.com/how-it-works</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pqdock.com/how-it-works" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pqdock.com/tr/how-it-works" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://pqdock.com/de/how-it-works" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pqdock.com/fr/how-it-works" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pqdock.com/how-it-works" />
+  </url>
+  <url>
+    <loc>https://pqdock.com/post-quantum</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pqdock.com/post-quantum" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pqdock.com/tr/post-quantum" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://pqdock.com/de/post-quantum" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pqdock.com/fr/post-quantum" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pqdock.com/post-quantum" />
+  </url>
+  <url>
+    <loc>https://pqdock.com/faq</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pqdock.com/faq" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pqdock.com/tr/faq" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://pqdock.com/de/faq" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pqdock.com/fr/faq" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pqdock.com/faq" />
+  </url>
+  <url>
+    <loc>https://pqdock.com/privacy</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pqdock.com/privacy" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pqdock.com/tr/privacy" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://pqdock.com/de/privacy" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pqdock.com/fr/privacy" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pqdock.com/privacy" />
+  </url>
 </urlset>

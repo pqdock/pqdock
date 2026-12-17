@@ -52,7 +52,7 @@ export const DOC_TRANSLATIONS: Record<DocPage, Partial<Record<Lang, { title: str
 
 <h2>5. Büyük dosyalar ve OPFS akışı (2 GB'a kadar)</h2>
 <p>150 MB'a kadar olan dosyalar hız ve Gizli Sekme uyumluluğu için doğrudan RAM'de işlenir. Daha büyük dosyalarda (150 MB – 2 GB) pqdock, tüm dosyayı belleğe yüklemek yerine 4 MiB şifreli parçaları tarayıcınızın özel yerel depolaması (Origin Private File System / OPFS) üzerinden akar şekilde işler.</p>
-<p>500 MB üzerindeki dosyalarda cihazınızda <strong>dosya boyutunun yaklaşık 2 katı</strong> boş disk alanı bulunması, normal (gizli olmayan) tarayıcı penceresi kullanılması ve kararlı bir bağlantıda sekmenin açık tutulması gerekir — kesilen büyük yüklemeler kaldığı yerden devam edemez ve yeniden başlatılır. Geçici OPFS dosyaları aktarım biter bitmez veya pqdock yeniden açıldığında otomatik olarak silinir.</p>
+<p>500 MB üzerindeki dosyalarda cihazınızda <strong>dosya boyutunun yaklaşık 2 katı</strong> boş disk alanı bulunması, normal (gizli olmayan) tarayıcı penceresi kullanılması ve kararlı bir bağlantıda sekmenin açık tutulması gerekir. Kesilen büyük yüklemeler kaldığı yerden devam edemez ve yeniden başlatılır. Geçici OPFS dosyaları aktarım biter bitmez veya pqdock yeniden açıldığında otomatik olarak silinir.</p>
 
 <h2>6. Doğrulama parmak izi</h2>
 <p>Her iki tarafta da hibrit ortak sırdan türetilen 8 karakterlik bir doğrulama kodu (ör. <code>A7F2-9C1E</code>) görünür. Hassas dosyalarda bu kodu karşılaştırarak araya girme saldırısı olmadığından emin olabilirsiniz.</p>`,
@@ -60,10 +60,10 @@ export const DOC_TRANSLATIONS: Record<DocPage, Partial<Record<Lang, { title: str
     de: {
       title: "PQdock | So funktioniert's",
       html: `<h1>So funktioniert's</h1>
-<p>pqdock überträgt Dateien zwischen Geräten mit einem 6-stelligen Empfangscode — ohne Konto, ohne Messenger und ohne lange Links abtippen zu müssen.</p>
+<p>pqdock überträgt Dateien zwischen Geräten mit einem 6-stelligen Empfangscode, ganz ohne Konto, Messenger oder lange Links.</p>
 
 <h2>1. Sitzungs-Gerätename</h2>
-<p>Ihr Browser erhält einen zufälligen Namen wie <code>joker-2134</code>, gespeichert in einem HMAC-signierten <code>HttpOnly</code>-Cookie. Keine E-Mail-Adresse, keine Telefonnummer — der Name lässt sich jederzeit neu erzeugen.</p>
+<p>Ihr Browser erhält einen zufälligen Namen wie <code>joker-2134</code>, gespeichert in einem HMAC-signierten <code>HttpOnly</code>-Cookie. Keine E-Mail-Adresse, keine Telefonnummer, und der Name lässt sich jederzeit neu erzeugen.</p>
 
 <h2>2. Temporärer 6-stelliger Code</h2>
 <p>Das empfangende Gerät erzeugt im Arbeitsspeicher ein flüchtiges Post-Quanten-Schlüsselpaar (<code>ML-KEM-768 + X25519</code>) und registriert ausschließlich den öffentlichen Schlüssel unter einem temporären Code wie <code>215-345</code>. Der private Schlüssel verlässt das Gerät nie.</p>
@@ -79,11 +79,11 @@ export const DOC_TRANSLATIONS: Record<DocPage, Partial<Record<Lang, { title: str
 </ol>
 
 <h2>4. Mehrere Dateien, einzelne Downloads (ohne .zip)</h2>
-<p>Wenn Sie mehrere Dateien gleichzeitig senden, bündelt pqdock sie samt verschlüsseltem Inhaltsverzeichnis in einen einzigen <code>PQE1</code>-Upload (identischer Relay-Aufwand wie bei einer einzelnen Datei). Nach der Freigabe entschlüsselt der Empfänger-Browser den Block und teilt ihn wieder in jede Originaldatei auf — einzeln oder alle zusammen speicherbar, ohne Entpacken.</p>
+<p>Wenn Sie mehrere Dateien gleichzeitig senden, bündelt pqdock sie samt verschlüsseltem Inhaltsverzeichnis in einen einzigen <code>PQE1</code>-Upload (identischer Relay-Aufwand wie bei einer einzelnen Datei). Nach der Freigabe entschlüsselt der Empfänger-Browser den Block und teilt ihn wieder in jede Originaldatei auf, einzeln oder alle zusammen speicherbar, ohne Entpacken.</p>
 
 <h2>5. Große Dateien &amp; OPFS-Streaming (bis 2 GB)</h2>
-<p>Dateien bis 150 MB werden direkt im RAM verschlüsselt und entschlüsselt — maximal schnell und voll kompatibel mit dem privaten Modus. Bei größeren Dateien (150 MB bis 2 GB) streamt pqdock verschlüsselte 4-MiB-Blöcke automatisch über den lokalen Browserspeicher (Origin Private File System / OPFS), statt die gesamte Datei in den Arbeitsspeicher zu laden.</p>
-<p>Für Dateien über 500 MB sollte auf dem Gerät etwa die <strong>doppelte Dateigröße</strong> an freiem Speicherplatz verfügbar sein, ein normales Browserfenster verwendet und der Tab bei stabiler Verbindung geöffnet bleiben — abgebrochene große Uploads können nicht fortgesetzt werden. Temporäre OPFS-Dateien werden nach Abschluss oder beim nächsten Besuch automatisch gelöscht.</p>
+<p>Dateien bis 150 MB werden direkt im RAM verschlüsselt und entschlüsselt, maximal schnell und voll kompatibel mit dem privaten Modus. Bei größeren Dateien (150 MB bis 2 GB) streamt pqdock verschlüsselte 4-MiB-Blöcke automatisch über den lokalen Browserspeicher (Origin Private File System / OPFS), statt die gesamte Datei in den Arbeitsspeicher zu laden.</p>
+<p>Für Dateien über 500 MB sollte auf dem Gerät etwa die <strong>doppelte Dateigröße</strong> an freiem Speicherplatz verfügbar sein, ein normales Browserfenster verwendet und der Tab bei stabiler Verbindung geöffnet bleiben. Abgebrochene große Uploads können nicht fortgesetzt werden. Temporäre OPFS-Dateien werden nach Abschluss oder beim nächsten Besuch automatisch gelöscht.</p>
 
 <h2>6. Prüfcode (Fingerabdruck)</h2>
 <p>Beide Seiten zeigen einen 8-stelligen Prüfcode (z. B. <code>A7F2-9C1E</code>) aus dem gemeinsamen Hybrid-Geheimnis an, um bei sensiblen Dateien einen Man-in-the-Middle-Angriff auszuschließen.</p>`,
@@ -114,7 +114,7 @@ export const DOC_TRANSLATIONS: Record<DocPage, Partial<Record<Lang, { title: str
 
 <h2>5. Fichiers volumineux et flux OPFS (jusqu'à 2 Go)</h2>
 <p>Les fichiers jusqu'à 150 Mo sont chiffrés et déchiffrés directement en RAM pour une vitesse instantanée et une compatibilité totale en navigation privée. Au-delà (de 150 Mo à 2 Go), pqdock traite automatiquement les blocs de 4 Mio via le stockage local privé du navigateur (Origin Private File System / OPFS) afin de garder la consommation mémoire très faible.</p>
-<p>Pour les fichiers de plus de 500 Mo, prévoyez environ <strong>2× la taille du fichier</strong> en espace libre sur l'appareil, utilisez une fenêtre normale et gardez l'onglet ouvert sur une connexion stable — un envoi interrompu doit être relancé depuis le début. Les fichiers temporaires OPFS sont supprimés automatiquement dès la fin du transfert ou à la visite suivante.</p>
+<p>Pour les fichiers de plus de 500 Mo, prévoyez environ <strong>2× la taille du fichier</strong> en espace libre sur l'appareil, utilisez une fenêtre normale et gardez l'onglet ouvert sur une connexion stable. Un envoi interrompu doit être relancé depuis le début. Les fichiers temporaires OPFS sont supprimés automatiquement dès la fin du transfert ou à la visite suivante.</p>
 
 <h2>6. Empreinte de vérification</h2>
 <p>Les deux appareils affichent un code de vérification à 8 caractères (ex. <code>A7F2-9C1E</code>) dérivé du secret hybride partagé afin de confirmer l'absence d'interception sur les fichiers sensibles.</p>`,
@@ -153,7 +153,7 @@ ${PQE1_SPEC_BLOCK}`,
 </ul>
 
 <h2>Warum hybrid?</h2>
-<p>Ein Angreifer müsste sowohl ML-KEM-768 als auch X25519 brechen, um den Sitzungsschlüssel wiederherzustellen — Schutz gegen künftige Quantencomputer („Harvest now, decrypt later“) ebenso wie gegen unerwartete klassische Schwächen.</p>
+<p>Ein Angreifer müsste sowohl ML-KEM-768 als auch X25519 brechen, um den Sitzungsschlüssel wiederherzustellen. Das schützt gegen künftige Quantencomputer („Harvest now, decrypt later“) ebenso wie gegen unerwartete klassische Schwächen.</p>
 
 <h2>Binärlayout</h2>
 ${PQE1_SPEC_BLOCK}`,

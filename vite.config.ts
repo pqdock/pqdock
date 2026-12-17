@@ -1,7 +1,16 @@
 import { defineConfig, type Plugin } from 'vite';
 import { resolve } from 'node:path';
 
-const CLEAN_ROUTES = new Set(['/encrypt', '/how-it-works', '/post-quantum', '/faq', '/privacy']);
+const CLEAN_ROUTES = new Set([
+  '/encrypt',
+  '/solutions',
+  '/apps',
+  '/feedback',
+  '/how-it-works',
+  '/post-quantum',
+  '/faq',
+  '/privacy',
+]);
 
 function cleanRoutesPlugin(): Plugin {
   return {
@@ -74,6 +83,9 @@ export default defineConfig({
       input: {
         main: resolve(__dirname, 'index.html'),
         encrypt: resolve(__dirname, 'encrypt.html'),
+        solutions: resolve(__dirname, 'solutions.html'),
+        apps: resolve(__dirname, 'apps.html'),
+        feedback: resolve(__dirname, 'feedback.html'),
         'how-it-works': resolve(__dirname, 'how-it-works.html'),
         'post-quantum': resolve(__dirname, 'post-quantum.html'),
         faq: resolve(__dirname, 'faq.html'),

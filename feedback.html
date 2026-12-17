@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>pqdock Feedback &amp; Contact | info@pqdock.com</title>
+    <meta name="description" content="Send feedback, bug reports, or questions directly to the pqdock team at info@pqdock.com." />
+    <link rel="canonical" href="https://pqdock.com/feedback" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="pqdock" />
+    <meta property="og:title" content="pqdock Feedback &amp; Contact | info@pqdock.com" />
+    <meta property="og:description" content="Send feedback, bug reports, or questions directly to the pqdock team at info@pqdock.com." />
+    <meta property="og:url" content="https://pqdock.com/feedback" />
+    <meta property="og:image" content="https://pqdock.com/logo/full.svg" />
+    <meta name="twitter:card" content="summary" />
+    <link rel="icon" type="image/svg+xml" href="/logo/favicon.svg" />
+    <link rel="stylesheet" href="/src/styles.css" />
+  </head>
+  <body>
+    <img class="bg-motif" src="/logo/emblem.svg" alt="" width="420" height="420" aria-hidden="true" />
+    <div class="shell">
+      <header class="topbar">
+        <a class="brand" href="/" aria-label="pqdock">
+          <span class="brand-wordmark"><span class="brand-pq">pq</span><span class="brand-dock">dock</span></span>
+        </a>
+
+        <nav class="nav" aria-label="Primary">
+          <a href="/" data-i18n="nav.transfer">Transfer</a>
+          <a href="/encrypt" data-i18n="nav.encrypt">Encrypt</a>
+          <a href="/solutions" data-i18n="nav.solutions">Solutions</a>
+          <a href="/apps" data-i18n="nav.apps">Apps</a>
+          <a href="/feedback" class="active" data-i18n="nav.feedback">Feedback</a>
+        </nav>
+
+        <div class="topbar-right">
+          <div class="lang-wrap" id="lang-switcher"></div>
+        </div>
+      </header>
+
+      <div class="stage">
+        <header class="hero-head">
+          <h1 class="display-title">
+            <span data-i18n="fb.title">Feedback</span><span class="display-accent">.</span>
+          </h1>
+          <p class="hero-sub" data-i18n="fb.sub">
+            Ideas, bug reports, or questions? Email us directly or send a quick note below.
+          </p>
+        </header>
+
+        <main class="vault">
+          <div class="email-bar">
+            <div>
+              <span class="email-kicker" data-i18n="fb.direct">Direct email</span>
+              <a class="email-address" href="mailto:info@pqdock.com">info@pqdock.com</a>
+            </div>
+            <button class="chip-btn" id="copy-email-btn" type="button" data-i18n="recv.copy">Copy</button>
+          </div>
+
+          <div class="info-body">
+            <form id="contact-form" data-kind="feedback" class="contact-form">
+              <div class="field">
+                <label class="field-label" for="fb-email" data-i18n="fb.emailOpt">Your email (optional, if you'd like a reply)</label>
+                <input id="fb-email" name="email" type="email" placeholder="you@example.com" data-i18n-placeholder="fb.emailPh" />
+              </div>
+
+              <div class="field">
+                <label class="field-label" for="fb-msg" data-i18n="fb.msgLabel">Message</label>
+                <textarea id="fb-msg" name="message" required placeholder="What should we improve or build next?" data-i18n-placeholder="fb.msgPh"></textarea>
+              </div>
+
+              <button class="btn" id="contact-submit" type="submit" data-i18n="fb.submit">Send feedback</button>
+              <p class="status-line hidden" id="contact-status"></p>
+            </form>
+          </div>
+        </main>
+      </div>
+
+      <div id="turnstile-mount" class="turnstile-mount turnstile-silent"></div>
+
+      <footer class="footer">
+        <span data-i18n="footer.transfer">pqdock · Open-source post-quantum transfer</span>
+        <div class="footer-links">
+          <a href="/" data-i18n="nav.transfer">Transfer</a>
+          <a href="/how-it-works" data-i18n="footer.how">How it works</a>
+          <a href="/post-quantum" data-i18n="footer.pq">Post-Quantum</a>
+          <a href="/faq" data-i18n="footer.faq">FAQ</a>
+          <a href="/privacy" data-i18n="footer.privacy">Privacy</a>
+          <a href="https://github.com/pqdock/pqdock" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        </div>
+      </footer>
+    </div>
+
+    <script type="module" src="/src/contact.ts"></script>
+  </body>
+</html>

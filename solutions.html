@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>pqdock Solutions | Private Deployment &amp; Dedicated Post-Quantum Transfer</title>
+    <meta name="description" content="Deploy pqdock on your own infrastructure for confidential documents. Face-to-face setup in Turkey, remote setup worldwide. Request pricing." />
+    <link rel="canonical" href="https://pqdock.com/solutions" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="pqdock" />
+    <meta property="og:title" content="pqdock Solutions | Private Deployment &amp; Dedicated Post-Quantum Transfer" />
+    <meta property="og:description" content="Deploy pqdock on your own infrastructure for confidential documents. Face-to-face setup in Turkey, remote setup worldwide. Request pricing." />
+    <meta property="og:url" content="https://pqdock.com/solutions" />
+    <meta property="og:image" content="https://pqdock.com/logo/full.svg" />
+    <meta name="twitter:card" content="summary" />
+    <link rel="icon" type="image/svg+xml" href="/logo/favicon.svg" />
+    <link rel="stylesheet" href="/src/styles.css" />
+  </head>
+  <body>
+    <img class="bg-motif" src="/logo/emblem.svg" alt="" width="420" height="420" aria-hidden="true" />
+    <div class="shell">
+      <header class="topbar">
+        <a class="brand" href="/" aria-label="pqdock">
+          <span class="brand-wordmark"><span class="brand-pq">pq</span><span class="brand-dock">dock</span></span>
+        </a>
+
+        <nav class="nav" aria-label="Primary">
+          <a href="/" data-i18n="nav.transfer">Transfer</a>
+          <a href="/encrypt" data-i18n="nav.encrypt">Encrypt</a>
+          <a href="/solutions" class="active" data-i18n="nav.solutions">Solutions</a>
+          <a href="/apps" data-i18n="nav.apps">Apps</a>
+          <a href="/feedback" data-i18n="nav.feedback">Feedback</a>
+        </nav>
+
+        <div class="topbar-right">
+          <div class="lang-wrap" id="lang-switcher"></div>
+        </div>
+      </header>
+
+      <div class="stage">
+        <header class="hero-head">
+          <h1 class="display-title">
+            <span data-i18n="sol.title">Private post-quantum transfer for teams</span><span class="display-accent">.</span>
+          </h1>
+          <p class="hero-sub" data-i18n="sol.sub">
+            Classified documents shouldn't rely on strangers' servers. Run pqdock on your own infrastructure.
+          </p>
+        </header>
+
+        <main class="vault vault-split">
+          <!-- LEFT: WHAT YOU GET + SETUP AVAILABILITY -->
+          <section class="vault-pane vault-send">
+            <div class="pane-head">
+              <span class="pane-label" data-i18n="sol.leftHead">Private Deployment</span>
+            </div>
+
+            <div class="info-body">
+              <h2 class="section-h2" data-i18n="sol.ownTitle">Your cloud, your keys, zero ads</h2>
+              <p class="section-p" data-i18n="sol.ownDesc">
+                We deploy a dedicated pqdock instance on your company's own Cloudflare account, private cloud, or on-premise server with your own domain and storage rules.
+              </p>
+
+              <ul class="clean-list">
+                <li data-i18n="sol.b1">100% AGPL-3.0 auditable source code, inspect every line</li>
+                <li data-i18n="sol.b2">ML-KEM-768 + X25519 + AES-256-GCM end-to-end encryption</li>
+                <li data-i18n="sol.b3">Custom file size limits, retention policies &amp; access rules</li>
+                <li data-i18n="sol.b4">Zero ads, zero third-party analytics, your own domain</li>
+              </ul>
+
+              <div class="setup-box">
+                <div class="setup-row">
+                  <span class="setup-k" data-i18n="sol.trLabel">Turkey</span>
+                  <span class="setup-v ok" data-i18n="sol.trVal">Face-to-face on-site setup available</span>
+                </div>
+                <div class="setup-row">
+                  <span class="setup-k" data-i18n="sol.worldLabel">Worldwide</span>
+                  <span class="setup-v" data-i18n="sol.worldVal">Online remote setup &amp; onboarding</span>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- RIGHT: PRICING REQUEST FORM -->
+          <section class="vault-pane vault-receive">
+            <div class="pane-head">
+              <span class="pane-label" data-i18n="sol.rightHead">Request Pricing</span>
+            </div>
+
+            <div class="info-body">
+              <form id="contact-form" data-kind="solutions" class="contact-form">
+                <div class="field">
+                  <label class="field-label" for="sol-name" data-i18n="form.name">Name</label>
+                  <input id="sol-name" name="name" type="text" required placeholder="Your name" data-i18n-placeholder="form.namePh" />
+                </div>
+
+                <div class="field">
+                  <label class="field-label" for="sol-company" data-i18n="form.company">Company / Organization</label>
+                  <input id="sol-company" name="company" type="text" placeholder="Company name" data-i18n-placeholder="form.companyPh" />
+                </div>
+
+                <div class="field">
+                  <label class="field-label" for="sol-email" data-i18n="form.workEmail">Work email</label>
+                  <input id="sol-email" name="email" type="email" required placeholder="you@company.com" data-i18n-placeholder="form.workEmailPh" />
+                </div>
+
+                <div class="field">
+                  <label class="field-label" for="sol-mode" data-i18n="form.setupMode">Setup preference</label>
+                  <select id="sol-mode" name="setupMode">
+                    <option value="remote" data-i18n="form.modeRemote">Online setup (Worldwide)</option>
+                    <option value="turkey-onsite" data-i18n="form.modeTurkey">Face-to-face setup (Turkey only)</option>
+                  </select>
+                </div>
+
+                <div class="field">
+                  <label class="field-label" for="sol-msg" data-i18n="form.details">Requirements &amp; team size</label>
+                  <textarea id="sol-msg" name="message" required placeholder="Tell us your team size, environment (cloud/on-prem), and needs…" data-i18n-placeholder="form.detailsPh"></textarea>
+                </div>
+
+                <div class="row-between">
+                  <button class="btn" id="contact-submit" type="submit" data-i18n="sol.submit">Request quote</button>
+                  <a class="direct-mail-link" href="mailto:info@pqdock.com">info@pqdock.com</a>
+                </div>
+
+                <p class="status-line hidden" id="contact-status"></p>
+              </form>
+            </div>
+          </section>
+        </main>
+      </div>
+
+      <div id="turnstile-mount" class="turnstile-mount turnstile-silent"></div>
+
+      <footer class="footer">
+        <span data-i18n="footer.transfer">pqdock · Open-source post-quantum transfer</span>
+        <div class="footer-links">
+          <a href="/" data-i18n="nav.transfer">Transfer</a>
+          <a href="/how-it-works" data-i18n="footer.how">How it works</a>
+          <a href="/post-quantum" data-i18n="footer.pq">Post-Quantum</a>
+          <a href="/faq" data-i18n="footer.faq">FAQ</a>
+          <a href="/privacy" data-i18n="footer.privacy">Privacy</a>
+          <a href="https://github.com/pqdock/pqdock" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        </div>
+      </footer>
+    </div>
+
+    <script type="module" src="/src/contact.ts"></script>
+  </body>
+</html>

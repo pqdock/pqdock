@@ -497,6 +497,13 @@ export class TransferHub implements DurableObject {
       return json({ ok: true, deleted: true });
     }
 
+    if (url.pathname === '/contact-limit') {
+      if (!this.checkLimit(`contact:${ip}`, 5, 3_600_000)) {
+        return json({ error: 'Too many messages sent. Please wait an hour or email info@pqdock.com.' }, 429);
+      }
+      return json({ ok: true });
+    }
+
     return json({ error: 'Unknown hub endpoint' }, 404);
   }
 }
