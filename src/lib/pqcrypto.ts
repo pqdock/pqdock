@@ -2,9 +2,10 @@ import { ml_kem768 } from '@noble/post-quantum/ml-kem';
 import { x25519 } from '@noble/curves/ed25519';
 
 // PQE1 Binary Format:
-// [4B Magic "PQE1"] [1B Mode: 0x01=Hybrid ML-KEM-768+X25519 | 0x02=Passphrase PBKDF2]
+// [4B Magic "PQE1"] [1B Mode: 0x01=Hybrid ML-KEM-768+X25519 | 0x02=Passphrase PBKDF2 | 0x03=Raw 256-bit Link Key]
 // Mode 0x01: [1088B kemCiphertext] [32B ephemeralX25519Pub] [32B hkdfSalt]
 // Mode 0x02: [32B pbkdf2Salt] [4B iterations uint32BE]
+// Mode 0x03: (no extra header; 256-bit AES-GCM key lives strictly in URL #fragment)
 // Common:    [12B baseNonce] [4B encMetaLen uint32BE] [encMeta (AES-256-GCM, idx 0)]
 // Chunks:    repeated [4B encChunkLen uint32BE] [encChunk (AES-256-GCM, idx 1..N)]
 //            Each chunk AAD binds its index and isFinal flag (0 or 1), preventing
@@ -18,6 +19,7 @@ import { x25519 } from '@noble/curves/ed25519';
 const MAGIC = new Uint8Array([0x50, 0x51, 0x45, 0x31]); // "PQE1"
 const MODE_HYBRID = 0x01;
 const MODE_PASSPHRASE = 0x02;
+const MODE_RAW_KEY = 0x03;
 const KEY_VERSION = 0x01;
 
 const MLKEM_PUB_LEN = 1184;
@@ -66,6 +68,7 @@ export interface EncryptResult {
   blob: Blob;
   size: number;
   sas?: string;
+  keyB64Url?: string;
   usedOpfs?: boolean;
   cleanup?: () => Promise<void>;
 }
@@ -73,7 +76,7 @@ export interface EncryptResult {
 export interface DecryptResult {
   blob: Blob;
   meta: FileMeta;
-  mode: 'hybrid' | 'passphrase';
+  mode: 'hybrid' | 'passphrase' | 'link';
   sas?: string;
   usedOpfs?: boolean;
   cleanup?: () => Promise<void>;
@@ -544,7 +547,26 @@ export async function encryptPassphrase(
   return encryptBodyChunks(file, meta, aesKey, headerPrefix, onProgress);
 }
 
-export function inspectEncryptedMode(headerSlice: Uint8Array): 'hybrid' | 'passphrase' {
+export async function encryptLink(
+  file: Blob,
+  meta: FileMeta,
+  onProgress?: (fraction: number) => void,
+): Promise<EncryptResult> {
+  const rawKey = crypto.getRandomValues(new Uint8Array(32));
+  const aesKey = await crypto.subtle.importKey(
+    'raw',
+    rawKey as unknown as BufferSource,
+    { name: 'AES-GCM', length: 256 },
+    false,
+    ['encrypt'],
+  );
+  const headerPrefix = concatBytes(MAGIC, new Uint8Array([MODE_RAW_KEY]));
+  const out = await encryptBodyChunks(file, meta, aesKey, headerPrefix, onProgress);
+  const keyB64Url = bytesToBase64(rawKey).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  return { ...out, keyB64Url };
+}
+
+export function inspectEncryptedMode(headerSlice: Uint8Array): 'hybrid' | 'passphrase' | 'link' {
   if (
     headerSlice.length < 5 ||
     headerSlice[0] !== MAGIC[0] ||
@@ -556,12 +578,13 @@ export function inspectEncryptedMode(headerSlice: Uint8Array): 'hybrid' | 'passp
   }
   if (headerSlice[4] === MODE_HYBRID) return 'hybrid';
   if (headerSlice[4] === MODE_PASSPHRASE) return 'passphrase';
+  if (headerSlice[4] === MODE_RAW_KEY) return 'link';
   throw new Error(`Unsupported PQE1 mode: ${headerSlice[4]}`);
 }
 
 export async function decryptStream(
   stream: ReadableStream<Uint8Array>,
-  credentials: { secretKey?: Uint8Array | string; passphrase?: string },
+  credentials: { secretKey?: Uint8Array | string; passphrase?: string; rawKey?: Uint8Array | string },
   expectedEncryptedBytes?: number,
   onProgress?: (fraction: number) => void,
 ): Promise<DecryptResult> {
@@ -602,6 +625,27 @@ export async function decryptStream(
       const material = await deriveHybridMaterial(kemSecret, ecdhSecret, kemCt, ephPub, salt);
       aesKey = material.aesKey;
       sas = material.sas;
+    } else if (mode === 'link') {
+      if (!credentials.rawKey) {
+        throw new Error('Missing decryption key in link.');
+      }
+      const keyBytes =
+        typeof credentials.rawKey === 'string'
+          ? base64ToBytes(
+              credentials.rawKey.replace(/-/g, '+').replace(/_/g, '/') +
+                '='.repeat((4 - (credentials.rawKey.length % 4)) % 4),
+            )
+          : credentials.rawKey;
+      if (keyBytes.length !== 32) {
+        throw new Error('Invalid decryption key in link.');
+      }
+      aesKey = await crypto.subtle.importKey(
+        'raw',
+        keyBytes as unknown as BufferSource,
+        { name: 'AES-GCM', length: 256 },
+        false,
+        ['decrypt'],
+      );
     } else {
       if (!credentials.passphrase) {
         throw new Error('This file requires a passphrase to decrypt.');
@@ -698,7 +742,7 @@ export async function decryptStream(
 
 export async function decryptFile(
   encryptedBlob: Blob,
-  credentials: { secretKey?: Uint8Array | string; passphrase?: string },
+  credentials: { secretKey?: Uint8Array | string; passphrase?: string; rawKey?: Uint8Array | string },
   onProgress?: (fraction: number) => void,
 ): Promise<DecryptResult> {
   return decryptStream(encryptedBlob.stream(), credentials, encryptedBlob.size, onProgress);

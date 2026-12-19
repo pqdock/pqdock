@@ -4,6 +4,7 @@ import {
   decryptFile,
   decryptStream,
   encryptHybrid,
+  encryptLink,
   generateHybridKeyPair,
   unpackDecryptedFiles,
   type DecryptedEntry,
@@ -698,12 +699,16 @@ async function handleIncomingReady(
 async function registerReceiverCode(): Promise<void> {
   const btn = $<HTMLButtonElement>('receive-refresh');
   const copyBtn = $<HTMLButtonElement>('receive-copy');
+  const copyLinkBtn = $<HTMLButtonElement>('receive-copy-link');
+  const shareBtn = $<HTMLButtonElement>('receive-share');
   const qrBtn = $<HTMLButtonElement>('receive-qr-toggle');
   const loadingEl = $<HTMLDivElement>('receive-loading');
   const codeEl = $<HTMLDivElement>('receive-code');
 
   btn.disabled = true;
   copyBtn.disabled = true;
+  copyLinkBtn.disabled = true;
+  shareBtn.disabled = true;
   qrBtn.disabled = true;
   if (pendingIncoming) {
     void declineIncoming();
@@ -735,6 +740,8 @@ async function registerReceiverCode(): Promise<void> {
     loadingEl.classList.add('hidden');
     codeEl.classList.remove('hidden');
     copyBtn.disabled = false;
+    copyLinkBtn.disabled = false;
+    shareBtn.disabled = false;
     qrBtn.disabled = false;
     updateQr(data.code);
     startCountdown();
@@ -912,12 +919,279 @@ function clearSelectedFiles(): void {
   $<HTMLDivElement>('send-file-list').innerHTML = '';
   $<HTMLDivElement>('send-file-list').classList.add('hidden');
   $<HTMLParagraphElement>('send-large-notice').classList.add('hidden');
+  $<HTMLDivElement>('send-link-result').classList.add('hidden');
+  $<HTMLDivElement>('send-link-qr-wrap').classList.add('hidden');
   $<HTMLDivElement>('send-stage').classList.add('hidden');
   $<HTMLDivElement>('send-dropzone').classList.remove('hidden');
   setProgress('send-progress', null);
   setStatus('send-status', null);
   $<HTMLElement>('send-sas-row').classList.add('hidden');
   updateSendButton();
+}
+
+function buildPayloadAndMeta(): { payloadBlob: Blob; meta: { name: string; type: string; size: number; files?: Array<{ name: string; type: string; size: number }> } } {
+  const totalPlainSize = selectedFiles.reduce((sum, f) => sum + f.size, 0);
+  const payloadBlob: Blob =
+    selectedFiles.length === 1 ? selectedFiles[0] : new Blob(selectedFiles);
+  const meta =
+    selectedFiles.length === 1
+      ? {
+          name: selectedFiles[0].name,
+          type: selectedFiles[0].type || 'application/octet-stream',
+          size: selectedFiles[0].size,
+        }
+      : {
+          name: `${selectedFiles.length} files`,
+          type: 'application/x-pqdock-bundle',
+          size: totalPlainSize,
+          files: selectedFiles.map((f) => ({
+            name: f.name,
+            type: f.type || 'application/octet-stream',
+            size: f.size,
+          })),
+        };
+  return { payloadBlob, meta };
+}
+
+async function handleCreateLink(): Promise<void> {
+  if (selectedFiles.length === 0) return;
+
+  const sendBtn = $<HTMLButtonElement>('send-btn');
+  const linkBtn = $<HTMLButtonElement>('send-link-btn');
+  sendBtn.disabled = true;
+  linkBtn.disabled = true;
+  $<HTMLElement>('send-sas-row').classList.add('hidden');
+  $<HTMLDivElement>('send-link-result').classList.add('hidden');
+  $<HTMLDivElement>('send-link-qr-wrap').classList.add('hidden');
+  beginActiveTransfer();
+
+  try {
+    setStatus('send-status', t('send.encrypting'), '', true);
+    setProgress('send-progress', 8);
+
+    const { payloadBlob, meta } = buildPayloadAndMeta();
+    const encrypted = await encryptLink(payloadBlob, meta, (f) =>
+      setProgress('send-progress', 8 + f * 35),
+    );
+
+    let transferId = '';
+    try {
+      if (encrypted.size > config.maxFileBytes + 65_536) {
+        throw new Error(t('send.limitErr'));
+      }
+      const turnstileToken = await getTurnstileToken();
+      const init = await apiJson<{ transferId: string; uploadUrl: string }>('/api/link/init', {
+        method: 'POST',
+        body: JSON.stringify({
+          size: encrypted.size,
+          fileCount: selectedFiles.length,
+          turnstileToken,
+        }),
+      });
+      transferId = init.transferId;
+
+      const uploadLabel = t('send.linkUploading').replace(/…$/, '');
+      const uploadMeter = createTransferMeter();
+      setStatus(
+        'send-status',
+        `${uploadLabel} · ${formatBytes(0)} / ${formatBytes(encrypted.size)}`,
+        '',
+        true,
+      );
+      setProgress('send-progress', 0);
+      await uploadWithProgress(init.uploadUrl, encrypted.blob, (loaded, total) => {
+        if (total > 0) setProgress('send-progress', (loaded / total) * 100);
+        const stats = uploadMeter(loaded, total, loaded >= total);
+        if (stats) {
+          setStatus('send-status', `${uploadLabel} · ${stats}`, '', true);
+        }
+      });
+
+      await apiJson('/api/link/complete', {
+        method: 'POST',
+        body: JSON.stringify({ transferId }),
+      });
+    } finally {
+      await encrypted.cleanup?.();
+    }
+
+    const shareUrl = `${window.location.origin}/?dl=${transferId}#${encrypted.keyB64Url}`;
+    const urlInput = $<HTMLInputElement>('send-link-url');
+    urlInput.value = shareUrl;
+    $<HTMLDivElement>('send-link-qr-svg').innerHTML = renderSVG(shareUrl, {
+      ecc: 'M',
+      border: 1,
+      blackColor: '#0061ff',
+      whiteColor: '#ffffff',
+    });
+    $<HTMLDivElement>('send-link-result').classList.remove('hidden');
+    setProgress('send-progress', null);
+    setStatus('send-status', t('send.linkReady'), 'ok', true);
+  } catch (err) {
+    setProgress('send-progress', null);
+    setStatus('send-status', (err as Error).message, 'err', true);
+  } finally {
+    endActiveTransfer();
+    linkBtn.disabled = false;
+    updateSendButton();
+  }
+}
+
+let lastLinkFiles: DecryptedEntry[] = [];
+
+async function initSharedLinkDownload(transferId: string): Promise<void> {
+  const card = $<HTMLElement>('link-download-card');
+  const fromEl = $<HTMLElement>('link-dl-from');
+  const sizeEl = $<HTMLSpanElement>('link-dl-size');
+  const btn = $<HTMLButtonElement>('link-dl-btn');
+  const saveAgainBtn = $<HTMLButtonElement>('link-dl-save-again');
+  const listEl = $<HTMLDivElement>('link-dl-file-list');
+
+  card.classList.remove('hidden');
+  const rawKey = window.location.hash.replace(/^#/, '').trim();
+  if (!rawKey) {
+    btn.disabled = true;
+    setStatus('link-dl-status', t('link.missingKey'), 'err');
+    return;
+  }
+
+  btn.disabled = true;
+  try {
+    const info = await apiJson<{
+      transferId: string;
+      senderName: string;
+      size: number;
+      fileCount: number;
+      downloadUrl: string;
+    }>(`/api/link/info?id=${encodeURIComponent(transferId)}`);
+
+    fromEl.textContent = t('link.sharedBy', { name: info.senderName || 'pqdock' });
+    sizeEl.textContent = formatIncomingSize(info.fileCount, info.size);
+    $<HTMLParagraphElement>('link-dl-large-notice').classList.toggle(
+      'hidden',
+      info.size <= LARGE_NOTICE_BYTES,
+    );
+    btn.disabled = false;
+
+    btn.addEventListener('click', async () => {
+      btn.disabled = true;
+      beginActiveTransfer();
+      try {
+        await cleanupLastReceived();
+        const baseLabel = t('link.downloading').replace(/…$/, '');
+        setStatus('link-dl-status', t('link.downloading'), '');
+        setProgress('link-dl-progress', 2);
+
+        const res = await fetch(info.downloadUrl);
+        if (!res.ok) throw new Error(`Download failed (${res.status})`);
+        const contentLength =
+          Number(res.headers.get('Content-Length') || '0') || info.size || 0;
+
+        let result;
+        if (res.body) {
+          const meter = createTransferMeter();
+          let received = 0;
+          const counted = res.body.pipeThrough(
+            new TransformStream<Uint8Array, Uint8Array>({
+              transform(chunk, controller) {
+                received += chunk.byteLength;
+                if (contentLength > 0) {
+                  setProgress('link-dl-progress', (received / contentLength) * 100);
+                }
+                const stats = meter(received, contentLength);
+                if (stats) setStatus('link-dl-status', `${baseLabel} · ${stats}`, '');
+                controller.enqueue(chunk);
+              },
+            }),
+          );
+          result = await decryptStream(counted, { rawKey }, contentLength || undefined);
+        } else {
+          result = await decryptFile(await res.blob(), { rawKey }, (f) =>
+            setProgress('link-dl-progress', 10 + f * 90),
+          );
+        }
+
+        lastReceivedCleanup = result.cleanup || null;
+        void apiJson('/api/transfer/ack', {
+          method: 'POST',
+          body: JSON.stringify({ transferId: info.transferId }),
+        }).catch(() => {});
+
+        // Scrub link + key from browser address bar once downloaded
+        try {
+          window.history.replaceState({}, '', '/');
+        } catch {
+          // ignore
+        }
+
+        const unpacked = unpackDecryptedFiles(result);
+        lastLinkFiles = unpacked;
+        setProgress('link-dl-progress', null);
+        btn.classList.add('hidden');
+        saveAgainBtn.classList.remove('hidden');
+
+        if (unpacked.length === 1) {
+          triggerDownload(unpacked[0].blob, unpacked[0].name);
+          saveAgainBtn.textContent = t('recv.saveAgain');
+          setStatus(
+            'link-dl-status',
+            t('link.saved', { file: unpacked[0].name, size: formatBytes(unpacked[0].size) }),
+            'ok',
+          );
+        } else {
+          const totalSize = unpacked.reduce((acc, f) => acc + f.size, 0);
+          listEl.innerHTML = '';
+          for (const entry of unpacked) {
+            const row = document.createElement('div');
+            row.className = 'recv-file-row';
+            const n = document.createElement('span');
+            n.className = 'file-item-name';
+            n.textContent = entry.name;
+            const right = document.createElement('div');
+            right.className = 'file-item-right';
+            const s = document.createElement('span');
+            s.textContent = formatBytes(entry.size);
+            const b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'chip-btn';
+            b.textContent = t('recv.save');
+            b.addEventListener('click', () => triggerDownload(entry.blob, entry.name));
+            right.appendChild(s);
+            right.appendChild(b);
+            row.appendChild(n);
+            row.appendChild(right);
+            listEl.appendChild(row);
+          }
+          listEl.classList.remove('hidden');
+          saveAgainBtn.textContent = t('recv.saveAll', { count: String(unpacked.length) });
+          setStatus(
+            'link-dl-status',
+            t('link.readyFiles', { count: String(unpacked.length), size: formatBytes(totalSize) }),
+            'ok',
+          );
+        }
+      } catch (err) {
+        setProgress('link-dl-progress', null);
+        setStatus('link-dl-status', (err as Error).message, 'err');
+        btn.disabled = false;
+      } finally {
+        endActiveTransfer();
+      }
+    });
+
+    saveAgainBtn.addEventListener('click', () => {
+      if (lastLinkFiles.length === 1) {
+        triggerDownload(lastLinkFiles[0].blob, lastLinkFiles[0].name);
+      } else {
+        lastLinkFiles.forEach((entry, idx) => {
+          setTimeout(() => triggerDownload(entry.blob, entry.name), idx * 180);
+        });
+      }
+    });
+  } catch (err) {
+    btn.classList.add('hidden');
+    setStatus('link-dl-status', (err as Error).message, 'err');
+  }
 }
 
 async function handleSend(): Promise<void> {
@@ -1137,6 +1411,33 @@ function bindEvents(): void {
     }, 1200);
   });
 
+  $<HTMLButtonElement>('receive-copy-link').addEventListener('click', async () => {
+    if (!activeCode) return;
+    const url = `${window.location.origin}/?to=${formatCode(activeCode)}`;
+    await navigator.clipboard.writeText(url).catch(() => {});
+    const btn = $<HTMLButtonElement>('receive-copy-link');
+    btn.textContent = t('recv.linkCopied');
+    setTimeout(() => {
+      btn.textContent = t('recv.copyLink');
+    }, 1200);
+  });
+
+  const shareBtn = $<HTMLButtonElement>('receive-share');
+  if (typeof navigator.share === 'function') {
+    shareBtn.classList.remove('hidden');
+    shareBtn.addEventListener('click', async () => {
+      if (!activeCode) return;
+      const url = `${window.location.origin}/?to=${formatCode(activeCode)}`;
+      await navigator
+        .share({
+          title: 'pqdock',
+          text: formatCode(activeCode),
+          url,
+        })
+        .catch(() => {});
+    });
+  }
+
   $<HTMLDivElement>('receive-code').addEventListener('click', () => {
     $<HTMLButtonElement>('receive-copy').click();
   });
@@ -1206,6 +1507,41 @@ function bindEvents(): void {
 
   $<HTMLButtonElement>('send-btn').addEventListener('click', () => {
     void handleSend();
+  });
+
+  $<HTMLButtonElement>('send-link-btn').addEventListener('click', () => {
+    void handleCreateLink();
+  });
+
+  $<HTMLInputElement>('send-link-url').addEventListener('click', (e) => {
+    (e.target as HTMLInputElement).select();
+  });
+
+  $<HTMLButtonElement>('send-link-copy').addEventListener('click', async () => {
+    const url = $<HTMLInputElement>('send-link-url').value;
+    if (!url) return;
+    await navigator.clipboard.writeText(url).catch(() => {});
+    const btn = $<HTMLButtonElement>('send-link-copy');
+    btn.textContent = t('recv.linkCopied');
+    setTimeout(() => {
+      btn.textContent = t('recv.copyLink');
+    }, 1200);
+  });
+
+  const sendShareBtn = $<HTMLButtonElement>('send-link-share');
+  if (typeof navigator.share === 'function') {
+    sendShareBtn.classList.remove('hidden');
+    sendShareBtn.addEventListener('click', async () => {
+      const url = $<HTMLInputElement>('send-link-url').value;
+      if (!url) return;
+      await navigator.share({ title: 'pqdock', url }).catch(() => {});
+    });
+  }
+
+  $<HTMLButtonElement>('send-link-qr-toggle').addEventListener('click', () => {
+    const wrap = $<HTMLDivElement>('send-link-qr-wrap');
+    const hidden = wrap.classList.toggle('hidden');
+    $<HTMLButtonElement>('send-link-qr-toggle').classList.toggle('active', !hidden);
   });
 }
 
@@ -1287,10 +1623,17 @@ async function boot(): Promise<void> {
   await registerReceiverCode();
 
   // Pre-fill target code if opened by scanning a QR code (?to=215-345)
-  const prefill = normalizeCode(new URLSearchParams(window.location.search).get('to') || '');
+  const params = new URLSearchParams(window.location.search);
+  const prefill = normalizeCode(params.get('to') || '');
   if (prefill.length === 6) {
     qrPrefilledCode = prefill;
     setOtpCode(prefill);
+  }
+
+  // Open shared-link download card if opened via ?dl=<id>#<key>
+  const dlId = (params.get('dl') || '').trim();
+  if (dlId) {
+    void initSharedLinkDownload(dlId);
   }
 }
 

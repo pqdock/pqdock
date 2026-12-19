@@ -77,6 +77,7 @@ export class TransferHub implements DurableObject {
   private byteLimits = new Map<string, ByteBucket>();
   private dailyKey = '';
   private dailyUploads = 0;
+  private dailyContacts = 0;
 
   constructor(
     private readonly state: DurableObjectState,
@@ -172,10 +173,23 @@ export class TransferHub implements DurableObject {
     if (this.dailyKey !== today) {
       this.dailyKey = today;
       this.dailyUploads = 0;
+      this.dailyContacts = 0;
     }
     const cap = Number(this.env.DAILY_UPLOAD_CAP || '50000');
     if (this.dailyUploads >= cap) return false;
     this.dailyUploads += 1;
+    return true;
+  }
+
+  private checkDailyContactCap(): boolean {
+    const today = new Date().toISOString().slice(0, 10);
+    if (this.dailyKey !== today) {
+      this.dailyKey = today;
+      this.dailyUploads = 0;
+      this.dailyContacts = 0;
+    }
+    if (this.dailyContacts >= 50) return false;
+    this.dailyContacts += 1;
     return true;
   }
 
@@ -488,6 +502,86 @@ export class TransferHub implements DurableObject {
       });
     }
 
+    if (url.pathname === '/init-link') {
+      if (!this.checkLimit(`put:${ip}`, 12, 3_600_000)) {
+        return json({ error: 'Hourly upload limit reached for this IP.' }, 429);
+      }
+      if (!this.checkDailyCap()) {
+        return json({ error: 'Service daily capacity reached. Try again later.' }, 503);
+      }
+
+      const size = Number(body.size || 0);
+      const rawCount = Number(body.fileCount || 1);
+      const fileCount = Number.isInteger(rawCount) && rawCount >= 1 && rawCount <= 100 ? rawCount : 1;
+      const senderName = String(body.senderName || 'device-0000');
+      const maxBytes = Number(this.env.MAX_FILE_BYTES || '2147483648');
+      const maxEncryptedBytes = maxBytes + 65_536;
+      const now = Date.now();
+
+      if (!Number.isInteger(size) || size <= 0 || size > maxEncryptedBytes) {
+        return json({ error: `Encrypted size must be between 1 byte and ${Math.round(maxBytes / 1048576)} MB.` }, 400);
+      }
+      if (this.getActiveTransferBytes(now) + size > MAX_GLOBAL_ACTIVE_BYTES) {
+        return json({ error: 'Relay storage busy. Please retry in a few minutes.' }, 503);
+      }
+      if (!this.checkByteLimit(`bytes:${ip}`, size, MAX_BYTES_PER_IP_HOUR, 3_600_000)) {
+        return json({ error: 'Hourly data limit (4 GB) reached for this IP.' }, 429);
+      }
+
+      const transferId = randomToken(16);
+      const objectKey = `ephemeral/${transferId}.pqe`;
+      const pending: PendingTransfer = {
+        transferId,
+        code: '',
+        objectKey,
+        senderName,
+        size,
+        fileCount,
+        createdAt: now,
+        expiresAt: now + 60 * 60_000,
+        uploaded: false,
+      };
+      this.transfers.set(transferId, pending);
+      await this.persistTransfer(pending);
+      await this.scheduleCleanup();
+
+      return json({ transferId, objectKey });
+    }
+
+    if (url.pathname === '/complete-link') {
+      const transferId = String(body.transferId || '');
+      const transfer = this.transfers.get(transferId);
+      if (!transfer || transfer.code !== '' || Date.now() > transfer.expiresAt) {
+        return json({ error: 'Transfer not found or expired.' }, 404);
+      }
+      if (transfer.uploaded) {
+        return json({ error: 'Transfer already completed.' }, 409);
+      }
+      const head = await this.env.BUCKET.head(transfer.objectKey);
+      if (!head || head.size !== transfer.size) {
+        return json({ error: 'Uploaded file not found or incomplete.' }, 400);
+      }
+      transfer.uploaded = true;
+      await this.persistTransfer(transfer);
+      return json({ ok: true, expiresAt: transfer.expiresAt });
+    }
+
+    if (url.pathname === '/get-link') {
+      const transferId = String(body.transferId || '');
+      const transfer = this.transfers.get(transferId);
+      if (!transfer || transfer.code !== '' || !transfer.uploaded || Date.now() > transfer.expiresAt) {
+        return json({ error: 'Link not found, already downloaded, or expired.' }, 404);
+      }
+      return json({
+        transferId: transfer.transferId,
+        objectKey: transfer.objectKey,
+        senderName: transfer.senderName,
+        size: transfer.size,
+        fileCount: transfer.fileCount,
+        expiresAt: transfer.expiresAt,
+      });
+    }
+
     if (url.pathname === '/ack-transfer') {
       const transferId = String(body.transferId || '');
       const transfer = this.transfers.get(transferId);
@@ -500,6 +594,9 @@ export class TransferHub implements DurableObject {
     if (url.pathname === '/contact-limit') {
       if (!this.checkLimit(`contact:${ip}`, 5, 3_600_000)) {
         return json({ error: 'Too many messages sent. Please wait an hour or email info@pqdock.com.' }, 429);
+      }
+      if (!this.checkDailyContactCap()) {
+        return json({ error: 'Daily contact form limit reached. Please email info@pqdock.com directly.' }, 429);
       }
       return json({ ok: true });
     }

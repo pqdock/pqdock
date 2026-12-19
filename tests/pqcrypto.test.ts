@@ -3,6 +3,7 @@ import {
   decryptFile,
   decryptStream,
   encryptHybrid,
+  encryptLink,
   encryptPassphrase,
   formatArmoredKey,
   generateHybridKeyPair,
@@ -171,6 +172,29 @@ describe('PQE1 post-quantum cryptography', () => {
     await expect(
       decryptStream(makeStream(truncated, 65537), { secretKey: kp.secretKey }),
     ).rejects.toThrow();
+  });
+
+  it('roundtrips zero-knowledge one-time link mode (PQE1 Mode 0x03) and rejects wrong key', async () => {
+    const payload = new TextEncoder().encode('Zero-knowledge link-shared file contents');
+    const enc = await encryptLink(
+      new Blob([payload]),
+      { name: 'link-file.txt', type: 'text/plain', size: payload.byteLength },
+    );
+    expect(enc.keyB64Url).toBeDefined();
+    expect(enc.keyB64Url!.length).toBe(43);
+
+    const encBytes = new Uint8Array(await enc.blob.arrayBuffer());
+    expect(inspectEncryptedMode(encBytes)).toBe('link');
+    expect(new TextDecoder('latin1').decode(encBytes)).not.toContain('link-file.txt');
+
+    const dec = await decryptFile(enc.blob, { rawKey: enc.keyB64Url });
+    expect(dec.mode).toBe('link');
+    expect(dec.meta.name).toBe('link-file.txt');
+    expect(new Uint8Array(await dec.blob.arrayBuffer())).toEqual(payload);
+
+    // Wrong 256-bit key must fail decryption
+    const wrongKey = 'A'.repeat(43);
+    await expect(decryptFile(enc.blob, { rawKey: wrongKey })).rejects.toThrow();
   });
 });
 

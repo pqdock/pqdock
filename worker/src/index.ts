@@ -225,6 +225,35 @@ async function handleApi(request: Request, env: Env, url: URL): Promise<Response
     });
   }
 
+  if (url.pathname === '/api/link/info' && request.method === 'GET') {
+    const transferId = (url.searchParams.get('id') || '').trim();
+    if (!/^[0-9a-f]{32}$/.test(transferId)) {
+      return json({ error: 'Invalid transfer link.' }, 400);
+    }
+    const metaRes = await callHub(env, '/get-link', ip, { transferId });
+    const meta = (await metaRes.json()) as {
+      transferId?: string;
+      objectKey?: string;
+      senderName?: string;
+      size?: number;
+      fileCount?: number;
+      expiresAt?: number;
+      error?: string;
+    };
+    if (!metaRes.ok || !meta.objectKey || !meta.size) {
+      return json(meta, metaRes.status);
+    }
+    const downloadUrl = await createBlobUrl(env, 'GET', meta.objectKey, meta.size, 3600);
+    return json({
+      transferId: meta.transferId,
+      senderName: meta.senderName,
+      size: meta.size,
+      fileCount: meta.fileCount || 1,
+      expiresAt: meta.expiresAt,
+      downloadUrl,
+    });
+  }
+
   if (url.pathname.startsWith('/api/dev-blob/')) {
     return handleDevBlob(request, env, url);
   }
@@ -305,6 +334,36 @@ async function handleApi(request: Request, env: Env, url: URL): Promise<Response
       sas,
       downloadUrl,
     });
+    return json(await doneRes.json(), doneRes.status);
+  }
+
+  if (url.pathname === '/api/link/init') {
+    const ok = await verifyTurnstile(env, String(body.turnstileToken || ''), ip);
+    if (!ok) return json({ error: 'Bot verification failed. Please retry.' }, 403);
+
+    const { handle, setCookie } = await getOrCreateIdentity(request, secret);
+    const size = Number(body.size || 0);
+    const hubRes = await callHub(env, '/init-link', ip, {
+      size,
+      fileCount: body.fileCount,
+      senderName: handle,
+    });
+    const hubData = (await hubRes.json()) as {
+      transferId?: string;
+      objectKey?: string;
+      error?: string;
+    };
+    if (!hubRes.ok || !hubData.transferId || !hubData.objectKey) {
+      return json(hubData, hubRes.status);
+    }
+    const uploadUrl = await createBlobUrl(env, 'PUT', hubData.objectKey, size, 3600);
+    const headers: HeadersInit = setCookie ? { 'Set-Cookie': setCookie } : {};
+    return json({ transferId: hubData.transferId, uploadUrl, expiresIn: 3600 }, 200, headers);
+  }
+
+  if (url.pathname === '/api/link/complete') {
+    const transferId = String(body.transferId || '');
+    const doneRes = await callHub(env, '/complete-link', ip, { transferId });
     return json(await doneRes.json(), doneRes.status);
   }
 
@@ -390,7 +449,7 @@ async function handleApi(request: Request, env: Env, url: URL): Promise<Response
             message,
           ];
 
-    const fromAddr = 'noreply@pqdock.com';
+    const fromAddr = 'info@pqdock.com';
     const toAddr = env.CONTACT_EMAIL.trim();
     const subjectBytes = new TextEncoder().encode(subject);
     let subjectBin = '';
@@ -399,21 +458,21 @@ async function handleApi(request: Request, env: Env, url: URL): Promise<Response
     }
     const mimeHeaders = [
       `From: pqdock <${fromAddr}>`,
-      `To: <${toAddr}>`,
-      ...(email ? [`Reply-To: <${email}>`] : []),
+      `To: ${toAddr}`,
+      ...(email ? [`Reply-To: ${email}`] : []),
       `Subject: =?UTF-8?B?${btoa(subjectBin)}?=`,
       `Date: ${new Date().toUTCString()}`,
       `Message-ID: <${crypto.randomUUID()}@pqdock.com>`,
       'MIME-Version: 1.0',
-      'Content-Type: text/plain; charset=UTF-8',
-      'Content-Transfer-Encoding: 8bit',
+      'Content-Type: text/plain; charset=utf-8',
     ];
     const rawMime = `${mimeHeaders.join('\r\n')}\r\n\r\n${lines.join('\r\n')}\r\n`;
 
     try {
       await env.MAILER.send(new EmailMessage(fromAddr, toAddr, rawMime));
       return json({ ok: true });
-    } catch {
+    } catch (err) {
+      console.error('MAILER.send failed:', err);
       return json(
         { error: 'Could not deliver message right now. Please email info@pqdock.com directly.' },
         502,

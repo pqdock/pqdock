@@ -1,0 +1,36 @@
+# pqdock
+
+> Open-source, no-account, post-quantum end-to-end encrypted file transfer up to 2 GB and 100% offline local file encryptor.
+
+pqdock (`https://pqdock.com`) lets users transfer files between devices in one step using a 6-digit receiving code, QR code, or zero-knowledge one-time download link. No registration, no app installation, and no server-side access to filenames or file contents.
+
+## Core Capabilities
+
+- **6-digit code & QR transfer:** Receiver opens pqdock to generate an ephemeral 6-digit code (`215-345`) backed by an in-memory `ML-KEM-768 + X25519` keypair. Sender drops up to 50 files (up to 2 GB total) and sends directly to that device.
+- **Zero-knowledge one-time share links:** Senders can alternatively generate a one-time link (`https://pqdock.com/?dl=<id>#<key>`) where the 256-bit decryption key stays strictly in the URL fragment (`#`) and is never sent to the server.
+- **Post-quantum cryptography (`PQE1`):** Hybrid NIST FIPS 203 `ML-KEM-768` + `X25519` ECDH + `HKDF-SHA-256` + `AES-256-GCM` in authenticated 4 MiB chunks. Filenames and MIME types are encrypted before upload.
+- **Large-file OPFS streaming:** Files up to 150 MiB process in RAM; files from 150 MiB to 2 GB stream via the browser's Origin Private File System (OPFS) so memory stays low.
+- **Auto-delete ephemeral relay:** Encrypted blobs upload directly from browser to private Cloudflare R2 via `Content-Length`-signed SigV4 URLs, delete immediately on download or decline, and hard-expire after 1 hour.
+- **100% offline local encryptor (`/encrypt`):** Encrypt or decrypt `.pqe` files locally via Passphrase (`PBKDF2-HMAC-SHA-256`, 600,000 iterations) or Hybrid Keypair (`.pqpub` / `.pqkey`). Zero ads, zero third-party scripts, enforced by `Content-Security-Policy: connect-src 'none'`.
+- **Open source (AGPL-3.0):** Full client and Cloudflare Worker source code is publicly auditable at `https://github.com/pqdock/pqdock`.
+- **Private deployment (`/solutions`):** Dedicated self-hosted / private cloud deployment for organizations handling confidential documents (on-site face-to-face setup available in Turkey; remote setup worldwide).
+- **Upcoming native apps (`/apps`):** Planned desktop and mobile apps with both zero-server Direct P2P mode and encrypted R2 Cloud Relay mode.
+
+## Pages
+
+- [File Transfer](https://pqdock.com/): Main encrypted file transfer tool (EN, TR `/tr`, DE `/de`, FR `/fr`).
+- [Offline Encryptor](https://pqdock.com/encrypt): 100% offline browser-based post-quantum file encryption.
+- [Solutions](https://pqdock.com/solutions): Private deployment and enterprise setup inquiry.
+- [Apps](https://pqdock.com/apps): Upcoming native P2P and cloud relay apps.
+- [How It Works](https://pqdock.com/how-it-works): Architecture, multi-file bundling, and OPFS streaming.
+- [Post-Quantum Spec](https://pqdock.com/post-quantum): PQE1 binary format and cryptographic primitives.
+- [FAQ](https://pqdock.com/faq): Limits, retention, offline guarantees, and open-source details.
+- [Privacy Policy](https://pqdock.com/privacy): Zero-knowledge relay, session cookie, and isolation policy.
+- [Feedback & Contact](https://pqdock.com/feedback): Direct contact (`info@pqdock.com`).
+
+## Source & Contact
+
+- Website: https://pqdock.com
+- GitHub: https://github.com/pqdock/pqdock
+- License: GNU AGPL-3.0
+- Contact: info@pqdock.com

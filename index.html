@@ -39,7 +39,19 @@
             "url": "https://pqdock.com/",
             "applicationCategory": "UtilitiesApplication",
             "operatingSystem": "Any",
-            "description": "Send files up to 2 GB between devices with a 6-digit code. No account, open-source, post-quantum encrypted, deleted immediately on download.",
+            "isAccessibleForFree": true,
+            "license": "https://www.gnu.org/licenses/agpl-3.0.html",
+            "codeRepository": "https://github.com/pqdock/pqdock",
+            "description": "Send files up to 2 GB between devices with a 6-digit code or one-time link. No account, open-source, post-quantum encrypted, deleted immediately on download.",
+            "featureList": [
+              "No-account 6-digit code and QR file transfer up to 2 GB",
+              "Zero-knowledge one-time encrypted download links",
+              "Hybrid ML-KEM-768 (FIPS 203) + X25519 + AES-256-GCM encryption",
+              "Multi-file transfers unpacked separately without ZIP",
+              "100% offline local file encryptor with CSP connect-src none",
+              "Immediate deletion on download and 1-hour hard expiry",
+              "AGPL-3.0 open-source client and relay"
+            ],
             "offers": {
               "@type": "Offer",
               "price": "0",
@@ -91,6 +103,23 @@
             >Open-source &amp; post-quantum encrypted</a>
           </p>
         </header>
+
+        <!-- Optional Shared-Link Download Banner (shown only when opened via ?dl=<id>#<key>) -->
+        <section class="link-download-card hidden" id="link-download-card" aria-label="Shared file download">
+          <div class="link-download-head">
+            <strong id="link-dl-from"></strong>
+            <span id="link-dl-size"></span>
+          </div>
+          <p class="expiry-hint expiry-hint-left" data-i18n="send.expiry">Deleted immediately on download Â· auto-expires in 1 hour</p>
+          <p class="large-notice hidden" id="link-dl-large-notice" data-i18n="large.notice"></p>
+          <div class="row mt-12">
+            <button class="btn" id="link-dl-btn" type="button" data-i18n="link.downloadBtn">Download &amp; decrypt</button>
+            <button class="chip-btn hidden" id="link-dl-save-again" type="button" data-i18n="recv.saveAgain">Save again</button>
+          </div>
+          <progress class="progress-bar hidden" id="link-dl-progress" value="0" max="100"></progress>
+          <p class="status-line hidden" id="link-dl-status"></p>
+          <div class="recv-files hidden" id="link-dl-file-list"></div>
+        </section>
 
         <!-- 2. Centered Side-by-Side Send | Receive Vault -->
         <main class="vault vault-split" id="slip-root">
@@ -146,8 +175,21 @@
 
               <div class="send-actions">
                 <button class="btn" id="send-btn" type="button" disabled data-i18n="send.btn">Send</button>
+                <button class="chip-btn chip-btn-lg" id="send-link-btn" type="button" data-i18n="send.createLink">Create link</button>
               </div>
               <p class="expiry-hint" data-i18n="send.expiry">Deleted immediately on download Â· auto-expires in 1 hour</p>
+
+              <div class="link-result hidden" id="send-link-result">
+                <input class="link-url-input" id="send-link-url" type="text" readonly aria-label="Shareable download link" />
+                <div class="row">
+                  <button class="chip-btn" id="send-link-copy" type="button" data-i18n="recv.copyLink">Copy link</button>
+                  <button class="chip-btn hidden" id="send-link-share" type="button" data-i18n="recv.share">Share</button>
+                  <button class="chip-btn chip-btn-qr" id="send-link-qr-toggle" type="button" data-i18n="recv.qr">QR</button>
+                </div>
+                <div class="qr-wrap hidden" id="send-link-qr-wrap">
+                  <div id="send-link-qr-svg" aria-label="Share link QR code"></div>
+                </div>
+              </div>
 
               <progress class="progress-bar hidden" id="send-progress" value="0" max="100"></progress>
               <p class="status-line status-center hidden" id="send-status"></p>
@@ -190,6 +232,8 @@
                   <span id="receive-qr-label" data-i18n="recv.qr">QR</span>
                 </button>
                 <button class="chip-btn" id="receive-copy" type="button" data-i18n="recv.copy">Copy</button>
+                <button class="chip-btn" id="receive-copy-link" type="button" data-i18n="recv.copyLink">Copy link</button>
+                <button class="chip-btn hidden" id="receive-share" type="button" data-i18n="recv.share">Share</button>
                 <button class="chip-btn" id="receive-refresh" type="button" title="New code" aria-label="New code">â†»</button>
               </div>
 

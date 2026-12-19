@@ -115,6 +115,9 @@ async function handleFileSelect(file: File | null): Promise<void> {
     try {
       const head = new Uint8Array(await file.slice(0, 8).arrayBuffer());
       const mode = inspectEncryptedMode(head);
+      if (mode === 'link') {
+        throw new Error('Link-encrypted files are decrypted via their share link.');
+      }
       detectedDecryptMode = mode;
       action = 'decrypt';
     } catch {
@@ -176,6 +179,9 @@ async function handleRun(): Promise<void> {
     } else {
       const head = new Uint8Array(await selectedFile.slice(0, 8).arrayBuffer());
       const mode = inspectEncryptedMode(head);
+      if (mode === 'link') {
+        throw new Error('Link-encrypted files are decrypted via their share link.');
+      }
       detectedDecryptMode = mode;
       syncUI();
 
