@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>pqdock Guides | Practical File Transfer &amp; Encryption Guides</title>
+    <meta name="description" content="Practical guides on secure file transfer on shared computers, zero-knowledge encryption, post-quantum cryptography, uncompressed photo sharing, and QR transfers." />
+    <link rel="canonical" href="https://pqdock.com/guides" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="pqdock" />
+    <meta property="og:title" content="pqdock Guides | Practical File Transfer &amp; Encryption Guides" />
+    <meta property="og:description" content="Practical guides on secure file transfer on shared computers, zero-knowledge encryption, post-quantum cryptography, uncompressed photo sharing, and QR transfers." />
+    <meta property="og:url" content="https://pqdock.com/guides" />
+    <meta property="og:image" content="https://pqdock.com/logo/full.svg" />
+    <meta name="twitter:card" content="summary" />
+    <link rel="icon" type="image/svg+xml" href="/logo/favicon.svg" />
+    <link rel="stylesheet" href="/src/styles.css" />
+  </head>
+  <body>
+    <img class="bg-motif" src="/logo/emblem.svg" alt="" width="420" height="420" aria-hidden="true" />
+    <div class="shell shell-doc">
+      <header class="topbar">
+        <a class="brand" href="/" aria-label="pqdock">
+          <span class="brand-wordmark"><span class="brand-pq">pq</span><span class="brand-dock">dock</span></span>
+        </a>
+        <nav class="nav" aria-label="Primary">
+          <a href="/" data-i18n="nav.transfer">Transfer</a>
+          <a href="/encrypt" data-i18n="nav.encrypt">Encrypt</a>
+          <a href="/guides" class="active" data-i18n="nav.guides">Guides</a>
+          <a href="/solutions" data-i18n="nav.solutions">Solutions</a>
+          <a href="/apps" data-i18n="nav.apps">Apps</a>
+          <a href="/feedback" data-i18n="nav.feedback">Feedback</a>
+        </nav>
+        <div class="topbar-right">
+          <div class="lang-wrap" id="lang-switcher"></div>
+        </div>
+      </header>
+
+      <main class="vault prose" data-guide="index">
+        <h1>File Transfer &amp; Security Guides</h1>
+        <p>
+          Practical, jargon-free guides on moving files safely across phones, laptops, and shared computers without exposing your accounts or sacrificing file quality.
+        </p>
+
+        <div class="guides-list">
+          <a class="guide-card" href="/guides/safe-file-transfer-public-computers">
+            <h2>Safe File Transfer on Public &amp; Print-Shop Computers (Without Logging In)</h2>
+            <p>How to print a boarding pass, resume, or signed contract at a copy shop or hotel PC without typing your Gmail or WhatsApp password into an untrusted machine.</p>
+          </a>
+
+          <a class="guide-card" href="/guides/whatsapp-web-risks-shared-computers">
+            <h2>Risks of Using WhatsApp Web on Shared Computers &amp; Safer Alternatives</h2>
+            <p>Why scanning a WhatsApp Web QR code just to move one PDF exposes years of private chats, session tokens, and cached downloads, and what to use instead.</p>
+          </a>
+
+          <a class="guide-card" href="/guides/what-is-zero-knowledge-encryption">
+            <h2>What Is Zero-Knowledge Encryption and Why Does It Matter?</h2>
+            <p>A plain-English breakdown of zero-knowledge architecture, why server-side encryption is not enough, and how to verify whether a service actually cannot read your files.</p>
+          </a>
+
+          <a class="guide-card" href="/guides/post-quantum-cryptography-harvest-now-decrypt-later">
+            <h2>Post-Quantum Cryptography (PQC): Defending Against "Harvest Now, Decrypt Later"</h2>
+            <p>Why long-lived sensitive documents need quantum-resistant encryption today, and how Hybrid ML-KEM-768 + X25519 protects transfers against both current and future threats.</p>
+          </a>
+
+          <a class="guide-card" href="/guides/send-uncompressed-photos-design-files">
+            <h2>Sending Uncompressed Photos &amp; Design Files Quickly and Securely</h2>
+            <p>How messaging apps quietly shrink resolution, strip EXIF data, and re-encode images, and how to move full-resolution RAW, PSD, Figma, and video files up to 2 GB intact.</p>
+          </a>
+
+          <a class="guide-card" href="/guides/temporary-file-sharing-without-account">
+            <h2>Temporary File Sharing Without an Account: Best Use Cases</h2>
+            <p>When permanent cloud folders create unnecessary clutter and privacy risk, and where ephemeral, auto-deleting file transfers fit best in daily work.</p>
+          </a>
+
+          <a class="guide-card" href="/guides/client-side-vs-server-side-encryption">
+            <h2>Client-Side (Browser) vs. Server-Side Encryption: Key Differences</h2>
+            <p>What happens to your files in transit and at rest under each model, who holds the decryption keys, and how to check what your browser actually uploads.</p>
+          </a>
+
+          <a class="guide-card" href="/guides/instant-phone-to-pc-transfer-qr-code">
+            <h2>Instant Phone-to-PC File Transfer Using QR Codes</h2>
+            <p>The fastest cross-platform workflow for moving photos, scans, and videos between iPhone, Android, Windows, and macOS without cables, AirDrop lock-in, or cloud sync delays.</p>
+          </a>
+        </div>
+      </main>
+
+      <footer class="footer">
+        <span data-i18n="footer.transfer">pqdock · Open-source post-quantum transfer</span>
+        <div class="footer-links">
+          <a href="/" data-i18n="nav.transfer">Transfer</a>
+          <a href="/guides" data-i18n="nav.guides">Guides</a>
+          <a href="/how-it-works" data-i18n="footer.how">How it works</a>
+          <a href="/post-quantum" data-i18n="footer.pq">Post-Quantum</a>
+          <a href="/faq" data-i18n="footer.faq">FAQ</a>
+          <a href="/privacy" data-i18n="footer.privacy">Privacy</a>
+          <a href="https://github.com/pqdock/pqdock" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        </div>
+      </footer>
+    </div>
+
+    <script type="module" src="/src/guides.ts"></script>
+  </body>
+</html>

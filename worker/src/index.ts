@@ -508,9 +508,9 @@ export default {
 
     const { routeLang, basePath } = parseLocalizedRoute(url.pathname);
     let assetReq = request;
-    if (routeLang) {
+    if (routeLang || basePath === '/guides') {
       const rewritten = new URL(url.toString());
-      rewritten.pathname = basePath;
+      rewritten.pathname = basePath === '/guides' ? '/guides/' : basePath;
       assetReq = new Request(rewritten.toString(), request);
     }
 

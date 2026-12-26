@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sending Uncompressed Photos &amp; Design Files Quickly and Securely | pqdock Guides</title>
+    <meta name="description" content="Why messaging apps degrade image quality, strip color profiles, and shrink videos, and how to transfer original RAW, PSD, and 4K files up to 2 GB intact." />
+    <link rel="canonical" href="https://pqdock.com/guides/send-uncompressed-photos-design-files" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="pqdock" />
+    <meta property="og:title" content="Sending Uncompressed Photos &amp; Design Files Quickly and Securely | pqdock Guides" />
+    <meta property="og:description" content="Why messaging apps degrade image quality, strip color profiles, and shrink videos, and how to transfer original RAW, PSD, and 4K files up to 2 GB intact." />
+    <meta property="og:url" content="https://pqdock.com/guides/send-uncompressed-photos-design-files" />
+    <meta property="og:image" content="https://pqdock.com/logo/full.svg" />
+    <meta name="twitter:card" content="summary" />
+    <link rel="icon" type="image/svg+xml" href="/logo/favicon.svg" />
+    <link rel="stylesheet" href="/src/styles.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "Sending Uncompressed Photos & Design Files Quickly and Securely",
+        "description": "Why messaging apps degrade image quality, strip color profiles, and shrink videos, and how to transfer original RAW, PSD, and 4K files up to 2 GB intact.",
+        "author": { "@type": "Organization", "name": "pqdock", "url": "https://pqdock.com/" },
+        "publisher": { "@type": "Organization", "name": "pqdock", "url": "https://pqdock.com/" },
+        "datePublished": "2026-12-26",
+        "mainEntityOfPage": "https://pqdock.com/guides/send-uncompressed-photos-design-files"
+      }
+    </script>
+  </head>
+  <body>
+    <img class="bg-motif" src="/logo/emblem.svg" alt="" width="420" height="420" aria-hidden="true" />
+    <div class="shell shell-doc">
+      <header class="topbar">
+        <a class="brand" href="/" aria-label="pqdock">
+          <span class="brand-wordmark"><span class="brand-pq">pq</span><span class="brand-dock">dock</span></span>
+        </a>
+        <nav class="nav" aria-label="Primary">
+          <a href="/" data-i18n="nav.transfer">Transfer</a>
+          <a href="/encrypt" data-i18n="nav.encrypt">Encrypt</a>
+          <a href="/guides" class="active" data-i18n="nav.guides">Guides</a>
+          <a href="/solutions" data-i18n="nav.solutions">Solutions</a>
+          <a href="/apps" data-i18n="nav.apps">Apps</a>
+          <a href="/feedback" data-i18n="nav.feedback">Feedback</a>
+        </nav>
+        <div class="topbar-right">
+          <div class="lang-wrap" id="lang-switcher"></div>
+        </div>
+      </header>
+
+      <main class="vault prose" data-guide="send-uncompressed-photos-design-files">
+        <p class="guide-crumb"><a href="/guides">← All guides</a></p>
+        <h1>Sending Uncompressed Photos &amp; Design Files Quickly and Securely</h1>
+        <p>
+          Photographers, graphic designers, and video editors run into the same frustration every week: you spend hours color-grading a set of RAW stills, exporting a CMYK print-ready PDF, or rendering a 4K ProRes clip, only for someone to ask you to send it over chat. The moment a photo passes through a standard messaging app, the original file is silently destroyed and replaced with a smaller, lower-quality copy.
+        </p>
+
+        <h2>What Messaging Apps Actually Do to Your Media</h2>
+        <p>
+          Consumer chat platforms are built to load thumbnails quickly on weak mobile connections, not to preserve mastering quality. Even when a chat app offers an "HD" toggle, it still re-encodes your image or video in almost every case.
+        </p>
+        <ul>
+          <li><strong>Resolution downscaling:</strong> High-megapixel phone shots and 40+ MP camera exports are commonly resized to 1600px or 2048px on the long edge, ruining fine print detail.</li>
+          <li><strong>Aggressive JPEG and H.264 re-compression:</strong> Re-compressing an image introduces blocking around gradients, skin tones, and typography, and adds generational loss every time a file is forwarded.</li>
+          <li><strong>Color profile and bit-depth loss:</strong> Wide-gamut Display P3, Adobe RGB, and 16-bit TIFF or PNG files are routinely flattened to 8-bit sRGB, causing visible color shifts when opened in Photoshop or sent to a print house.</li>
+          <li><strong>Stripped EXIF and camera metadata:</strong> Shutter speed, lens info, copyright fields, and camera calibration metadata are dropped during transcoding.</li>
+          <li><strong>Strict attachment caps:</strong> Email servers still reject attachments over 20 MB to 25 MB, while most chat apps block multi-hundred-megabyte PSD, AI, Blender, or ZIP archives outright.</li>
+        </ul>
+
+        <h2>Bit-for-Bit Delivery Up to 2 GB</h2>
+        <p>
+          Because <a href="/">pqdock</a> encrypts your file as raw binary bytes in your browser before anything is uploaded, the relay server never inspects, thumbnails, or transcodes your media. What the sender picks is byte-for-byte identical to what the receiver saves, verified by AES-256-GCM authentication tags on every encrypted chunk.
+        </p>
+        <p>
+          That means zero re-compression and zero metadata tampering across every format creative teams rely on:
+        </p>
+        <ul>
+          <li><strong>Camera RAW &amp; uncompressed stills:</strong> DNG, CR3, NEF, ARW, HEIC, 16-bit PNG, and TIFF files arrive with exact original pixels, EXIF tags, and ICC color profiles intact.</li>
+          <li><strong>Design and layout source files:</strong> PSD, AI, INDD, FIG, Sketch, and print-ready CMYK PDF files transfer cleanly without broken fonts or flattened layers.</li>
+          <li><strong>4K video clips and audio stems:</strong> MOV, MP4, WAV, and FLAC files up to 2.00 GB move directly without bitrate reduction.</li>
+        </ul>
+
+        <h2>Handling Large Media Transfers Smoothly</h2>
+        <p>
+          Browser-based transfers of very large design folders or 4K clips need smart memory handling so your browser tab does not crash. On <a href="/">pqdock</a>, files up to 150 MB encrypt directly in RAM for maximum speed, while larger files from 150 MB up to 2 GB automatically switch to OPFS (Origin Private File System) streaming in chunks.
+        </p>
+        <ol>
+          <li><strong>Bundle multi-file shoots into one archive:</strong> If you are sending 80 RAW photos or a packaged InDesign folder with fonts and links, zip them first (using Store / no-compression mode if speed matters) or drop multiple files directly into pqdock to bundle automatically.</li>
+          <li><strong>Ensure free disk space for 1 GB+ files:</strong> When encrypting or decrypting files over 150 MB via OPFS, keep roughly twice the file size available in free disk space so the browser has room for temporary encrypted chunks.</li>
+          <li><strong>Use a stable connection for big assets:</strong> Keep the browser tab open until the upload progress bar hits 100%, then share the 6-digit code or zero-knowledge one-time link with your client or collaborator.</li>
+        </ol>
+
+        <h2>Protecting Unreleased Client Work</h2>
+        <p>
+          Creative deliveries often include unreleased product renders, embargoed brand campaigns, or private event photography. Uploading those files to permanent cloud links leaves copies sitting indefinitely in shared drives where old links get forwarded months later. With pqdock, encrypted files are deleted from relay storage immediately upon download (or automatically after 1 hour), and if you need to archive a client handoff on an external drive or cloud bucket long-term, you can lock it first with <a href="/encrypt">pqdock Encrypt</a> offline.
+        </p>
+
+        <div class="guide-cta">
+          <strong>Sending high-resolution assets today?</strong>
+          <p>Drop your RAW photos, PSDs, or 4K clips up to 2 GB into <a href="/">pqdock Transfer</a> for bit-for-bit, zero-compression delivery.</p>
+        </div>
+      </main>
+
+      <footer class="footer">
+        <span data-i18n="footer.transfer">pqdock · Open-source post-quantum transfer</span>
+        <div class="footer-links">
+          <a href="/" data-i18n="nav.transfer">Transfer</a>
+          <a href="/guides" data-i18n="nav.guides">Guides</a>
+          <a href="/how-it-works" data-i18n="footer.how">How it works</a>
+          <a href="/post-quantum" data-i18n="footer.pq">Post-Quantum</a>
+          <a href="/faq" data-i18n="footer.faq">FAQ</a>
+          <a href="/privacy" data-i18n="footer.privacy">Privacy</a>
+          <a href="https://github.com/pqdock/pqdock" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        </div>
+      </footer>
+    </div>
+
+    <script type="module" src="/src/guides.ts"></script>
+  </body>
+</html>

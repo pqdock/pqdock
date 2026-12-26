@@ -2,6 +2,14 @@ User-agent: *
 Allow: /
 Disallow: /api/
 
+User-agent: Googlebot
+Allow: /
+Disallow: /api/
+
+User-agent: Mediapartners-Google
+Allow: /
+Disallow: /api/
+
 User-agent: OAI-SearchBot
 Allow: /
 Disallow: /api/

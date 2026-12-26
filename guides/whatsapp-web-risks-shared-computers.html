@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Risks of WhatsApp Web on Shared Computers &amp; Safer Alternatives | pqdock Guides</title>
+    <meta name="description" content="Why signing into WhatsApp Web on a work, school, or copy-shop computer risks exposing all your chats, and how to move files safely instead." />
+    <link rel="canonical" href="https://pqdock.com/guides/whatsapp-web-risks-shared-computers" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="pqdock" />
+    <meta property="og:title" content="Risks of WhatsApp Web on Shared Computers &amp; Safer Alternatives | pqdock Guides" />
+    <meta property="og:description" content="Why signing into WhatsApp Web on a work, school, or copy-shop computer risks exposing all your chats, and how to move files safely instead." />
+    <meta property="og:url" content="https://pqdock.com/guides/whatsapp-web-risks-shared-computers" />
+    <meta property="og:image" content="https://pqdock.com/logo/full.svg" />
+    <meta name="twitter:card" content="summary" />
+    <link rel="icon" type="image/svg+xml" href="/logo/favicon.svg" />
+    <link rel="stylesheet" href="/src/styles.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "Risks of Using WhatsApp Web on Shared Computers & Safer Alternatives",
+        "description": "Why signing into WhatsApp Web on a work, school, or copy-shop computer risks exposing all your chats, and how to move files safely instead.",
+        "author": { "@type": "Organization", "name": "pqdock", "url": "https://pqdock.com/" },
+        "publisher": { "@type": "Organization", "name": "pqdock", "url": "https://pqdock.com/" },
+        "datePublished": "2026-12-26",
+        "mainEntityOfPage": "https://pqdock.com/guides/whatsapp-web-risks-shared-computers"
+      }
+    </script>
+  </head>
+  <body>
+    <img class="bg-motif" src="/logo/emblem.svg" alt="" width="420" height="420" aria-hidden="true" />
+    <div class="shell shell-doc">
+      <header class="topbar">
+        <a class="brand" href="/" aria-label="pqdock">
+          <span class="brand-wordmark"><span class="brand-pq">pq</span><span class="brand-dock">dock</span></span>
+        </a>
+        <nav class="nav" aria-label="Primary">
+          <a href="/" data-i18n="nav.transfer">Transfer</a>
+          <a href="/encrypt" data-i18n="nav.encrypt">Encrypt</a>
+          <a href="/guides" class="active" data-i18n="nav.guides">Guides</a>
+          <a href="/solutions" data-i18n="nav.solutions">Solutions</a>
+          <a href="/apps" data-i18n="nav.apps">Apps</a>
+          <a href="/feedback" data-i18n="nav.feedback">Feedback</a>
+        </nav>
+        <div class="topbar-right">
+          <div class="lang-wrap" id="lang-switcher"></div>
+        </div>
+      </header>
+
+      <main class="vault prose" data-guide="whatsapp-web-risks-shared-computers">
+        <p class="guide-crumb"><a href="/guides">← All guides</a></p>
+        <h1>Risks of Using WhatsApp Web on Shared Computers &amp; Safer Alternatives</h1>
+        <p>
+          Sending yourself a message on WhatsApp has become a reflex for moving a photo, receipt, or PDF from phone to computer. On your own personal laptop, that habit is merely inconvenient and compresses images. On a shared office workstation, university lab PC, colleague's laptop, or print-shop computer, linking WhatsApp Web introduces serious privacy risks that go far beyond the single file you wanted to transfer.
+        </p>
+
+        <h2>1. Persistent Linked-Device Sessions</h2>
+        <p>
+          WhatsApp's multi-device architecture allows linked browsers to stay signed in independently for up to 14 days even if your phone goes offline. If you simply close the browser tab in a hurry instead of opening the menu and clicking <strong>Log out</strong>, the next person who visits <code>web.whatsapp.com</code> on that computer walks straight into your live inbox.
+        </p>
+
+        <h2>2. Local Sync of Your Entire Chat History</h2>
+        <p>
+          When you scan the WhatsApp Web QR code, the browser does not fetch just one attachment. It downloads and indexes recent message history, contact names, group titles, and media thumbnails into the browser's local IndexedDB storage. Even if someone only glances over your shoulder while the screen loads, private family messages, OTP codes, work discussions, and incoming notifications immediately appear on screen.
+        </p>
+
+        <h2>3. Browser Extensions and Corporate Monitoring</h2>
+        <p>
+          On managed workplace computers, IT departments often deploy endpoint monitoring, DLP agents, or browser extensions with full page-read permissions. On public computers, malicious extensions can quietly read DOM content or steal local storage tokens. Logging into a personal messenger puts all your personal conversations inside a monitored or untrusted environment.
+        </p>
+
+        <h2>4. Image Compression and File Size Friction</h2>
+        <p>
+          Beyond security, messengers are poor file-transfer tools. Unless you remember to send every photo specifically as a "Document," WhatsApp aggressively downscales resolution and re-encodes JPEGs. For designers, photographers, students submitting high-DPI PDFs, or engineers moving archives, that hidden compression creates avoidable rework.
+        </p>
+
+        <h2>Safer Alternatives That Never Expose Your Chats</h2>
+        <p>
+          To move a file between your phone and a computer cleanly, isolate the transfer from your identity:
+        </p>
+        <ul>
+          <li><strong>Ephemeral 6-digit code / QR transfer (<a href="/">pqdock</a>):</strong> Open <a href="/">pqdock.com</a> on the computer, scan the QR code or enter the 6-digit code from your phone, and send up to 2 GB in original quality. No account is linked, no messages appear on screen, and the encrypted blob is deleted from the relay the moment it finishes downloading.</li>
+          <li><strong>Local cable transfer:</strong> When you have a USB cable handy on a computer you trust, direct MTP or file sharing avoids the network entirely. Avoid cables on untrusted public charging stations or shop PCs.</li>
+          <li><strong>Offline encrypted archives (<a href="/encrypt">pqdock Encrypt</a>):</strong> If you must carry sensitive files on a thumb drive between machines, encrypt them locally into a <code>.pqe</code> file before copying so a lost drive exposes nothing.</li>
+        </ul>
+
+        <h2>Already Linked WhatsApp Web on a Shared PC?</h2>
+        <p>
+          If you used WhatsApp Web on another computer recently and are not sure whether you signed out, open WhatsApp on your phone, go to <strong>Settings → Linked Devices</strong>, inspect every active browser session, and tap <strong>Log out</strong> on any device you do not recognize or no longer sit in front of.
+        </p>
+
+        <div class="guide-cta">
+          <strong>Stop messaging yourself files.</strong>
+          <p>Use <a href="/">pqdock</a> to move uncompressed files up to 2 GB between phone and PC with a temporary 6-digit code and zero chat exposure.</p>
+        </div>
+      </main>
+
+      <footer class="footer">
+        <span data-i18n="footer.transfer">pqdock · Open-source post-quantum transfer</span>
+        <div class="footer-links">
+          <a href="/" data-i18n="nav.transfer">Transfer</a>
+          <a href="/guides" data-i18n="nav.guides">Guides</a>
+          <a href="/how-it-works" data-i18n="footer.how">How it works</a>
+          <a href="/post-quantum" data-i18n="footer.pq">Post-Quantum</a>
+          <a href="/faq" data-i18n="footer.faq">FAQ</a>
+          <a href="/privacy" data-i18n="footer.privacy">Privacy</a>
+          <a href="https://github.com/pqdock/pqdock" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        </div>
+      </footer>
+    </div>
+
+    <script type="module" src="/src/guides.ts"></script>
+  </body>
+</html>

@@ -13,6 +13,7 @@ const DICT: Record<Lang, Record<string, string>> = {
   en: {
     'nav.transfer': 'Transfer',
     'nav.encrypt': 'Encrypt',
+    'nav.guides': 'Guides',
     'nav.solutions': 'Solutions',
     'nav.apps': 'Apps',
     'nav.feedback': 'Feedback',
@@ -198,6 +199,7 @@ const DICT: Record<Lang, Record<string, string>> = {
   tr: {
     'nav.transfer': 'Aktar',
     'nav.encrypt': 'Şifrele',
+    'nav.guides': 'Rehberler',
     'nav.solutions': 'Çözümler',
     'nav.apps': 'Uygulamalar',
     'nav.feedback': 'Geri Bildirim',
@@ -383,6 +385,7 @@ const DICT: Record<Lang, Record<string, string>> = {
   de: {
     'nav.transfer': 'Senden',
     'nav.encrypt': 'Verschlüsseln',
+    'nav.guides': 'Ratgeber',
     'nav.solutions': 'Lösungen',
     'nav.apps': 'Apps',
     'nav.feedback': 'Feedback',
@@ -568,6 +571,7 @@ const DICT: Record<Lang, Record<string, string>> = {
   fr: {
     'nav.transfer': 'Transférer',
     'nav.encrypt': 'Chiffrer',
+    'nav.guides': 'Guides',
     'nav.solutions': 'Solutions',
     'nav.apps': 'Apps',
     'nav.feedback': 'Avis',

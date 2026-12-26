@@ -1,6 +1,17 @@
 import { defineConfig, type Plugin } from 'vite';
 import { resolve } from 'node:path';
 
+const GUIDE_SLUGS = [
+  'safe-file-transfer-public-computers',
+  'whatsapp-web-risks-shared-computers',
+  'what-is-zero-knowledge-encryption',
+  'post-quantum-cryptography-harvest-now-decrypt-later',
+  'send-uncompressed-photos-design-files',
+  'temporary-file-sharing-without-account',
+  'client-side-vs-server-side-encryption',
+  'instant-phone-to-pc-transfer-qr-code',
+];
+
 const CLEAN_ROUTES = new Set([
   '/encrypt',
   '/solutions',
@@ -10,6 +21,7 @@ const CLEAN_ROUTES = new Set([
   '/post-quantum',
   '/faq',
   '/privacy',
+  ...GUIDE_SLUGS.map((slug) => `/guides/${slug}`),
 ]);
 
 function cleanRoutesPlugin(): Plugin {
@@ -18,7 +30,9 @@ function cleanRoutesPlugin(): Plugin {
     configureServer(server) {
       server.middlewares.use((req, _res, next) => {
         const urlPath = (req.url || '').split('?')[0];
-        if (CLEAN_ROUTES.has(urlPath)) {
+        if (urlPath === '/guides' || urlPath === '/guides/') {
+          req.url = '/guides/index.html';
+        } else if (CLEAN_ROUTES.has(urlPath)) {
           req.url = `${urlPath}.html`;
         }
         next();
@@ -83,6 +97,10 @@ export default defineConfig({
       input: {
         main: resolve(__dirname, 'index.html'),
         encrypt: resolve(__dirname, 'encrypt.html'),
+        guides: resolve(__dirname, 'guides/index.html'),
+        ...Object.fromEntries(
+          GUIDE_SLUGS.map((slug) => [`guides-${slug}`, resolve(__dirname, `guides/${slug}.html`)]),
+        ),
         solutions: resolve(__dirname, 'solutions.html'),
         apps: resolve(__dirname, 'apps.html'),
         feedback: resolve(__dirname, 'feedback.html'),

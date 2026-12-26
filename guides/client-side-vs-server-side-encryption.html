@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Client-Side (Browser) vs. Server-Side Encryption: Key Differences | pqdock Guides</title>
+    <meta name="description" content="How client-side browser encryption differs from standard server-side encryption, who holds the keys, and how to inspect uploads in DevTools yourself." />
+    <link rel="canonical" href="https://pqdock.com/guides/client-side-vs-server-side-encryption" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="pqdock" />
+    <meta property="og:title" content="Client-Side (Browser) vs. Server-Side Encryption: Key Differences | pqdock Guides" />
+    <meta property="og:description" content="How client-side browser encryption differs from standard server-side encryption, who holds the keys, and how to inspect uploads in DevTools yourself." />
+    <meta property="og:url" content="https://pqdock.com/guides/client-side-vs-server-side-encryption" />
+    <meta property="og:image" content="https://pqdock.com/logo/full.svg" />
+    <meta name="twitter:card" content="summary" />
+    <link rel="icon" type="image/svg+xml" href="/logo/favicon.svg" />
+    <link rel="stylesheet" href="/src/styles.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "Client-Side (Browser) vs. Server-Side Encryption: Key Differences",
+        "description": "How client-side browser encryption differs from standard server-side encryption, who holds the keys, and how to inspect uploads in DevTools yourself.",
+        "author": { "@type": "Organization", "name": "pqdock", "url": "https://pqdock.com/" },
+        "publisher": { "@type": "Organization", "name": "pqdock", "url": "https://pqdock.com/" },
+        "datePublished": "2026-12-26",
+        "mainEntityOfPage": "https://pqdock.com/guides/client-side-vs-server-side-encryption"
+      }
+    </script>
+  </head>
+  <body>
+    <img class="bg-motif" src="/logo/emblem.svg" alt="" width="420" height="420" aria-hidden="true" />
+    <div class="shell shell-doc">
+      <header class="topbar">
+        <a class="brand" href="/" aria-label="pqdock">
+          <span class="brand-wordmark"><span class="brand-pq">pq</span><span class="brand-dock">dock</span></span>
+        </a>
+        <nav class="nav" aria-label="Primary">
+          <a href="/" data-i18n="nav.transfer">Transfer</a>
+          <a href="/encrypt" data-i18n="nav.encrypt">Encrypt</a>
+          <a href="/guides" class="active" data-i18n="nav.guides">Guides</a>
+          <a href="/solutions" data-i18n="nav.solutions">Solutions</a>
+          <a href="/apps" data-i18n="nav.apps">Apps</a>
+          <a href="/feedback" data-i18n="nav.feedback">Feedback</a>
+        </nav>
+        <div class="topbar-right">
+          <div class="lang-wrap" id="lang-switcher"></div>
+        </div>
+      </header>
+
+      <main class="vault prose" data-guide="client-side-vs-server-side-encryption">
+        <p class="guide-crumb"><a href="/guides">← All guides</a></p>
+        <h1>Client-Side (Browser) vs. Server-Side Encryption: Key Differences</h1>
+        <p>
+          Almost every modern file-sharing site advertises "AES-256 encryption" on its homepage. That claim sounds reassuring until you ask the one question that actually defines your privacy: <strong>where does the encryption happen, and who controls the decryption key?</strong> The difference between server-side encryption and client-side encryption is the difference between locking a house and handing the landlord a spare key versus keeping the only key in your own pocket.
+        </p>
+
+        <h2>How Server-Side Encryption Works</h2>
+        <p>
+          In a traditional server-side architecture (used by most mainstream email providers, cloud drives, and large-file transfer sites), your file travels over an HTTPS/TLS tunnel to the provider's servers. Once the upload arrives, the server decrypts the HTTPS stream, holds your plaintext file in memory, optionally scans it for thumbnails or indexing, and then encrypts it with the provider's own storage key before writing it to disk.
+        </p>
+        <ul>
+          <li><strong>What it protects against:</strong> Casual Wi-Fi eavesdropping during upload, or someone physically stealing a hard drive from a data center.</li>
+          <li><strong>What it does not protect against:</strong> Compromised server credentials, misconfigured cloud storage policies, rogue administrators, automated content scanning, or legal subpoenas demanding your files from the provider.</li>
+          <li><strong>Key custody:</strong> The service provider generates, stores, and manages the decryption keys. Because the server can decrypt your file whenever a user clicks download, the server can also decrypt it without your involvement.</li>
+        </ul>
+
+        <h2>How Client-Side (Browser) Encryption Works</h2>
+        <p>
+          With client-side encryption, your browser performs the cryptographic work locally using JavaScript, WebAssembly, and the browser's built-in Web Crypto API <em>before</em> a single byte of the file touches the network.
+        </p>
+        <ul>
+          <li><strong>Plaintext never leaves your device:</strong> The file name, MIME type, and file contents are packed and encrypted into opaque ciphertext locally inside your browser tab.</li>
+          <li><strong>Zero key custody on the server:</strong> In <a href="/">pqdock</a>, the receiver's private key (ML-KEM-768 + X25519) lives only in the receiver's browser memory, or for one-time share links, the symmetric key stays strictly inside the URL <code>#fragment</code>, which browsers never send in HTTP requests.</li>
+          <li><strong>Untrusted relay model:</strong> Even if someone copied the entire relay database and object storage bucket, they would only obtain authenticated ciphertext that cannot be decrypted without the ephemeral key held by the endpoints.</li>
+        </ul>
+
+        <h2>Side-by-Side Comparison</h2>
+        <ul>
+          <li><strong>Where encryption runs:</strong> Server-side runs on the provider's cloud servers; client-side runs inside your own browser before upload.</li>
+          <li><strong>Can the provider read filenames or preview images?</strong> Server-side: yes. Client-side (like pqdock): no, filenames and contents are encrypted inside the payload.</li>
+          <li><strong>Can the provider recover a lost password or expired key?</strong> Server-side: usually yes. Client-side: no, because the provider never had the key.</li>
+          <li><strong>Impact of a server breach:</strong> Server-side breaches can expose readable files if server keys are compromised; client-side breaches expose only encrypted blobs.</li>
+        </ul>
+
+        <h2>Honest Limitations of Browser-Based Cryptography</h2>
+        <p>
+          Client-side browser encryption is dramatically stronger than server-side encryption, but it is not magic. A responsible security design is transparent about its limits:
+        </p>
+        <ul>
+          <li><strong>Code delivery trust:</strong> In any web app, your browser downloads the JavaScript bundle from the server each time you load the page. If a malicious server served tampered code, it could steal keys. That is why <a href="https://github.com/pqdock/pqdock" target="_blank" rel="noopener noreferrer">pqdock is 100% open-source under AGPL-3.0</a>, supports self-hosting, and offers a completely offline <a href="/encrypt">Encrypt</a> page locked down with a strict <code>connect-src 'none'</code> Content Security Policy.</li>
+          <li><strong>Endpoint security still matters:</strong> If the laptop or phone itself is infected with malware or a malicious browser extension, no encryption protocol can protect plaintext once you open it on that device.</li>
+        </ul>
+
+        <h2>How to Verify Client-Side Encryption Yourself</h2>
+        <p>
+          You never have to take a website's marketing copy on faith. Open your browser's DevTools (<code>F12</code>), switch to the <strong>Network</strong> tab, and upload a small plain-text file containing a unique word like <code>VERIFY_TEST_123</code>. Inspect the outgoing upload payload: on a true client-side encrypted service like <a href="/">pqdock</a>, you will see only random encrypted bytes starting with the <code>PQE1</code> header, never your filename or text string.
+        </p>
+
+        <div class="guide-cta">
+          <strong>Want to see client-side encryption in action?</strong>
+          <p>Inspect <a href="/">pqdock Transfer</a> in DevTools or try <a href="/encrypt">pqdock Encrypt</a> with your Wi-Fi turned completely off.</p>
+        </div>
+      </main>
+
+      <footer class="footer">
+        <span data-i18n="footer.transfer">pqdock · Open-source post-quantum transfer</span>
+        <div class="footer-links">
+          <a href="/" data-i18n="nav.transfer">Transfer</a>
+          <a href="/guides" data-i18n="nav.guides">Guides</a>
+          <a href="/how-it-works" data-i18n="footer.how">How it works</a>
+          <a href="/post-quantum" data-i18n="footer.pq">Post-Quantum</a>
+          <a href="/faq" data-i18n="footer.faq">FAQ</a>
+          <a href="/privacy" data-i18n="footer.privacy">Privacy</a>
+          <a href="https://github.com/pqdock/pqdock" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        </div>
+      </footer>
+    </div>
+
+    <script type="module" src="/src/guides.ts"></script>
+  </body>
+</html>

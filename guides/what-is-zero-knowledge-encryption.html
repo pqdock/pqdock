@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>What Is Zero-Knowledge Encryption &amp; Why It Matters | pqdock Guides</title>
+    <meta name="description" content="A clear explanation of zero-knowledge encryption, how it differs from ordinary cloud encryption, and how to verify a service cannot read your files." />
+    <link rel="canonical" href="https://pqdock.com/guides/what-is-zero-knowledge-encryption" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="pqdock" />
+    <meta property="og:title" content="What Is Zero-Knowledge Encryption &amp; Why It Matters | pqdock Guides" />
+    <meta property="og:description" content="A clear explanation of zero-knowledge encryption, how it differs from ordinary cloud encryption, and how to verify a service cannot read your files." />
+    <meta property="og:url" content="https://pqdock.com/guides/what-is-zero-knowledge-encryption" />
+    <meta property="og:image" content="https://pqdock.com/logo/full.svg" />
+    <meta name="twitter:card" content="summary" />
+    <link rel="icon" type="image/svg+xml" href="/logo/favicon.svg" />
+    <link rel="stylesheet" href="/src/styles.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "What Is Zero-Knowledge Encryption and Why Does It Matter?",
+        "description": "A clear explanation of zero-knowledge encryption, how it differs from ordinary cloud encryption, and how to verify a service cannot read your files.",
+        "author": { "@type": "Organization", "name": "pqdock", "url": "https://pqdock.com/" },
+        "publisher": { "@type": "Organization", "name": "pqdock", "url": "https://pqdock.com/" },
+        "datePublished": "2026-12-26",
+        "mainEntityOfPage": "https://pqdock.com/guides/what-is-zero-knowledge-encryption"
+      }
+    </script>
+  </head>
+  <body>
+    <img class="bg-motif" src="/logo/emblem.svg" alt="" width="420" height="420" aria-hidden="true" />
+    <div class="shell shell-doc">
+      <header class="topbar">
+        <a class="brand" href="/" aria-label="pqdock">
+          <span class="brand-wordmark"><span class="brand-pq">pq</span><span class="brand-dock">dock</span></span>
+        </a>
+        <nav class="nav" aria-label="Primary">
+          <a href="/" data-i18n="nav.transfer">Transfer</a>
+          <a href="/encrypt" data-i18n="nav.encrypt">Encrypt</a>
+          <a href="/guides" class="active" data-i18n="nav.guides">Guides</a>
+          <a href="/solutions" data-i18n="nav.solutions">Solutions</a>
+          <a href="/apps" data-i18n="nav.apps">Apps</a>
+          <a href="/feedback" data-i18n="nav.feedback">Feedback</a>
+        </nav>
+        <div class="topbar-right">
+          <div class="lang-wrap" id="lang-switcher"></div>
+        </div>
+      </header>
+
+      <main class="vault prose" data-guide="what-is-zero-knowledge-encryption">
+        <p class="guide-crumb"><a href="/guides">← All guides</a></p>
+        <h1>What Is Zero-Knowledge Encryption and Why Does It Matter?</h1>
+        <p>
+          Almost every cloud storage and file-sharing website claims "bank-grade encryption." In practice, that phrase usually means HTTPS in transit and disk encryption on the provider's servers, where the provider holds the decryption keys. Zero-knowledge encryption changes that relationship fundamentally: the server relays or stores ciphertext, but mathematically lacks the key required to decrypt it.
+        </p>
+
+        <h2>Zero-Knowledge vs. Standard "Encrypted" Services</h2>
+        <p>
+          With a standard file-sharing website, your browser uploads your raw file over TLS. The server decrypts the HTTPS stream, scans or inspects the file, stores it on disk, and re-encrypts it with the provider's own master key. That protects against a stranger sniffing Wi-Fi, but it does not protect your files from:
+        </p>
+        <ul>
+          <li><strong>Server breaches:</strong> If an attacker compromises the provider's storage bucket or API keys, they can decrypt every stored document.</li>
+          <li><strong>Insider access or misconfiguration:</strong> Employees, contractors, or buggy logging pipelines can accidentally expose plaintext filenames and files.</li>
+          <li><strong>Automated content scanning and data mining:</strong> Providers with decryption keys can index filenames, extract thumbnails, or feed uploaded documents into third-party processors.</li>
+          <li><strong>Broad legal or third-party subpoenas:</strong> When a server holds your keys, it can be compelled to hand over readable files.</li>
+        </ul>
+
+        <h2>What True Zero-Knowledge File Transfer Looks Like</h2>
+        <p>
+          In a zero-knowledge system, encryption happens on the sender's device <em>before</em> any byte leaves the browser, and decryption happens strictly on the receiver's device. On <a href="/">pqdock</a>, this works in three concrete layers:
+        </p>
+        <ol>
+          <li><strong>Ephemeral receiver keys:</strong> The receiving device generates a fresh <code>ML-KEM-768 + X25519</code> keypair in memory. Only the public key is registered under a short-lived 6-digit code; the private key never leaves the browser.</li>
+          <li><strong>Encrypted metadata:</strong> Filenames and MIME types are encrypted inside the <a href="/post-quantum">PQE1 header</a> alongside the file data. Even if someone inspects the storage bucket, they see only a random object ID and encrypted bytes, never <code>passport-scan.pdf</code> or <code>q4-salaries.xlsx</code>.</li>
+          <li><strong>Authenticated chunks:</strong> Every 4 MiB chunk is sealed with AES-256-GCM and bound to its sequence index and final-chunk flag, so a malicious relay cannot reorder, modify, or truncate the transfer without causing decryption to fail immediately.</li>
+        </ol>
+
+        <h2>How to Verify Zero-Knowledge Claims Yourself</h2>
+        <p>
+          Marketing copy is cheap; verification is what matters. Whenever a web tool claims zero-knowledge encryption, check three things:
+        </p>
+        <ul>
+          <li><strong>Open-source code:</strong> Can independent reviewers inspect both the client cryptography and the server code? You can inspect every line of pqdock on GitHub under the AGPL-3.0 license.</li>
+          <li><strong>Browser Network tab:</strong> Open DevTools → Network during an upload. The uploaded payload should start with an encrypted envelope header (such as <code>PQE1</code>) and contain zero plaintext filenames or readable strings.</li>
+          <li><strong>Short verification codes (SAS):</strong> Comparing the 8-character fingerprint shown on both devices confirms that the relay server did not substitute the receiver's public key during key exchange.</li>
+        </ul>
+
+        <h2>Where Zero-Knowledge Fits Best</h2>
+        <p>
+          Zero-knowledge transfer does not require extra effort from users. Whether you are sending ID documents, tax records, source code, or family photos, encrypting in the browser before upload ensures privacy by architecture rather than by promise. For local archival with zero network requests at all, you can also use <a href="/encrypt">pqdock Encrypt</a> offline.
+        </p>
+
+        <div class="guide-cta">
+          <strong>Try zero-knowledge file transfer in seconds.</strong>
+          <p>Drop a file on <a href="/">pqdock.com</a> and send up to 2 GB with encrypted filenames and automatic deletion on download.</p>
+        </div>
+      </main>
+
+      <footer class="footer">
+        <span data-i18n="footer.transfer">pqdock · Open-source post-quantum transfer</span>
+        <div class="footer-links">
+          <a href="/" data-i18n="nav.transfer">Transfer</a>
+          <a href="/guides" data-i18n="nav.guides">Guides</a>
+          <a href="/how-it-works" data-i18n="footer.how">How it works</a>
+          <a href="/post-quantum" data-i18n="footer.pq">Post-Quantum</a>
+          <a href="/faq" data-i18n="footer.faq">FAQ</a>
+          <a href="/privacy" data-i18n="footer.privacy">Privacy</a>
+          <a href="https://github.com/pqdock/pqdock" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        </div>
+      </footer>
+    </div>
+
+    <script type="module" src="/src/guides.ts"></script>
+  </body>
+</html>

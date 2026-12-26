@@ -42,6 +42,150 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pqdock.com/encrypt" />
   </url>
   <url>
+    <loc>https://pqdock.com/guides</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pqdock.com/guides" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pqdock.com/tr/guides" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://pqdock.com/de/guides" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pqdock.com/fr/guides" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pqdock.com/guides" />
+  </url>
+  <url>
+    <loc>https://pqdock.com/tr/guides</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pqdock.com/guides" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pqdock.com/tr/guides" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://pqdock.com/de/guides" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pqdock.com/fr/guides" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pqdock.com/guides" />
+  </url>
+  <url>
+    <loc>https://pqdock.com/guides/safe-file-transfer-public-computers</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pqdock.com/guides/safe-file-transfer-public-computers" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pqdock.com/tr/guides/safe-file-transfer-public-computers" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://pqdock.com/de/guides/safe-file-transfer-public-computers" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pqdock.com/fr/guides/safe-file-transfer-public-computers" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pqdock.com/guides/safe-file-transfer-public-computers" />
+  </url>
+  <url>
+    <loc>https://pqdock.com/tr/guides/safe-file-transfer-public-computers</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pqdock.com/guides/safe-file-transfer-public-computers" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pqdock.com/tr/guides/safe-file-transfer-public-computers" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://pqdock.com/de/guides/safe-file-transfer-public-computers" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pqdock.com/fr/guides/safe-file-transfer-public-computers" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pqdock.com/guides/safe-file-transfer-public-computers" />
+  </url>
+  <url>
+    <loc>https://pqdock.com/guides/whatsapp-web-risks-shared-computers</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pqdock.com/guides/whatsapp-web-risks-shared-computers" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pqdock.com/tr/guides/whatsapp-web-risks-shared-computers" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://pqdock.com/de/guides/whatsapp-web-risks-shared-computers" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pqdock.com/fr/guides/whatsapp-web-risks-shared-computers" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pqdock.com/guides/whatsapp-web-risks-shared-computers" />
+  </url>
+  <url>
+    <loc>https://pqdock.com/tr/guides/whatsapp-web-risks-shared-computers</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pqdock.com/guides/whatsapp-web-risks-shared-computers" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pqdock.com/tr/guides/whatsapp-web-risks-shared-computers" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://pqdock.com/de/guides/whatsapp-web-risks-shared-computers" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pqdock.com/fr/guides/whatsapp-web-risks-shared-computers" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pqdock.com/guides/whatsapp-web-risks-shared-computers" />
+  </url>
+  <url>
+    <loc>https://pqdock.com/guides/what-is-zero-knowledge-encryption</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pqdock.com/guides/what-is-zero-knowledge-encryption" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pqdock.com/tr/guides/what-is-zero-knowledge-encryption" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://pqdock.com/de/guides/what-is-zero-knowledge-encryption" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pqdock.com/fr/guides/what-is-zero-knowledge-encryption" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pqdock.com/guides/what-is-zero-knowledge-encryption" />
+  </url>
+  <url>
+    <loc>https://pqdock.com/tr/guides/what-is-zero-knowledge-encryption</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pqdock.com/guides/what-is-zero-knowledge-encryption" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pqdock.com/tr/guides/what-is-zero-knowledge-encryption" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://pqdock.com/de/guides/what-is-zero-knowledge-encryption" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pqdock.com/fr/guides/what-is-zero-knowledge-encryption" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pqdock.com/guides/what-is-zero-knowledge-encryption" />
+  </url>
+  <url>
+    <loc>https://pqdock.com/guides/post-quantum-cryptography-harvest-now-decrypt-later</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pqdock.com/guides/post-quantum-cryptography-harvest-now-decrypt-later" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pqdock.com/tr/guides/post-quantum-cryptography-harvest-now-decrypt-later" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://pqdock.com/de/guides/post-quantum-cryptography-harvest-now-decrypt-later" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pqdock.com/fr/guides/post-quantum-cryptography-harvest-now-decrypt-later" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pqdock.com/guides/post-quantum-cryptography-harvest-now-decrypt-later" />
+  </url>
+  <url>
+    <loc>https://pqdock.com/tr/guides/post-quantum-cryptography-harvest-now-decrypt-later</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pqdock.com/guides/post-quantum-cryptography-harvest-now-decrypt-later" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pqdock.com/tr/guides/post-quantum-cryptography-harvest-now-decrypt-later" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://pqdock.com/de/guides/post-quantum-cryptography-harvest-now-decrypt-later" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pqdock.com/fr/guides/post-quantum-cryptography-harvest-now-decrypt-later" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pqdock.com/guides/post-quantum-cryptography-harvest-now-decrypt-later" />
+  </url>
+  <url>
+    <loc>https://pqdock.com/guides/send-uncompressed-photos-design-files</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pqdock.com/guides/send-uncompressed-photos-design-files" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pqdock.com/tr/guides/send-uncompressed-photos-design-files" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://pqdock.com/de/guides/send-uncompressed-photos-design-files" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pqdock.com/fr/guides/send-uncompressed-photos-design-files" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pqdock.com/guides/send-uncompressed-photos-design-files" />
+  </url>
+  <url>
+    <loc>https://pqdock.com/tr/guides/send-uncompressed-photos-design-files</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pqdock.com/guides/send-uncompressed-photos-design-files" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pqdock.com/tr/guides/send-uncompressed-photos-design-files" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://pqdock.com/de/guides/send-uncompressed-photos-design-files" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pqdock.com/fr/guides/send-uncompressed-photos-design-files" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pqdock.com/guides/send-uncompressed-photos-design-files" />
+  </url>
+  <url>
+    <loc>https://pqdock.com/guides/temporary-file-sharing-without-account</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pqdock.com/guides/temporary-file-sharing-without-account" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pqdock.com/tr/guides/temporary-file-sharing-without-account" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://pqdock.com/de/guides/temporary-file-sharing-without-account" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pqdock.com/fr/guides/temporary-file-sharing-without-account" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pqdock.com/guides/temporary-file-sharing-without-account" />
+  </url>
+  <url>
+    <loc>https://pqdock.com/tr/guides/temporary-file-sharing-without-account</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pqdock.com/guides/temporary-file-sharing-without-account" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pqdock.com/tr/guides/temporary-file-sharing-without-account" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://pqdock.com/de/guides/temporary-file-sharing-without-account" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pqdock.com/fr/guides/temporary-file-sharing-without-account" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pqdock.com/guides/temporary-file-sharing-without-account" />
+  </url>
+  <url>
+    <loc>https://pqdock.com/guides/client-side-vs-server-side-encryption</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pqdock.com/guides/client-side-vs-server-side-encryption" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pqdock.com/tr/guides/client-side-vs-server-side-encryption" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://pqdock.com/de/guides/client-side-vs-server-side-encryption" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pqdock.com/fr/guides/client-side-vs-server-side-encryption" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pqdock.com/guides/client-side-vs-server-side-encryption" />
+  </url>
+  <url>
+    <loc>https://pqdock.com/tr/guides/client-side-vs-server-side-encryption</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pqdock.com/guides/client-side-vs-server-side-encryption" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pqdock.com/tr/guides/client-side-vs-server-side-encryption" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://pqdock.com/de/guides/client-side-vs-server-side-encryption" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pqdock.com/fr/guides/client-side-vs-server-side-encryption" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pqdock.com/guides/client-side-vs-server-side-encryption" />
+  </url>
+  <url>
+    <loc>https://pqdock.com/guides/instant-phone-to-pc-transfer-qr-code</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pqdock.com/guides/instant-phone-to-pc-transfer-qr-code" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pqdock.com/tr/guides/instant-phone-to-pc-transfer-qr-code" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://pqdock.com/de/guides/instant-phone-to-pc-transfer-qr-code" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pqdock.com/fr/guides/instant-phone-to-pc-transfer-qr-code" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pqdock.com/guides/instant-phone-to-pc-transfer-qr-code" />
+  </url>
+  <url>
+    <loc>https://pqdock.com/tr/guides/instant-phone-to-pc-transfer-qr-code</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pqdock.com/guides/instant-phone-to-pc-transfer-qr-code" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pqdock.com/tr/guides/instant-phone-to-pc-transfer-qr-code" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://pqdock.com/de/guides/instant-phone-to-pc-transfer-qr-code" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pqdock.com/fr/guides/instant-phone-to-pc-transfer-qr-code" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pqdock.com/guides/instant-phone-to-pc-transfer-qr-code" />
+  </url>
+  <url>
     <loc>https://pqdock.com/solutions</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://pqdock.com/solutions" />
     <xhtml:link rel="alternate" hreflang="tr" href="https://pqdock.com/tr/solutions" />

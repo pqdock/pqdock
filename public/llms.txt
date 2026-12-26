@@ -20,6 +20,7 @@ pqdock (`https://pqdock.com`) lets users transfer files between devices in one s
 
 - [File Transfer](https://pqdock.com/): Main encrypted file transfer tool (EN, TR `/tr`, DE `/de`, FR `/fr`).
 - [Offline Encryptor](https://pqdock.com/encrypt): 100% offline browser-based post-quantum file encryption.
+- [Guides](https://pqdock.com/guides): Practical guides on safe public-computer transfers, zero-knowledge encryption, post-quantum security, uncompressed photo sharing, and QR transfers.
 - [Solutions](https://pqdock.com/solutions): Private deployment and enterprise setup inquiry.
 - [Apps](https://pqdock.com/apps): Upcoming native P2P and cloud relay apps.
 - [How It Works](https://pqdock.com/how-it-works): Architecture, multi-file bundling, and OPFS streaming.

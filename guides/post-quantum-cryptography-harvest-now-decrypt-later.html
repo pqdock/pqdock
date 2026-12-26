@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Post-Quantum Cryptography: Harvest Now, Decrypt Later | pqdock Guides</title>
+    <meta name="description" content="How Harvest Now, Decrypt Later attacks threaten long-lived sensitive files, and why Hybrid ML-KEM-768 + X25519 post-quantum encryption matters today." />
+    <link rel="canonical" href="https://pqdock.com/guides/post-quantum-cryptography-harvest-now-decrypt-later" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="pqdock" />
+    <meta property="og:title" content="Post-Quantum Cryptography: Harvest Now, Decrypt Later | pqdock Guides" />
+    <meta property="og:description" content="How Harvest Now, Decrypt Later attacks threaten long-lived sensitive files, and why Hybrid ML-KEM-768 + X25519 post-quantum encryption matters today." />
+    <meta property="og:url" content="https://pqdock.com/guides/post-quantum-cryptography-harvest-now-decrypt-later" />
+    <meta property="og:image" content="https://pqdock.com/logo/full.svg" />
+    <meta name="twitter:card" content="summary" />
+    <link rel="icon" type="image/svg+xml" href="/logo/favicon.svg" />
+    <link rel="stylesheet" href="/src/styles.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "Post-Quantum Cryptography (PQC): Defending Against Harvest Now, Decrypt Later",
+        "description": "How Harvest Now, Decrypt Later attacks threaten long-lived sensitive files, and why Hybrid ML-KEM-768 + X25519 post-quantum encryption matters today.",
+        "author": { "@type": "Organization", "name": "pqdock", "url": "https://pqdock.com/" },
+        "publisher": { "@type": "Organization", "name": "pqdock", "url": "https://pqdock.com/" },
+        "datePublished": "2026-12-26",
+        "mainEntityOfPage": "https://pqdock.com/guides/post-quantum-cryptography-harvest-now-decrypt-later"
+      }
+    </script>
+  </head>
+  <body>
+    <img class="bg-motif" src="/logo/emblem.svg" alt="" width="420" height="420" aria-hidden="true" />
+    <div class="shell shell-doc">
+      <header class="topbar">
+        <a class="brand" href="/" aria-label="pqdock">
+          <span class="brand-wordmark"><span class="brand-pq">pq</span><span class="brand-dock">dock</span></span>
+        </a>
+        <nav class="nav" aria-label="Primary">
+          <a href="/" data-i18n="nav.transfer">Transfer</a>
+          <a href="/encrypt" data-i18n="nav.encrypt">Encrypt</a>
+          <a href="/guides" class="active" data-i18n="nav.guides">Guides</a>
+          <a href="/solutions" data-i18n="nav.solutions">Solutions</a>
+          <a href="/apps" data-i18n="nav.apps">Apps</a>
+          <a href="/feedback" data-i18n="nav.feedback">Feedback</a>
+        </nav>
+        <div class="topbar-right">
+          <div class="lang-wrap" id="lang-switcher"></div>
+        </div>
+      </header>
+
+      <main class="vault prose" data-guide="post-quantum-cryptography-harvest-now-decrypt-later">
+        <p class="guide-crumb"><a href="/guides">← All guides</a></p>
+        <h1>Post-Quantum Cryptography (PQC): Defending Against "Harvest Now, Decrypt Later"</h1>
+        <p>
+          A common misconception about quantum computing is that you can wait until a cryptographically relevant quantum computer exists before upgrading encryption. For ephemeral chat pings, maybe. For legal contracts, medical records, intellectual property, identity scans, or private keys that must stay confidential for ten or twenty years, waiting is already too late.
+        </p>
+
+        <h2>What Is "Harvest Now, Decrypt Later"?</h2>
+        <p>
+          "Harvest Now, Decrypt Later" (HNDL) is a passive interception strategy: well-resourced adversaries record encrypted network traffic today and archive it on cheap cold storage. Today's public-key algorithms such as RSA and Elliptic Curve Diffie-Hellman (X25519, P-256) rely on mathematical problems that classical computers cannot solve in billions of years, but a sufficiently large fault-tolerant quantum computer running Shor's algorithm could break them in hours.
+        </p>
+        <p>
+          When that capability arrives, any archived traffic protected solely by classical key exchange becomes readable retroactively. By contrast, symmetric encryption like <strong>AES-256-GCM</strong> retains 128 bits of effective security even against Grover's quantum search algorithm, meaning the urgent weak link is the <em>key exchange</em> step.
+        </p>
+
+        <h2>How NIST FIPS 203 (ML-KEM-768) Solves Key Exchange</h2>
+        <p>
+          After an eight-year global standardization process, NIST finalized <strong>ML-KEM</strong> (Module-Lattice-Based Key-Encapsulation Mechanism, formerly CRYSTALS-Kyber) as FIPS 203. Instead of integer factoring or discrete logarithms, ML-KEM relies on the hardness of solving noisy linear systems over structured lattices, a problem believed to resist both classical supercomputers and quantum algorithms.
+        </p>
+
+        <h2>Why Hybrid Encryption (ML-KEM-768 + X25519) Is Best Practice</h2>
+        <p>
+          Modern security engineers rarely replace a battle-tested classical primitive overnight. Instead, leading browsers, messaging protocols, and <a href="/post-quantum">pqdock's PQE1 specification</a> combine both in a <strong>hybrid key exchange</strong>:
+        </p>
+        <ul>
+          <li><strong>ML-KEM-768 (post-quantum):</strong> Encapsulates a shared secret resistant to future quantum decryption.</li>
+          <li><strong>X25519 (classical):</strong> Performs a proven elliptic-curve Diffie-Hellman exchange trusted across the internet for over a decade.</li>
+          <li><strong>HKDF-SHA-256 key combiner:</strong> Mixes both shared secrets together with a SHA-256 transcript hash and fresh random salt to derive a single 256-bit AES-GCM key.</li>
+        </ul>
+        <p>
+          To break a hybrid session, an attacker must simultaneously break <em>both</em> ML-KEM-768 and X25519. If a future quantum computer breaks X25519, ML-KEM-768 still holds. If an unexpected classical flaw were ever discovered in ML-KEM, X25519 still holds.
+        </p>
+
+        <h2>Zero Performance Penalty in Your Browser</h2>
+        <p>
+          Unlike older post-quantum candidates that required megabyte-sized keys, ML-KEM-768 public keys are just 1,184 bytes and ciphertexts are 1,088 bytes. Key generation and encapsulation execute in under 3 milliseconds directly inside JavaScript/WebCrypto, while bulk file data runs at native hardware AES-256-GCM speed.
+        </p>
+        <p>
+          That means you get quantum-resistant protection automatically on every <a href="/">pqdock transfer</a> and every offline keypair archive created with <a href="/encrypt">pqdock Encrypt</a>, with no perceptible delay.
+        </p>
+
+        <div class="guide-cta">
+          <strong>Future-proof your sensitive files today.</strong>
+          <p>Read the full <a href="/post-quantum">PQE1 specification</a> or lock files offline with ML-KEM-768 + X25519 in <a href="/encrypt">pqdock Encrypt</a>.</p>
+        </div>
+      </main>
+
+      <footer class="footer">
+        <span data-i18n="footer.transfer">pqdock · Open-source post-quantum transfer</span>
+        <div class="footer-links">
+          <a href="/" data-i18n="nav.transfer">Transfer</a>
+          <a href="/guides" data-i18n="nav.guides">Guides</a>
+          <a href="/how-it-works" data-i18n="footer.how">How it works</a>
+          <a href="/post-quantum" data-i18n="footer.pq">Post-Quantum</a>
+          <a href="/faq" data-i18n="footer.faq">FAQ</a>
+          <a href="/privacy" data-i18n="footer.privacy">Privacy</a>
+          <a href="https://github.com/pqdock/pqdock" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        </div>
+      </footer>
+    </div>
+
+    <script type="module" src="/src/guides.ts"></script>
+  </body>
+</html>

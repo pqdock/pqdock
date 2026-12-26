@@ -73,6 +73,7 @@
         <nav class="nav" aria-label="Primary">
           <a href="/" class="active" data-i18n="nav.transfer">Transfer</a>
           <a href="/encrypt" data-i18n="nav.encrypt">Encrypt</a>
+          <a href="/guides" data-i18n="nav.guides">Guides</a>
           <a href="/solutions" data-i18n="nav.solutions">Solutions</a>
           <a href="/apps" data-i18n="nav.apps">Apps</a>
           <a href="/feedback" data-i18n="nav.feedback">Feedback</a>
@@ -82,7 +83,7 @@
           <div class="identity" title="This device's session name">
             <span class="live-dot" aria-hidden="true"></span>
             <span id="identity-handle"></span>
-            <button class="icon-btn" id="identity-refresh" type="button" title="New device name" aria-label="New device name">â†»</button>
+            <button class="icon-btn" id="identity-refresh" type="button" title="New device name" aria-label="New device name">↻</button>
           </div>
           <div class="lang-wrap" id="lang-switcher"></div>
         </div>
@@ -110,7 +111,7 @@
             <strong id="link-dl-from"></strong>
             <span id="link-dl-size"></span>
           </div>
-          <p class="expiry-hint expiry-hint-left" data-i18n="send.expiry">Deleted immediately on download Â· auto-expires in 1 hour</p>
+          <p class="expiry-hint expiry-hint-left" data-i18n="send.expiry">Deleted immediately on download · auto-expires in 1 hour</p>
           <p class="large-notice hidden" id="link-dl-large-notice" data-i18n="large.notice"></p>
           <div class="row mt-12">
             <button class="btn" id="link-dl-btn" type="button" data-i18n="link.downloadBtn">Download &amp; decrypt</button>
@@ -141,7 +142,7 @@
                 <path d="M12 19V5M12 5L6 11M12 5L18 11" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
               </svg>
               <p class="drop-title" id="drop-title" data-i18n="drop.title">Drop files to send</p>
-              <p class="drop-sub" id="send-drop-sub">or click to browse Â· up to 2.0 GB</p>
+              <p class="drop-sub" id="send-drop-sub">or click to browse · up to 2.0 GB</p>
               <input id="send-file-input" type="file" multiple class="hidden" />
             </div>
 
@@ -154,7 +155,7 @@
                 </div>
                 <div class="row">
                   <button class="chip-btn" id="send-file-add" type="button" data-i18n="send.addMore">+ Add</button>
-                  <button class="icon-btn" id="send-file-clear" type="button" title="Remove all" aria-label="Remove all">âœ•</button>
+                  <button class="icon-btn" id="send-file-clear" type="button" title="Remove all" aria-label="Remove all">✕</button>
                 </div>
               </div>
               <div class="file-list hidden" id="send-file-list"></div>
@@ -165,7 +166,7 @@
                 <input class="otp-box" type="text" inputmode="numeric" autocomplete="one-time-code" aria-label="Digit 1" />
                 <input class="otp-box" type="text" inputmode="numeric" autocomplete="off" aria-label="Digit 2" />
                 <input class="otp-box" type="text" inputmode="numeric" autocomplete="off" aria-label="Digit 3" />
-                <span class="otp-dash" aria-hidden="true">â€“</span>
+                <span class="otp-dash" aria-hidden="true">–</span>
                 <input class="otp-box" type="text" inputmode="numeric" autocomplete="off" aria-label="Digit 4" />
                 <input class="otp-box" type="text" inputmode="numeric" autocomplete="off" aria-label="Digit 5" />
                 <input class="otp-box" type="text" inputmode="numeric" autocomplete="off" aria-label="Digit 6" />
@@ -177,7 +178,7 @@
                 <button class="btn" id="send-btn" type="button" disabled data-i18n="send.btn">Send</button>
                 <button class="chip-btn chip-btn-lg" id="send-link-btn" type="button" data-i18n="send.createLink">Create link</button>
               </div>
-              <p class="expiry-hint" data-i18n="send.expiry">Deleted immediately on download Â· auto-expires in 1 hour</p>
+              <p class="expiry-hint" data-i18n="send.expiry">Deleted immediately on download · auto-expires in 1 hour</p>
 
               <div class="link-result hidden" id="send-link-result">
                 <input class="link-url-input" id="send-link-url" type="text" readonly aria-label="Shareable download link" />
@@ -216,9 +217,9 @@
               <div class="code-slot">
                 <div class="code-loading" id="receive-loading" role="status" aria-live="polite">
                   <span class="spinner" aria-hidden="true"></span>
-                  <span data-i18n="recv.generating">Generating codeâ€¦</span>
+                  <span data-i18n="recv.generating">Generating code…</span>
                 </div>
-                <div class="code-value hidden" id="receive-code" title="Click to copy">Â·Â·Â·-Â·Â·Â·</div>
+                <div class="code-value hidden" id="receive-code" title="Click to copy">···-···</div>
               </div>
 
               <div class="bay-actions">
@@ -234,7 +235,7 @@
                 <button class="chip-btn" id="receive-copy" type="button" data-i18n="recv.copy">Copy</button>
                 <button class="chip-btn" id="receive-copy-link" type="button" data-i18n="recv.copyLink">Copy link</button>
                 <button class="chip-btn hidden" id="receive-share" type="button" data-i18n="recv.share">Share</button>
-                <button class="chip-btn" id="receive-refresh" type="button" title="New code" aria-label="New code">â†»</button>
+                <button class="chip-btn" id="receive-refresh" type="button" title="New code" aria-label="New code">↻</button>
               </div>
 
               <div class="qr-wrap hidden" id="qr-wrap">
@@ -253,7 +254,7 @@
                 <div class="incoming-sas">
                   <span data-i18n="verify">Verify</span> <strong id="incoming-sas">-</strong>
                 </div>
-                <p class="expiry-hint expiry-hint-left" data-i18n="recv.expiry">Deleted on download or decline Â· auto-expires in 1 hour</p>
+                <p class="expiry-hint expiry-hint-left" data-i18n="recv.expiry">Deleted on download or decline · auto-expires in 1 hour</p>
                 <p class="large-notice hidden" id="receive-large-notice" data-i18n="large.notice"></p>
                 <div class="row mt-12">
                   <button class="btn btn-sm" id="receive-accept" type="button" data-i18n="recv.accept">Accept &amp; download</button>
@@ -285,7 +286,7 @@
               </svg>
               <span data-i18n="flow.drop">Upload</span>
             </span>
-            <span class="flow-arrow" aria-hidden="true">â†’</span>
+            <span class="flow-arrow" aria-hidden="true">→</span>
             <span class="flow-node">
               <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
                 <rect x="2" y="2" width="4.5" height="4.5" rx="0.6" stroke="currentColor" stroke-width="1.4" />
@@ -295,7 +296,7 @@
               </svg>
               <span data-i18n="flow.code">Scan QR or enter code</span>
             </span>
-            <span class="flow-arrow" aria-hidden="true">â†’</span>
+            <span class="flow-arrow" aria-hidden="true">→</span>
             <span class="flow-node">
               <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
                 <circle cx="8" cy="8" r="5.8" stroke="currentColor" stroke-width="1.4" />
@@ -312,11 +313,11 @@
             </div>
             <div class="spec-row">
               <span class="spec-k" data-i18n="spec.storage">Storage</span>
-              <span class="spec-v" data-i18n="spec.burned">Deleted on download Â· 1h max</span>
+              <span class="spec-v" data-i18n="spec.burned">Deleted on download · 1h max</span>
             </div>
             <div class="spec-row">
               <span class="spec-k" data-i18n="spec.device">This device</span>
-              <span class="spec-v ok" id="spec-handle" data-i18n="spec.connecting">connectingâ€¦</span>
+              <span class="spec-v ok" id="spec-handle" data-i18n="spec.connecting">connecting…</span>
             </div>
             <div class="spec-row">
               <span class="spec-k" data-i18n="spec.source">Source</span>
@@ -326,7 +327,7 @@
                 target="_blank"
                 rel="noopener noreferrer"
                 data-i18n="spec.openSource"
-              >Open source Â· Audit on GitHub â†—</a>
+              >Open source · Audit on GitHub ↗</a>
             </div>
           </div>
         </section>
@@ -342,13 +343,14 @@
       </aside>
 
       <footer class="footer">
-        <span data-i18n="footer.transfer">pqdock Â· Open-source post-quantum transfer</span>
+        <span data-i18n="footer.transfer">pqdock · Open-source post-quantum transfer</span>
         <div class="footer-links">
+          <a href="/guides" data-i18n="nav.guides">Guides</a>
           <a href="/how-it-works" data-i18n="footer.how">How it works</a>
           <a href="/post-quantum" data-i18n="footer.pq">Post-Quantum</a>
           <a href="/faq" data-i18n="footer.faq">FAQ</a>
           <a href="/privacy" data-i18n="footer.privacy">Privacy</a>
-          <a href="https://github.com/pqdock/pqdock" target="_blank" rel="noopener noreferrer">GitHub â†—</a>
+          <a href="https://github.com/pqdock/pqdock" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
         </div>
       </footer>
     </div>

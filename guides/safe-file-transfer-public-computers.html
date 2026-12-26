@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Safe File Transfer on Public &amp; Print-Shop Computers | pqdock Guides</title>
+    <meta name="description" content="How to move a document to a print-shop, university, or hotel computer without logging into Gmail, WhatsApp, or Google Drive." />
+    <link rel="canonical" href="https://pqdock.com/guides/safe-file-transfer-public-computers" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="pqdock" />
+    <meta property="og:title" content="Safe File Transfer on Public &amp; Print-Shop Computers | pqdock Guides" />
+    <meta property="og:description" content="How to move a document to a print-shop, university, or hotel computer without logging into Gmail, WhatsApp, or Google Drive." />
+    <meta property="og:url" content="https://pqdock.com/guides/safe-file-transfer-public-computers" />
+    <meta property="og:image" content="https://pqdock.com/logo/full.svg" />
+    <meta name="twitter:card" content="summary" />
+    <link rel="icon" type="image/svg+xml" href="/logo/favicon.svg" />
+    <link rel="stylesheet" href="/src/styles.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "Safe File Transfer on Public & Print-Shop Computers (Without Logging In)",
+        "description": "How to move a document to a print-shop, university, or hotel computer without logging into Gmail, WhatsApp, or Google Drive.",
+        "author": { "@type": "Organization", "name": "pqdock", "url": "https://pqdock.com/" },
+        "publisher": { "@type": "Organization", "name": "pqdock", "url": "https://pqdock.com/" },
+        "datePublished": "2026-12-26",
+        "mainEntityOfPage": "https://pqdock.com/guides/safe-file-transfer-public-computers"
+      }
+    </script>
+  </head>
+  <body>
+    <img class="bg-motif" src="/logo/emblem.svg" alt="" width="420" height="420" aria-hidden="true" />
+    <div class="shell shell-doc">
+      <header class="topbar">
+        <a class="brand" href="/" aria-label="pqdock">
+          <span class="brand-wordmark"><span class="brand-pq">pq</span><span class="brand-dock">dock</span></span>
+        </a>
+        <nav class="nav" aria-label="Primary">
+          <a href="/" data-i18n="nav.transfer">Transfer</a>
+          <a href="/encrypt" data-i18n="nav.encrypt">Encrypt</a>
+          <a href="/guides" class="active" data-i18n="nav.guides">Guides</a>
+          <a href="/solutions" data-i18n="nav.solutions">Solutions</a>
+          <a href="/apps" data-i18n="nav.apps">Apps</a>
+          <a href="/feedback" data-i18n="nav.feedback">Feedback</a>
+        </nav>
+        <div class="topbar-right">
+          <div class="lang-wrap" id="lang-switcher"></div>
+        </div>
+      </header>
+
+      <main class="vault prose" data-guide="safe-file-transfer-public-computers">
+        <p class="guide-crumb"><a href="/guides">← All guides</a></p>
+        <h1>Safe File Transfer on Public &amp; Print-Shop Computers (Without Logging In)</h1>
+        <p>
+          Almost everyone has faced the same awkward moment: you need to print a boarding pass, university thesis, tax form, or signed contract at a local copy shop, library, or hotel business center. The file is on your phone, the printer is attached to a shared Windows PC, and the clerk asks you to "just open your email or WhatsApp." Doing that is one of the easiest ways to lose control of your primary accounts.
+        </p>
+
+        <h2>Why Logging Into Personal Accounts on Shared PCs Is Risky</h2>
+        <p>
+          Shared computers are handled by dozens of strangers every week and are rarely audited for security. Even when the shop owner is completely honest, an earlier customer may have plugged in an infected USB drive or left behind a browser extension.
+        </p>
+        <ul>
+          <li><strong>Saved passwords and session cookies:</strong> Browsers on public machines frequently offer to save credentials or stay signed in if you close the tab without clicking Sign Out.</li>
+          <li><strong>Full account exposure for a single PDF:</strong> Logging into Gmail, iCloud, or Google Drive to print a two-page document temporarily exposes every email, bank alert, password reset link, and cloud folder you own.</li>
+          <li><strong>Keyloggers and screen capture tools:</strong> Typing your primary email password and two-factor codes onto a machine you do not control risks credential theft that persists long after you walk out the door.</li>
+          <li><strong>USB drive malware:</strong> Plugging your personal flash drive into a print-shop computer is a classic vector for shortcut worms and ransomware that later infect your home laptop.</li>
+        </ul>
+
+        <h2>The Account-Free Workflow Using a 6-Digit Code</h2>
+        <p>
+          The safest rule for public computers is simple: never authenticate a personal account just to move one file. Instead, treat the public computer as a temporary, untrusted receiver and send only the exact file it needs through an ephemeral code-based transfer like <a href="/">pqdock</a>.
+        </p>
+        <ol>
+          <li>On the public or print-shop computer, open an Incognito or Private browser window and go to <a href="/">pqdock.com</a>.</li>
+          <li>The public computer automatically displays a temporary 6-digit receiving code (for example, <code>215-345</code>) and a QR code. No login or registration is required.</li>
+          <li>On your own phone, open <a href="/">pqdock.com</a> (or scan the QR code shown on the computer screen), select only the specific PDF or image you want to print, and tap <strong>Send</strong>.</li>
+          <li>Your phone encrypts the file locally using Hybrid ML-KEM-768 + X25519 before upload.</li>
+          <li>On the public computer, click <strong>Accept &amp; download</strong>. The file decrypts in memory, saves to the Downloads folder, and is deleted immediately from relay storage.</li>
+        </ol>
+
+        <h2>Important Cleanup Steps After Printing</h2>
+        <p>
+          End-to-end encryption protects your file in transit and prevents your accounts from ever touching the public PC, but once a file is saved to a shared computer's hard drive for printing, it sits locally until removed. Before walking away, take thirty seconds to clean up:
+        </p>
+        <ul>
+          <li><strong>Delete the downloaded file permanently:</strong> Select your PDF in the Downloads folder and press <code>Shift + Delete</code> on Windows (or empty the Trash on macOS) so it does not linger in the Recycle Bin.</li>
+          <li><strong>Close the Incognito window completely:</strong> Closing the private browser session clears browser history, cached blobs, and the temporary device session cookie.</li>
+          <li><strong>Check the print queue:</strong> If the printer jammed or paused, cancel your pending job so the next customer does not accidentally print a second copy of your ID or contract.</li>
+        </ul>
+
+        <h2>What About Highly Classified Documents?</h2>
+        <p>
+          Keep a realistic threat model in mind. Even without logging into any account, a truly compromised public computer with active screen-recording malware can still see any unencrypted document that you open on its screen to print. For sensitive legal, medical, or corporate documents, avoid public print shops whenever possible. If you need to store an encrypted copy on a shared USB stick without opening it there, use the 100% offline <a href="/encrypt">pqdock Encrypt</a> tool on your own device first.
+        </p>
+
+        <div class="guide-cta">
+          <strong>Need to print a file right now?</strong>
+          <p>Open <a href="/">pqdock Transfer</a> on the computer, scan the QR code from your phone, and send only the file you need with zero logins.</p>
+        </div>
+      </main>
+
+      <footer class="footer">
+        <span data-i18n="footer.transfer">pqdock · Open-source post-quantum transfer</span>
+        <div class="footer-links">
+          <a href="/" data-i18n="nav.transfer">Transfer</a>
+          <a href="/guides" data-i18n="nav.guides">Guides</a>
+          <a href="/how-it-works" data-i18n="footer.how">How it works</a>
+          <a href="/post-quantum" data-i18n="footer.pq">Post-Quantum</a>
+          <a href="/faq" data-i18n="footer.faq">FAQ</a>
+          <a href="/privacy" data-i18n="footer.privacy">Privacy</a>
+          <a href="https://github.com/pqdock/pqdock" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        </div>
+      </footer>
+    </div>
+
+    <script type="module" src="/src/guides.ts"></script>
+  </body>
+</html>
