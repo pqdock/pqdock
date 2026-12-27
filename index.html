@@ -238,14 +238,6 @@
                 <button class="chip-btn" id="receive-refresh" type="button" title="New code" aria-label="New code">↻</button>
               </div>
 
-              <div class="qr-wrap hidden" id="qr-wrap">
-                <div id="qr-svg" aria-label="Receiving QR code"></div>
-                <span id="qr-caption"></span>
-              </div>
-
-              <progress class="ttl-bar" id="receive-ttl-bar" value="100" max="100" aria-hidden="true"></progress>
-              <p class="receive-hint" data-i18n="recv.hint">Enter this code or scan QR on your other device.</p>
-
               <div class="incoming-card hidden" id="receive-prompt">
                 <div class="incoming-meta">
                   <strong id="incoming-from"></strong>
@@ -273,6 +265,14 @@
                 </p>
                 <button class="chip-btn" id="receive-save-again" type="button" data-i18n="recv.saveAgain">Save again</button>
               </div>
+
+              <div class="qr-wrap hidden" id="qr-wrap">
+                <div id="qr-svg" aria-label="Receiving QR code"></div>
+                <span id="qr-caption"></span>
+              </div>
+
+              <progress class="ttl-bar" id="receive-ttl-bar" value="100" max="100" aria-hidden="true"></progress>
+              <p class="receive-hint" data-i18n="recv.hint">Enter this code or scan QR on your other device.</p>
             </div>
           </section>
         </main>
